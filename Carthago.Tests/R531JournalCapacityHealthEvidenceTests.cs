@@ -133,9 +133,13 @@ namespace Carthago.Tests
             var result = await rule.EvaluateAsync(context);
 
             Assert.True(result.Matched);
-            Assert.Single(result.Events);
-            Assert.True(result.Events[0].ConfidenceScore >= 90);
-            Assert.Contains(result.Events[0].StructuredEvidence.Items,
+            // Precision profiles use integer percentages; event confidence is normalized to [0, 1].
+            var evt = Assert.Single(result.Events);
+            var profile = RulePrecisionCatalog.GetProfile("R531");
+            Assert.Equal(90, profile.MinimumConfidence);
+            Assert.InRange(evt.ConfidenceScore, profile.MinimumConfidence / 100.0, 1.0);
+            Assert.NotNull(evt.StructuredEvidence);
+            Assert.Contains(evt.StructuredEvidence!.Items,
                 item => item.Key == "journal.availableBytes" && item.Value == "50");
         }
     }
