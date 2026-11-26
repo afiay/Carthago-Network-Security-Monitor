@@ -32,10 +32,10 @@ namespace Carthago.Tests
             var journal = new DetectionJournal(new DetectionJournalOptions());
             Assert.Throws<ArgumentOutOfRangeException>(() =>
                 new JournalCapacityMonitor(journal, 1024, 10, TimeSpan.Zero,
-                    () => false, (_, _, _) => { }));
+                    () => false, _ => { }));
             Assert.Throws<ArgumentNullException>(() =>
                 new JournalCapacityMonitor(journal, 1024, 10, TimeSpan.FromSeconds(1),
-                    null!, (_, _, _) => { }));
+                    null!, _ => { }));
             Assert.Throws<ArgumentNullException>(() =>
                 new JournalCapacityMonitor(journal, 1024, 10, TimeSpan.FromSeconds(1),
                     () => false, null!));
