@@ -105,6 +105,7 @@ namespace Carthago.Services
         // ---------- Scheduler ----------
         private static CancellationTokenSource? _cts;
         private static Task? _runner;
+        private static readonly SemaphoreSlim RefreshGate = new(1, 1);
 
         // ---------- Snapshot (immutable, atomically swapped) ----------
         private static volatile ThreatSnapshot _snapshot = EmptySnapshot();
@@ -152,14 +153,36 @@ namespace Carthago.Services
             await Task.Yield();
         }
 
-        public static async Task ForceRefreshAsync(CancellationToken ct = default)
+        public static Task ForceRefreshAsync(CancellationToken ct = default)
+            => RefreshAsync(ct);
+
+        // Manual and scheduled refreshes share a single writer. Reload checkpoints
+        // inside the gate so a scheduled refresh cannot overwrite newer manual state.
+        private static async Task RefreshAsync(CancellationToken ct)
         {
-            var state = LoadFeedState();
-            var (indicators, updatedState) = await FetchAllFeedsAsync(state, ct).ConfigureAwait(false);
-            BuildAndSwapSnapshot(indicators);
-            SaveFeedState(updatedState);
-            SaveLegacyCompatCache();
-            RuleEngine.ReportThreatFeedUpdated(DateTime.UtcNow);
+            await RefreshGate.WaitAsync(ct).ConfigureAwait(false);
+            try
+            {
+                ct.ThrowIfCancellationRequested();
+                // A conditional response cannot reconstruct a missing snapshot.
+                var state = _snapshot.IndicatorCount > 0 ? LoadFeedState() : new FeedState();
+                var (indicators, updatedState) = await FetchAllFeedsAsync(state, ct).ConfigureAwait(false);
+                ct.ThrowIfCancellationRequested();
+
+                // HTTP 304, an empty feed, or a temporarily unusable feed must not
+                // erase a previously usable snapshot or advance its freshness.
+                if (indicators.Count == 0)
+                    return;
+
+                BuildAndSwapSnapshot(indicators);
+                SaveFeedState(updatedState);
+                SaveLegacyCompatCache();
+                RuleEngine.ReportThreatFeedUpdated(DateTime.UtcNow);
+            }
+            finally
+            {
+                RefreshGate.Release();
+            }
         }
 
         public static void Stop()
@@ -213,22 +236,11 @@ namespace Carthago.Services
 
         private static async Task SchedulerLoop(CancellationToken ct)
         {
-            var state = LoadFeedState();
-
             while (!ct.IsCancellationRequested)
             {
                 try
                 {
-                    var (indicators, newState) = await FetchAllFeedsAsync(state, ct).ConfigureAwait(false);
-                    if (indicators.Count > 0)
-                    {
-                        BuildAndSwapSnapshot(indicators);
-                        SaveLegacyCompatCache();
-                        RuleEngine.ReportThreatFeedUpdated(DateTime.UtcNow);
-                    }
-
-                    SaveFeedState(newState);
-                    state = newState;
+                    await RefreshAsync(ct).ConfigureAwait(false);
                 }
                 catch (OperationCanceledException) when (ct.IsCancellationRequested) { break; }
                 catch (Exception ex)
@@ -256,13 +268,14 @@ namespace Carthago.Services
                     state.Checkpoints.TryGetValue(feed.Name, out var cp);
                     var (batch, checkpoint) = await feed.FetchAsync(cp, ct).ConfigureAwait(false);
                     foreach (var ind in batch) outputs.Add(ind);
-                    if (checkpoint is not null)
-                        newState.Checkpoints[feed.Name] = checkpoint;
+                    if (checkpoint is not null && batch.Count > 0)
+                    {
+                        lock (newState.Checkpoints)
+                            newState.Checkpoints[feed.Name] = checkpoint;
+                    }
                 }
-                catch (Exception ex)
-                {
-                    Console.Error.WriteLine($"[ThreatFeed] feed {feed.Name} failed: {ex.Message}");
-                }
+                // Do not turn cancellation or a failed fetch into a successful
+                // refresh. In particular, never publish a partial replacement.
                 finally { sem.Release(); }
             });
 
@@ -532,7 +545,7 @@ namespace Carthago.Services
 
         private static ThreatSnapshot EmptySnapshot() => new ThreatSnapshot
         {
-            BuiltAt = DateTimeOffset.UtcNow,
+            BuiltAt = DateTimeOffset.MinValue,
             ContentHashHex = string.Empty
         };
 
