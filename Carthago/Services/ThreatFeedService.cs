@@ -174,8 +174,10 @@ namespace Carthago.Services
                 if (indicators.Count == 0)
                     return;
 
-                BuildAndSwapSnapshot(indicators);
-                SaveFeedState(updatedState);
+                var snapshotSaved = BuildAndSwapSnapshot(indicators);
+                // Do not advance HTTP validators past the durable snapshot.
+                if (snapshotSaved)
+                    SaveFeedState(updatedState);
                 SaveLegacyCompatCache();
                 RuleEngine.ReportThreatFeedUpdated(DateTime.UtcNow);
             }
@@ -334,7 +336,7 @@ namespace Carthago.Services
             ).ToList();
         }
 
-        private static void BuildAndSwapSnapshot(List<ThreatIndicator> indicators)
+        private static bool BuildAndSwapSnapshot(List<ThreatIndicator> indicators)
         {
             var hosts = new HashSet<string>(StringComparer.Ordinal);
             var domains = new HashSet<string>(StringComparer.Ordinal);
@@ -436,13 +438,15 @@ namespace Carthago.Services
             };
 
             // Persist snapshot (CAS)
-            TrySaveSnapshot(snap);
+            var snapshotSaved = TrySaveSnapshot(snap);
 
             // Atomic swap
             _snapshot = snap;
 
             // Back-compat: refresh host HashSet
             MaliciousHosts = new HashSet<string>(_snapshot.Hosts, StringComparer.OrdinalIgnoreCase);
+
+            return snapshotSaved;
 
             // local helper
             void AccumulateMeta(string key, ThreatIndicator ind)
@@ -491,17 +495,34 @@ namespace Carthago.Services
         // Persistence
         // ==============================
 
-        private static void TrySaveSnapshot(ThreatSnapshot snap)
+        private static bool TrySaveSnapshot(ThreatSnapshot snap)
         {
+            string? tmp = null;
             try
             {
+                Directory.CreateDirectory(SnapshotDir);
                 var path = Path.Combine(SnapshotDir, $"snapshot-{snap.BuiltAt:yyyyMMdd-HHmmss}-{snap.ContentHashHex[..12]}.json");
+                tmp = path + "." + Guid.NewGuid().ToString("N") + ".tmp";
                 var opt = new JsonSerializerOptions { WriteIndented = false, DefaultIgnoreCondition = JsonIgnoreCondition.WhenWritingNull };
-                File.WriteAllText(path, JsonSerializer.Serialize(new SerializableSnapshot(snap), opt));
+                File.WriteAllText(tmp, JsonSerializer.Serialize(new SerializableSnapshot(snap), opt));
+                File.Move(tmp, path, overwrite: true);
+                return true;
             }
-            catch (Exception ex)
+            catch (Exception ex) when (ex is not OutOfMemoryException)
             {
-                Console.Error.WriteLine($"[ThreatFeed] save snapshot failed: {ex.Message}");
+                Console.Error.WriteLine($"[ThreatFeed] save snapshot failed: {ex.GetType().Name}");
+                return false;
+            }
+            finally
+            {
+                if (tmp is not null)
+                {
+                    try { File.Delete(tmp); }
+                    catch (Exception ex) when (ex is not OutOfMemoryException)
+                    {
+                        Console.Error.WriteLine($"[ThreatFeed] temporary snapshot cleanup failed: {ex.GetType().Name}");
+                    }
+                }
             }
         }
 
@@ -510,17 +531,34 @@ namespace Carthago.Services
             try
             {
                 Directory.CreateDirectory(SnapshotDir);
-                var file = Directory.EnumerateFiles(SnapshotDir, "snapshot-*.json").OrderByDescending(Path.GetFileName).FirstOrDefault();
-                if (file is null) return;
-                var s = JsonSerializer.Deserialize<SerializableSnapshot>(File.ReadAllText(file));
-                if (s is null) return;
-                _snapshot = s.ToRuntime();
-                MaliciousHosts = new HashSet<string>(_snapshot.Hosts, StringComparer.OrdinalIgnoreCase);
+                foreach (var file in Directory.EnumerateFiles(SnapshotDir, "snapshot-*.json")
+                    .OrderByDescending(Path.GetFileName))
+                {
+                    try
+                    {
+                        var s = JsonSerializer.Deserialize<SerializableSnapshot>(File.ReadAllText(file));
+                        if (s is null || s.N <= 0 || s.M is null || s.M.Count == 0 ||
+                            s.B is null || s.B.W is null || s.B.M <= 0 || s.B.K <= 0 ||
+                            s.B.M > (long)s.B.W.Length * 32)
+                            continue;
+
+                        var candidate = s.ToRuntime();
+                        var hosts = new HashSet<string>(candidate.Hosts, StringComparer.OrdinalIgnoreCase);
+                        _snapshot = candidate;
+                        MaliciousHosts = hosts;
+                        return;
+                    }
+                    catch (Exception ex) when (ex is not OutOfMemoryException)
+                    {
+                        // An interrupted or malformed latest snapshot must not hide an
+                        // older usable snapshot. Do not mark the older data as refreshed.
+                        Console.Error.WriteLine($"[ThreatFeed] skipped unreadable snapshot: {ex.GetType().Name}");
+                    }
+                }
             }
-            catch (Exception ex)
+            catch (Exception ex) when (ex is not OutOfMemoryException)
             {
-                Console.Error.WriteLine($"[ThreatFeed] load snapshot failed: {ex.Message}");
-                _snapshot = EmptySnapshot();
+                Console.Error.WriteLine($"[ThreatFeed] snapshot enumeration failed: {ex.GetType().Name}");
             }
         }
 
