@@ -65,27 +65,24 @@ namespace Carthago
                 });
             }
 
-            // Load .env
+            // Reputation enrichment is optional. Do not block the monitoring UI
+            // with a modal dialog when running offline or without a local .env file.
             try
             {
-                Env.Load();
-                var apiKey = Environment.GetEnvironmentVariable("ABUSEIPDB_API_KEY");
-                if (string.IsNullOrWhiteSpace(apiKey))
-                {
-                    MessageBox.Show(
-                        "⚠️ ABUSEIPDB_API_KEY not found. Reputation lookups will be disabled.",
-                        "Configuration Warning", MessageBoxButton.OK, MessageBoxImage.Warning);
-                }
-                else
-                {
-                    Console.WriteLine("✅ .env loaded. ABUSEIPDB_API_KEY detected.");
-                }
+                var localEnv = System.IO.Path.Combine(AppContext.BaseDirectory, ".env");
+                if (System.IO.File.Exists(localEnv))
+                    Env.Load(localEnv);
+                else if (System.IO.File.Exists(".env"))
+                    Env.Load();
             }
-            catch (Exception ex)
+            catch (Exception ex) when (ex is not OutOfMemoryException)
             {
-                MessageBox.Show($"Failed to load .env file: {ex.Message}",
-                    "Configuration Error", MessageBoxButton.OK, MessageBoxImage.Error);
+                // Do not log the exception message: configuration parsing may expose secrets.
+                Console.Error.WriteLine("[Configuration] Optional .env could not be loaded: " + ex.GetType().Name);
             }
+
+            if (string.IsNullOrWhiteSpace(Environment.GetEnvironmentVariable("ABUSEIPDB_API_KEY")))
+                Console.Error.WriteLine("[Configuration] ABUSEIPDB_API_KEY not configured; reputation lookups disabled.");
 
             // Start the R531 producer only when the operator has explicitly supplied
             // thresholds, an interval and a non-maintenance policy in the environment.
