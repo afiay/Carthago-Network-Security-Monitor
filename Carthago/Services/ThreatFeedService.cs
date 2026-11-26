@@ -106,6 +106,7 @@ namespace Carthago.Services
         private static CancellationTokenSource? _cts;
         private static Task? _runner;
         private static readonly SemaphoreSlim RefreshGate = new(1, 1);
+        private static bool _needsFullRefresh = true;
 
         // ---------- Snapshot (immutable, atomically swapped) ----------
         private static volatile ThreatSnapshot _snapshot = EmptySnapshot();
@@ -154,36 +155,56 @@ namespace Carthago.Services
         }
 
         public static Task ForceRefreshAsync(CancellationToken ct = default)
-            => RefreshAsync(ct);
+            => RefreshAsync(ct, force: true);
 
         // Manual and scheduled refreshes share a single writer. Reload checkpoints
         // inside the gate so a scheduled refresh cannot overwrite newer manual state.
-        private static async Task RefreshAsync(CancellationToken ct)
+        private static Task RefreshAsync(CancellationToken ct, bool force = false)
+            => ApplyRefreshAsync(
+                RefreshGate,
+                token =>
+                {
+                    // The initial refresh is unconditional: an older recovered
+                    // snapshot may not correspond to the most recent validators.
+                    var state = !force && !_needsFullRefresh && _snapshot.IndicatorCount > 0
+                        ? LoadFeedState() : new FeedState();
+                    return FetchAllFeedsAsync(state, token);
+                },
+                (indicators, updatedState) =>
+                {
+                    var snapshotSaved = BuildAndSwapSnapshot(indicators);
+                    // Do not advance HTTP validators past the durable snapshot.
+                    if (snapshotSaved)
+                        SaveFeedState(updatedState);
+                    _needsFullRefresh = !snapshotSaved;
+                    SaveLegacyCompatCache();
+                    RuleEngine.ReportThreatFeedUpdated(DateTime.UtcNow);
+                },
+                ct);
+
+        // Pure orchestration seam: tests can supply a private gate and fake
+        // fetch/publish callbacks, without HTTP or application data directories.
+        internal static async Task ApplyRefreshAsync<TState>(
+            SemaphoreSlim gate,
+            Func<CancellationToken, Task<(List<ThreatIndicator> indicators, TState state)>> fetch,
+            Action<List<ThreatIndicator>, TState> publish,
+            CancellationToken ct)
         {
-            await RefreshGate.WaitAsync(ct).ConfigureAwait(false);
+            await gate.WaitAsync(ct).ConfigureAwait(false);
             try
             {
                 ct.ThrowIfCancellationRequested();
-                // A conditional response cannot reconstruct a missing snapshot.
-                var state = _snapshot.IndicatorCount > 0 ? LoadFeedState() : new FeedState();
-                var (indicators, updatedState) = await FetchAllFeedsAsync(state, ct).ConfigureAwait(false);
+                var (indicators, state) = await fetch(ct).ConfigureAwait(false);
                 ct.ThrowIfCancellationRequested();
 
                 // HTTP 304, an empty feed, or a temporarily unusable feed must not
                 // erase a previously usable snapshot or advance its freshness.
-                if (indicators.Count == 0)
-                    return;
-
-                var snapshotSaved = BuildAndSwapSnapshot(indicators);
-                // Do not advance HTTP validators past the durable snapshot.
-                if (snapshotSaved)
-                    SaveFeedState(updatedState);
-                SaveLegacyCompatCache();
-                RuleEngine.ReportThreatFeedUpdated(DateTime.UtcNow);
+                if (indicators.Count > 0)
+                    publish(indicators, state);
             }
             finally
             {
-                RefreshGate.Release();
+                gate.Release();
             }
         }
 
