@@ -24,7 +24,7 @@ internal static class ContentPackTestHarness
     }
 
     internal static string RepoPath(params string[] segments)
-        => Path.GetFullPath(Path.Combine(AppContext.BaseDirectory, "..", "..", "..", "..", Path.Combine(segments)));
+        => TestRepositoryPaths.Resolve(segments);
 
     internal static ContentPackManifest GetPack(string packId)
         => CloneManifest(new CompiledContentPackRegistry().GetAvailablePacks().Single(pack =>
@@ -38,7 +38,7 @@ internal static class ContentPackTestHarness
         => new(new CompiledContentPackRegistry(providers), new ContentPackStore(rootDirectory));
 
     internal static ContentPackInstaller CreateInstaller(ContentPackRegistry registry)
-        => new(registry, new ContentPackValidator(), new ContentPackBenchmarkRunner(registry));
+        => new(registry, new ContentPackValidator(), new ContentPackBenchmarkRunner(registry, TestRepositoryPaths.Root));
 
     internal static ContentPackUninstaller CreateUninstaller(ContentPackRegistry registry)
         => new(registry);
