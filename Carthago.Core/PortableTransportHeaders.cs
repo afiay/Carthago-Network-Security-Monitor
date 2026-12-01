@@ -11,7 +11,12 @@ internal static class PortableTransportHeaders
         int PayloadOffset, int PayloadCount, uint Sequence, uint Acknowledgment, bool Syn, bool Ack);
 
     internal static TransportHeader? Parse(ReadOnlySpan<byte> frame, PortableFrameHeaders.IpHeader ip)
+        => Parse(frame, ip, out _);
+
+    internal static TransportHeader? Parse(ReadOnlySpan<byte> frame, PortableFrameHeaders.IpHeader ip,
+        out PortableFrameOutcomeKind rejection)
     {
+        rejection = PortableFrameOutcomeKind.TransportHeaderRejected;
         int l4Offset = ip.TransportOffset, ipEnd = ip.End, ipPayloadLen = ip.PayloadLength;
         byte l4Proto = ip.TransportProtocol;
         if (l4Offset < 0 || ipEnd < l4Offset || ipEnd > frame.Length ||
@@ -95,6 +100,7 @@ internal static class PortableTransportHeaders
                 }
 
             default:
+                rejection = PortableFrameOutcomeKind.UnsupportedTransportProtocol;
                 return null; // Fast path only tracks TCP/UDP/ICMP
         }
         return new TransportHeader(protoLabel, sport, dport, isTcp, isUdp, tcpFlagsField,
