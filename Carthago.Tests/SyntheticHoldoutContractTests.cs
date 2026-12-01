@@ -18,8 +18,7 @@ public sealed class SyntheticHoldoutContractTests
     [Fact]
     public void Holdout_Contains_Pinned_Balanced_Paired_Labels_For_Three_Rules()
     {
-        var root = Path.GetFullPath(Path.Combine(
-            AppContext.BaseDirectory, "..", "..", "..", ".."));
+        var root = TestRepositoryPaths.Root;
         var manifestFile = Path.Combine(root, "docs", "holdout-evaluation-manifest.json");
         Assert.True(File.Exists(manifestFile));
         using var manifestDoc = JsonDocument.Parse(File.ReadAllText(manifestFile));
