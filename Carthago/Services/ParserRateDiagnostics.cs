@@ -35,7 +35,7 @@ internal sealed class ParserRateDiagnostics
     internal const int RequiredBaselineWindows = 6;
     internal const long MinimumObservations = 100;
     private const long MinimumCaughtFaults = 4;
-    private const double MinimumShareIncrease = 0.02;
+    private const decimal MinimumShareIncrease = 0.02m;
     private const double Z = 1.959963984540054;
 
     private readonly Queue<Sample> _baseline = new(RequiredBaselineWindows);
@@ -53,7 +53,10 @@ internal sealed class ParserRateDiagnostics
     }
 
     internal void OnGap(long closedIndex)
-        => Reset(ParserRateDiagnosticStatus.GapReset, closedIndex);
+    {
+        if (Current.Status != ParserRateDiagnosticStatus.InvalidStream)
+            Reset(ParserRateDiagnosticStatus.GapReset, closedIndex);
+    }
 
     internal void Invalidate()
         => Reset(ParserRateDiagnosticStatus.InvalidStream, null);
@@ -138,12 +141,14 @@ internal sealed class ParserRateDiagnostics
             total += prior.Count;
             faults += prior.Faults;
         }
-        double currentShare = (double)sample.Faults / sample.Count;
-        double baselineShare = (double)(faults / total);
+        decimal currentShareExact = (decimal)sample.Faults / sample.Count;
+        decimal baselineShareExact = faults / total;
+        double currentShare = (double)currentShareExact;
+        double baselineShare = (double)baselineShareExact;
         var (lower, _) = Wilson(sample.Faults, sample.Count);
         var (_, upper) = Wilson((double)faults, (double)total);
         bool elevated = sample.Faults >= MinimumCaughtFaults &&
-            currentShare - baselineShare >= MinimumShareIncrease && lower > upper;
+            currentShareExact - baselineShareExact >= MinimumShareIncrease && lower > upper;
         Current = new(ParserRateDiagnosticStatus.Compared, interval.Index, RequiredBaselineWindows,
             sample.Count, sample.Faults, total, faults, currentShare, baselineShare, lower, upper, elevated);
 
