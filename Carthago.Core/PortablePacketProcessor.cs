@@ -567,7 +567,7 @@ namespace Carthago.Services
 
                                     if (!cert.IsEmpty)
                                     {
-                                        TryExtractCert(rec, cert);
+                                        TryExtractCert(rec, cert, ref applicationFault);
                                         _latency.NoteFirstDataServer(tcpFlow, _utcNow());
                                     }
 
@@ -841,7 +841,7 @@ namespace Carthago.Services
             }
         }
 
-        private void TryExtractCert(TrafficRecord rec, ReadOnlySpan<byte> certMsg)
+        private void TryExtractCert(TrafficRecord rec, ReadOnlySpan<byte> certMsg, ref bool applicationFault)
         {
             // TLS record header (5) + handshake header (4)
             if (certMsg.Length < 9) return;
@@ -869,7 +869,7 @@ namespace Carthago.Services
                     && ((body[0] << 16) | (body[1] << 8) | body[2]) == body.Length - 3)
                     TlsIdentityEnrichment.ApplyCertificate(rec, x);
             }
-            catch { /* ignore */ }
+            catch { applicationFault = true; /* retain existing record behavior */ }
         }
 
         // SYN establishes the canonical client->server key. When capturing midstream,
