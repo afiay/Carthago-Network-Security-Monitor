@@ -34,7 +34,11 @@ public sealed class R1000SnmpIpv4ForwardingDisableQualityTests
     [InlineData("no-instance","30310201010411505249564154452D434F4D4D554E495459A319020101020100020100300E300C06072B060102010401020102")]
     [InlineData("noncanonical-length","3081320201010411505249564154452D434F4D4D554E495459A31A020101020100020100300F300D06082B06010201040100020102")]
     public Task CompleteAlternativeWireNegative(string name,string hex)
-        => IndustrialBatchRuleAssertions.Negative(new R1000_PublicSnmpIpv4ForwardingDisableRule(),IndustrialBatchOperation.SnmpIpv4ForwardingDisable,161,false,false,IndustrialBatchWireFixtures.Decode(hex));
+    {
+        // Preserve the descriptive theory identity and reject unnamed fixtures.
+        Assert.False(string.IsNullOrWhiteSpace(name));
+        return IndustrialBatchRuleAssertions.Negative(new R1000_PublicSnmpIpv4ForwardingDisableRule(),IndustrialBatchOperation.SnmpIpv4ForwardingDisable,161,false,false,IndustrialBatchWireFixtures.Decode(hex));
+    }
 
     [Theory]
     [InlineData("truncated")]
