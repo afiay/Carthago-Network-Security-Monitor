@@ -20,8 +20,7 @@ public sealed class R118R163PairedReplayQualityTests
     [Fact]
     public async Task Redacted_Onvif_Replay_Uses_Actual_Http_Parser_Derived_Flag()
     {
-        var replayDirectory = Path.Combine(
-            AppContext.BaseDirectory, "..", "..", "..", "..", "Tests", "RuleReplaySamples");
+        var replayDirectory = TestRepositoryPaths.Resolve("Tests", "RuleReplaySamples");
         var report = await new TuningBenchmarkRunner().RunAsync(
             new TuningBenchmarkOptions { ReplayDirectory = replayDirectory });
 
@@ -59,8 +58,7 @@ public sealed class R118R163PairedReplayQualityTests
     [Fact]
     public async Task Ssrf_Imds_Probe_Replay_Recognizes_Metadata_But_Does_Not_Claim_Proven_Ssrf()
     {
-        var replayDirectory = Path.Combine(
-            AppContext.BaseDirectory, "..", "..", "..", "..", "Tests", "RuleReplaySamples");
+        var replayDirectory = TestRepositoryPaths.Resolve("Tests", "RuleReplaySamples");
         var report = await new TuningBenchmarkRunner().RunAsync(
             new TuningBenchmarkOptions { ReplayDirectory = replayDirectory });
 
@@ -95,8 +93,7 @@ public sealed class R118R163PairedReplayQualityTests
     [Fact]
     public async Task Host_Authority_And_Iot_Target_Replays_Separate_Raw_Matches_From_Alerts()
     {
-        var replayDirectory = Path.Combine(
-            AppContext.BaseDirectory, "..", "..", "..", "..", "Tests", "RuleReplaySamples");
+        var replayDirectory = TestRepositoryPaths.Resolve("Tests", "RuleReplaySamples");
         var report = await new TuningBenchmarkRunner().RunAsync(
             new TuningBenchmarkOptions { ReplayDirectory = replayDirectory });
 
@@ -153,8 +150,7 @@ public sealed class R118R163PairedReplayQualityTests
     [Fact]
     public async Task Matched_Iot_Default_And_Gcp_Token_Pairs_Stay_Shadow_While_Decoys_Do_Not_Match()
     {
-        var replayDirectory = Path.Combine(
-            AppContext.BaseDirectory, "..", "..", "..", "..", "Tests", "RuleReplaySamples");
+        var replayDirectory = TestRepositoryPaths.Resolve("Tests", "RuleReplaySamples");
         var report = await new TuningBenchmarkRunner().RunAsync(
             new TuningBenchmarkOptions { ReplayDirectory = replayDirectory });
 
@@ -195,8 +191,7 @@ public sealed class R118R163PairedReplayQualityTests
     [Fact]
     public async Task New_Labeled_Replays_Preserve_R118_R163_Confidence_Gates_And_Alert_Precision()
     {
-        var replayDirectory = Path.Combine(
-            AppContext.BaseDirectory, "..", "..", "..", "..", "Tests", "RuleReplaySamples");
+        var replayDirectory = TestRepositoryPaths.Resolve("Tests", "RuleReplaySamples");
         var report = await new TuningBenchmarkRunner().RunAsync(
             new TuningBenchmarkOptions { ReplayDirectory = replayDirectory });
 
