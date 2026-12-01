@@ -17,7 +17,7 @@
     "milestone": "M10.1",
     "sourceSha": "74f318ee890257b47971a9643ccfd2376fa31c81",
     "parentBaselineDocumentationSha": "e023f2c5c5efae1818851222a7e0c0db06744948",
-    "status": "authored-unexecuted",
+    "status": "owner-reported-pass",
     "changedFiles": [
       "Carthago.Tests/NpcapParserDiagnosticsTests.cs",
       "Carthago/Services/NpcapParserDiagnostics.cs",
@@ -38,7 +38,7 @@
       "ProcessorException"
     ],
     "secondaryOutcome": "PostParseExceptions (excluded from completed observation count)",
-    "limitations": "No new compile or test execution. Synthetic helper tests do not establish native acquisition failure, actual session restart, protocol-decoder attribution, bounded rate windows, calibrated baseline, or R536 match behavior. New session owner presence does not prove native capture delivery. Public snapshot is diagnostic only."
+    "limitations": "Raw evidence not independently inspected. Windows-host CLI only. Synthetic diagnostics tests not native capture, protocol-specific decoder attribution, field detection evidence or R536 activation."
   },
   "migration": {
     "status": "owner-reported-pass",
@@ -686,10 +686,85 @@
         "status": "owner-reported-pass"
       },
       "notes": "67 repeated Windows subset cases across known 19 affected classes plus resolver tests; exact subset identities match. Not full external-layout coverage."
+    },
+    {
+      "id": "M10.1-Windows",
+      "sourceSha": "74f318ee890257b47971a9643ccfd2376fa31c81",
+      "documentationHeadAtExecution": "d1438fdaa08dd6c8d0a217f04d2d00b5dfc2c1dc",
+      "scope": "full-unfiltered-windows",
+      "status": "owner-reported-pass",
+      "relativeEvidenceDirectory": "M10.1-npcap-diagnostics-20261201-215215-ac68ac6e/Windows",
+      "trx": "regression.trx",
+      "counts": {
+        "total": 14842,
+        "passed": 14842,
+        "failed": 0,
+        "skipped": 0
+      },
+      "exitCode": 0,
+      "buildExitCode": 0,
+      "filters": [],
+      "command": "scripts/verify-regression-cleanup.ps1 -Profile NpcapDiagnostics; suite-specific commands retained externally",
+      "artifactSha256": "8356F2C825DC4D27B836253EF97478344CCE2E54C57B246E83010F1F0C4CE2A2",
+      "artifactHashIndependentlyVerified": false,
+      "provenance": "owner-console-transcript",
+      "sourceShaAttested": false,
+      "evidenceAdmitted": false,
+      "durationSeconds": {
+        "build": 109.25,
+        "test": 311.815
+      },
+      "warnings": 0,
+      "identities": {
+        "missing": 0,
+        "new": 12,
+        "unexpectedNew": 0,
+        "displayCollisionGroups": 5,
+        "sharedIdentityGroups": 0,
+        "indistinguishableRows": 0,
+        "status": "owner-reported-pass"
+      }
+    },
+    {
+      "id": "M10.1-CLI",
+      "sourceSha": "74f318ee890257b47971a9643ccfd2376fa31c81",
+      "documentationHeadAtExecution": "d1438fdaa08dd6c8d0a217f04d2d00b5dfc2c1dc",
+      "scope": "full-unfiltered-cli",
+      "status": "owner-reported-pass",
+      "relativeEvidenceDirectory": "M10.1-npcap-diagnostics-20261201-215215-ac68ac6e/CLI",
+      "trx": "regression.trx",
+      "counts": {
+        "total": 667,
+        "passed": 667,
+        "failed": 0,
+        "skipped": 0
+      },
+      "exitCode": 0,
+      "buildExitCode": 0,
+      "filters": [],
+      "command": "scripts/verify-regression-cleanup.ps1 -Profile NpcapDiagnostics; suite-specific commands retained externally",
+      "artifactSha256": "5A1571E4333DA854CB3FA5C28087B1D64D58A5A561D4C24799F31FA3BEFF5C3F",
+      "artifactHashIndependentlyVerified": false,
+      "provenance": "owner-console-transcript",
+      "sourceShaAttested": false,
+      "evidenceAdmitted": false,
+      "durationSeconds": {
+        "build": 6.417,
+        "test": 7.348
+      },
+      "warnings": 0,
+      "identities": {
+        "missing": 0,
+        "new": 0,
+        "unexpectedNew": 0,
+        "displayCollisionGroups": 1,
+        "sharedIdentityGroups": 0,
+        "indistinguishableRows": 0,
+        "status": "owner-reported-pass"
+      }
     }
   ],
   "openGates": [
-    "M10.1 warning-free full Windows 14842 and CLI 667, identity comparison and evidence verification",
     "M10.2 core/parser attribution taxonomy and fault fixtures",
     "M10.3 bounded observation windows and M10.4 calibration",
     "M10.5 trusted producer evidence and M10.6 R536 integration",
@@ -813,7 +888,7 @@
   "nextQualification": {
     "milestone": "M10.1",
     "sourceSha": "74f318ee890257b47971a9643ccfd2376fa31c81",
-    "status": "not-executed",
+    "status": "owner-reported-pass",
     "script": "scripts/verify-regression-cleanup.ps1",
     "profile": "NpcapDiagnostics",
     "baselineSourceSha": "c1da921cd38b9f4b1b913c7103f6db94fda67c12",
@@ -830,26 +905,24 @@
     "buildPolicy": "nonincremental Release warning-as-error builds; full unfiltered no-build tests after successful build; verify prior manifest, identities and new evidence package"
   },
   "fullRegressionBaseline": {
-    "sourceSha": "c1da921cd38b9f4b1b913c7103f6db94fda67c12",
-    "documentationHeadAtExecution": "69555a9624f8eef8b4a3c1abf9d825668b4f9204",
-    "windows": 14830,
+    "sourceSha": "74f318ee890257b47971a9643ccfd2376fa31c81",
+    "documentationHeadAtExecution": "d1438fdaa08dd6c8d0a217f04d2d00b5dfc2c1dc",
+    "windows": 14842,
     "cli": 667,
-    "totalExecutedCasesAcrossSuites": 15497,
-    "additionalRepeatedExternalLayoutExecutions": 67,
-    "totalExecutionsIncludingSubset": 15564,
+    "totalExecutedCasesAcrossSuites": 15509,
     "failed": 0,
     "skipped": 0,
     "warnings": 0,
     "status": "owner-reported-pass",
-    "relativeEvidenceDirectory": "M09.3-4-cleanup-20261201-200145-93969d41",
+    "relativeEvidenceDirectory": "M10.1-npcap-diagnostics-20261201-215215-ac68ac6e",
     "integrityManifest": "integrity.csv",
-    "manifestSha256": "C05E34151B1DBC138238CACADF916AFC43D9604F2933B41BE927A8D4500E2BFA",
-    "verifiedFiles": 50,
+    "manifestSha256": "9874068EE59A41D2C30A2C784AB9CC868222BB785349A1D5CCC07E413C7E9331",
+    "verifiedFiles": 37,
     "independentlyVerified": false,
-    "cliPopulation": "667 unchanged case identities compared to M09 baseline",
-    "windowsPopulation": "14824 previous identities preserved plus six resolver cases",
-    "externalLayout": "67/67 across selected classes; no missing/new identities compared with standard Windows subset",
-    "limitations": "Raw evidence not independently inspected; Windows host CLI only; full external-layout regression, live capture, detector accuracy, exact-ID admission and production release remain separate."
+    "windowsPopulation": "14830 previous identities preserved plus 12 Npcap diagnostics cases",
+    "cliPopulation": "667 unchanged identities",
+    "externalLayout": "Not rerun; M09 selected external-layout acceptance remains historical",
+    "limitations": "Raw evidence not independently inspected. Windows-host CLI only. Synthetic diagnostics tests not native capture, protocol-specific decoder attribution, field detection evidence or R536 activation."
   },
   "qualificationIncidents": [
     {
@@ -930,20 +1003,25 @@
     }
   ],
   "previousFullRegressionBaseline": {
-    "sourceSha": "aa075946e27c164f3a869638061e43549311ab96",
-    "documentationHeadAtExecution": "923c37daac122eeef929b1ceaa866f763107b6ed",
-    "windows": 14824,
+    "sourceSha": "c1da921cd38b9f4b1b913c7103f6db94fda67c12",
+    "documentationHeadAtExecution": "69555a9624f8eef8b4a3c1abf9d825668b4f9204",
+    "windows": 14830,
     "cli": 667,
-    "totalExecutedCasesAcrossSuites": 15491,
+    "totalExecutedCasesAcrossSuites": 15497,
+    "additionalRepeatedExternalLayoutExecutions": 67,
+    "totalExecutionsIncludingSubset": 15564,
     "failed": 0,
     "skipped": 0,
+    "warnings": 0,
     "status": "owner-reported-pass",
-    "relativeEvidenceDirectory": "M09-full-regression-20261201-150646",
+    "relativeEvidenceDirectory": "M09.3-4-cleanup-20261201-200145-93969d41",
     "integrityManifest": "integrity.csv",
-    "manifestSha256": "135F9412AA27BFE9D6183497A1EFD9CDF3CDDC3A09B87955859BDC6AD68C5F80",
-    "verifiedFiles": 18,
+    "manifestSha256": "C05E34151B1DBC138238CACADF916AFC43D9604F2933B41BE927A8D4500E2BFA",
+    "verifiedFiles": 50,
     "independentlyVerified": false,
-    "cliPopulation": "count reconciled to historical Windows 667 at 3b54c742b5b1d2bfafc2d25840a7dfa34ee46f65; individual identities not compared",
-    "limitations": "Windows host CLI execution, not fresh Linux qualification or field detection proof; 18 previously observed Windows warnings and seven CLI warnings remain."
+    "cliPopulation": "667 unchanged case identities compared to M09 baseline",
+    "windowsPopulation": "14824 previous identities preserved plus six resolver cases",
+    "externalLayout": "67/67 across selected classes; no missing/new identities compared with standard Windows subset",
+    "limitations": "Raw evidence not independently inspected; Windows host CLI only; full external-layout regression, live capture, detector accuracy, exact-ID admission and production release remain separate."
   }
 }
