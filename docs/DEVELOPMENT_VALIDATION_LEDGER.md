@@ -1,3 +1,7 @@
+## 2026-12-01 — M10.3 bounded completion-time windows implementation
+
+Source `ebd7825d5ffcd829a8ba8c792b90b4c071daf88f` after accepted M10.2 `8e42400d0668855afd39cd83a6814d4667ad1c9a`. Four source/test/runner files; bounded active/latest closed diagnostic intervals, monotonic timing, session and completion-sequence integrity, explicit skipped/rejected counts, legacy counting preserved. Twenty new Facts. AUTHORED-UNEXECUTED: clean warning-as-error full regression 14887 Windows and 667 CLI, exact identity preservation plus 20 new cases, verified external evidence. No physical packet deduplication or capture completeness proof; no R536 promotion, calibrated rate or field accuracy. [Parser design](05-detection-quality/R536_PARSER_TELEMETRY.md), [recovery report](05-detection-quality/REGRESSION_RECOVERY_20261201.md), [machine receipts](05-detection-quality/regression-recovery-20261201.json).
+
 ## 2026-12-01 — M10.2 core parser attribution acceptance
 
 ### M10.2 — accepted standard-layout regression
