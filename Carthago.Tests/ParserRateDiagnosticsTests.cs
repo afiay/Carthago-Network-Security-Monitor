@@ -252,6 +252,30 @@ public sealed class ParserRateDiagnosticsTests
         Assert.False(result.ExperimentalElevation == true);
     }
 
+    [Fact]
+    public void ExactTwoPercentagePointIncreasePassesShareGate()
+    {
+        var result = Warm(100000, 10000).ObserveClosed(Interval(6, 100000, 12000));
+        Assert.True(result.ExperimentalElevation == true);
+    }
+
+    [Fact]
+    public void IncreaseJustBelowTwoPercentagePointsDoesNotPass()
+    {
+        var result = Warm(100000, 10000).ObserveClosed(Interval(6, 100000, 11999));
+        Assert.True(result.CurrentLower!.Value > result.BaselineUpper!.Value);
+        Assert.False(result.ExperimentalElevation == true);
+    }
+
+    [Fact]
+    public void GapCannotReactivateInvalidStream()
+    {
+        var rate = Warm();
+        rate.Invalidate();
+        rate.OnGap(10);
+        Assert.Equal(ParserRateDiagnosticStatus.InvalidStream, rate.ObserveClosed(Interval(11)).Status);
+    }
+
     private sealed class ManualClock : TimeProvider
     {
         internal long Timestamp;
