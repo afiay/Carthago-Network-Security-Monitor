@@ -18,8 +18,7 @@ public sealed class R102PairedReplayQualityTests
     [Fact]
     public async Task Paired_Txt_Replays_Show_Stronger_Distinct_Burst_Evidence_Without_Alert_Promotion()
     {
-        var replayDirectory = Path.Combine(
-            AppContext.BaseDirectory, "..", "..", "..", "..", "Tests", "RuleReplaySamples");
+        var replayDirectory = TestRepositoryPaths.Resolve("Tests", "RuleReplaySamples");
 
         var report = await new TuningBenchmarkRunner().RunAsync(
             new TuningBenchmarkOptions { ReplayDirectory = replayDirectory });
