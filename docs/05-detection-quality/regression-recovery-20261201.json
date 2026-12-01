@@ -17,7 +17,7 @@
     "milestone": "M09.3-4",
     "sourceSha": "c1da921cd38b9f4b1b913c7103f6db94fda67c12",
     "parentBaselineDocumentationSha": "c5f940cd02270ed0d493ec8c110270f386d9b465",
-    "status": "authored-unexecuted-after-partial-pass",
+    "status": "owner-reported-pass",
     "changedFiles": [
       "Carthago.Cli.Tests/CaptureReservationTests.cs",
       "Carthago.Cli.Tests/PortableBufferedCaptureTests.cs",
@@ -68,7 +68,7 @@
         "xUnit1031": 3
       },
       "total": 25,
-      "disposition": "Seven CLI warnings eliminated by clean warning-as-error build at prior source; 18 known Windows warning locations corrected in source but clean Windows build blocked; retry both suites at corrected revision."
+      "disposition": "All three clean warning-as-error builds passed with zero warnings at corrected source."
     },
     "historicalLayoutFailureDifference": {
       "externalOnly": 49,
@@ -97,7 +97,7 @@
       "provenance": "reconciled owner transcripts by xUnit failed display identity; not original TRX comparison"
     },
     "scope": "Test and qualification tooling plus explicit optional content pack replay root. Default runtime benchmark path behavior unchanged. No detector mode, rule registration, confidence, holdout data or evidence admission changed.",
-    "limitations": "CLI clean build and 667 tests passed at previous source, but corrected source and Windows/external-layout tests not yet executed. Test assembly checkout path metadata requires rebuild after moving checkout. Existing default benchmark root remains layout-dependent unless caller supplies explicit root; repository-wide fixture inventory not established.",
+    "limitations": "Owner-qualified on Windows; raw artifacts not independently inspected. Resolver requires build checkout availability; full external-layout population and runtime default benchmark root not qualified.",
     "previousSourceSha": "9754073123e5bd6c8ada7af8bca02effc305c533",
     "qualificationRunnerCorrection": {
       "file": "scripts/verify-regression-cleanup.ps1",
@@ -632,13 +632,151 @@
         "status": "owner-reported-pass"
       },
       "notes": "CLI clean build and full execution PASS; combined qualification gate failed because Windows project XML invalid. Evidence packaging passed independently. No Linux qualification."
+    },
+    {
+      "id": "M09.3-4-Windows-final",
+      "sourceSha": "c1da921cd38b9f4b1b913c7103f6db94fda67c12",
+      "documentationHeadAtExecution": "69555a9624f8eef8b4a3c1abf9d825668b4f9204",
+      "scope": "full-unfiltered-windows",
+      "status": "owner-reported-pass",
+      "relativeEvidenceDirectory": "M09.3-4-cleanup-20261201-200145-93969d41/Windows",
+      "trx": "regression.trx",
+      "counts": {
+        "total": 14830,
+        "passed": 14830,
+        "failed": 0,
+        "skipped": 0
+      },
+      "exitCode": 0,
+      "buildExitCode": 0,
+      "filters": [],
+      "command": "scripts/verify-regression-cleanup.ps1; suite-specific build-command.txt and test-command.txt retained externally",
+      "artifactSha256": "5B33785E2C8026349E9D4710CFFE2797FC13BD29E5AD34EB7A12BF04808E2E8E",
+      "artifactHashIndependentlyVerified": false,
+      "provenance": "owner-console-transcript",
+      "sourceShaAttested": false,
+      "evidenceAdmitted": false,
+      "durationSeconds": {
+        "build": 135.019,
+        "test": 290.845
+      },
+      "warnings": 0,
+      "identities": {
+        "missing": 0,
+        "new": 6,
+        "unexpectedNew": 0,
+        "displayCollisionGroups": 5,
+        "sharedIdentityGroups": 0,
+        "indistinguishableRows": 0,
+        "status": "owner-reported-pass"
+      },
+      "notes": "Clean nonincremental Release warning-as-error build; full test execution PASS."
+    },
+    {
+      "id": "M09.3-4-CLI-final",
+      "sourceSha": "c1da921cd38b9f4b1b913c7103f6db94fda67c12",
+      "documentationHeadAtExecution": "69555a9624f8eef8b4a3c1abf9d825668b4f9204",
+      "scope": "full-unfiltered-cli",
+      "status": "owner-reported-pass",
+      "relativeEvidenceDirectory": "M09.3-4-cleanup-20261201-200145-93969d41/CLI",
+      "trx": "regression.trx",
+      "counts": {
+        "total": 667,
+        "passed": 667,
+        "failed": 0,
+        "skipped": 0
+      },
+      "exitCode": 0,
+      "buildExitCode": 0,
+      "filters": [],
+      "command": "scripts/verify-regression-cleanup.ps1; suite-specific build-command.txt and test-command.txt retained externally",
+      "artifactSha256": "F00D22D9FBB7F7A104215710570AB9877E8CB7B70E1063E9D07FF91908048433",
+      "artifactHashIndependentlyVerified": false,
+      "provenance": "owner-console-transcript",
+      "sourceShaAttested": false,
+      "evidenceAdmitted": false,
+      "durationSeconds": {
+        "build": 6.581,
+        "test": 7.094
+      },
+      "warnings": 0,
+      "identities": {
+        "missing": 0,
+        "new": 0,
+        "unexpectedNew": 0,
+        "displayCollisionGroups": 1,
+        "sharedIdentityGroups": 0,
+        "indistinguishableRows": 0,
+        "status": "owner-reported-pass"
+      },
+      "notes": "Clean nonincremental Release warning-as-error build; full test execution PASS."
+    },
+    {
+      "id": "M09.3-4-ExternalLayout-final",
+      "sourceSha": "c1da921cd38b9f4b1b913c7103f6db94fda67c12",
+      "documentationHeadAtExecution": "69555a9624f8eef8b4a3c1abf9d825668b4f9204",
+      "scope": "selected-external-artifacts-layout",
+      "status": "owner-reported-pass",
+      "relativeEvidenceDirectory": "M09.3-4-cleanup-20261201-200145-93969d41/ExternalLayout",
+      "trx": "regression.trx",
+      "counts": {
+        "total": 67,
+        "passed": 67,
+        "failed": 0,
+        "skipped": 0
+      },
+      "exitCode": 0,
+      "buildExitCode": 0,
+      "filters": [
+        "TuningBenchmarkTests",
+        "SyntheticHoldoutV2ContractTests",
+        "ReplayOtParserIntegrationTests",
+        "R118R163PairedReplayQualityTests",
+        "ContentPackBenchmarkAndHuntTests",
+        "ContentPackDocumentationTests",
+        "R102PairedReplayQualityTests",
+        "R118R163NvrAndImdsV6ReplayTests",
+        "Ga06CanonicalReplayLabelTests",
+        "Ga04ExistingRulePairedReplayTests",
+        "R118R163AuthorityAndAzureReplayTests",
+        "Ga07DevOpsTokenPairedReplayTests",
+        "Ga03ExistingRulePairedReplayTests",
+        "Ga05JenkinsCrumbPairedReplayTests",
+        "R118R163EcsDigestReplayTests",
+        "R275R343R485PairedReplayTests",
+        "SyntheticHoldoutContractTests",
+        "ContentPackLifecycleTests",
+        "Ga08DevOpsEnvironmentScopeTests",
+        "TestRepositoryPathsTests"
+      ],
+      "command": "scripts/verify-regression-cleanup.ps1; suite-specific build-command.txt and test-command.txt retained externally",
+      "artifactSha256": "A3D88304015CB47A2A00FD6677F2B2732EFA510C55F320B887D6D268ADA073CC",
+      "artifactHashIndependentlyVerified": false,
+      "provenance": "owner-console-transcript",
+      "sourceShaAttested": false,
+      "evidenceAdmitted": false,
+      "durationSeconds": {
+        "build": 47.742,
+        "test": 231.057
+      },
+      "warnings": 0,
+      "identities": {
+        "missing": 0,
+        "new": 0,
+        "unexpectedNew": 0,
+        "displayCollisionGroups": 0,
+        "sharedIdentityGroups": 0,
+        "indistinguishableRows": 0,
+        "status": "owner-reported-pass"
+      },
+      "notes": "67 repeated Windows subset cases across known 19 affected classes plus resolver tests; exact subset identities match. Not full external-layout coverage."
     }
   ],
   "openGates": [
-    "M09.3-4 clean warning-as-error builds, 14830 Windows, 667 CLI, external-layout regression for affected classes, exact identities and evidence packaging",
-    "Remaining repository-wide path inventory; full external-layout run if needed",
-    "R536 dedicated parser fault-injection, typed outcomes and trusted producer; remain fail-closed",
-    "Manual GUI, clean restart, live capture, incident linkage, independent detection precision/recall"
+    "R536 typed parser outcomes, fault isolation, bounded trusted observation window and evidence producer; remain fail-closed until qualified",
+    "Repository-wide fixture inventory and full external-layout execution if needed",
+    "Manual GUI, clean restart, live capture, incident linkage, independent detection precision/recall",
+    "Fresh Linux regression at accepted baseline"
   ],
   "exactIdEvidenceAdmissionChanged": false,
   "authorityChanged": false,
@@ -664,7 +802,7 @@
   "nextQualification": {
     "milestone": "M09.3-4",
     "sourceSha": "c1da921cd38b9f4b1b913c7103f6db94fda67c12",
-    "status": "partial-pass-correction-authored-unexecuted",
+    "status": "owner-reported-pass",
     "script": "scripts/verify-regression-cleanup.ps1",
     "baselineSourceSha": "aa075946e27c164f3a869638061e43549311ab96",
     "expectedWindows": 14830,
@@ -701,21 +839,26 @@
     "identityPolicy": "TRX-observable case IDs, class/method/display and multiplicity; unchanged case IDs required; repeated execution GUID rejected; report indistinguishable row counts"
   },
   "fullRegressionBaseline": {
-    "sourceSha": "aa075946e27c164f3a869638061e43549311ab96",
-    "documentationHeadAtExecution": "923c37daac122eeef929b1ceaa866f763107b6ed",
-    "windows": 14824,
+    "sourceSha": "c1da921cd38b9f4b1b913c7103f6db94fda67c12",
+    "documentationHeadAtExecution": "69555a9624f8eef8b4a3c1abf9d825668b4f9204",
+    "windows": 14830,
     "cli": 667,
-    "totalExecutedCasesAcrossSuites": 15491,
+    "totalExecutedCasesAcrossSuites": 15497,
+    "additionalRepeatedExternalLayoutExecutions": 67,
+    "totalExecutionsIncludingSubset": 15564,
     "failed": 0,
     "skipped": 0,
+    "warnings": 0,
     "status": "owner-reported-pass",
-    "relativeEvidenceDirectory": "M09-full-regression-20261201-150646",
+    "relativeEvidenceDirectory": "M09.3-4-cleanup-20261201-200145-93969d41",
     "integrityManifest": "integrity.csv",
-    "manifestSha256": "135F9412AA27BFE9D6183497A1EFD9CDF3CDDC3A09B87955859BDC6AD68C5F80",
-    "verifiedFiles": 18,
+    "manifestSha256": "C05E34151B1DBC138238CACADF916AFC43D9604F2933B41BE927A8D4500E2BFA",
+    "verifiedFiles": 50,
     "independentlyVerified": false,
-    "cliPopulation": "count reconciled to historical Windows 667 at 3b54c742b5b1d2bfafc2d25840a7dfa34ee46f65; individual identities not compared",
-    "limitations": "Windows host CLI execution, not fresh Linux qualification or field detection proof; 18 previously observed Windows warnings and seven CLI warnings remain."
+    "cliPopulation": "667 unchanged case identities compared to M09 baseline",
+    "windowsPopulation": "14824 previous identities preserved plus six resolver cases",
+    "externalLayout": "67/67 across selected classes; no missing/new identities compared with standard Windows subset",
+    "limitations": "Raw evidence not independently inspected; Windows host CLI only; full external-layout regression, live capture, detector accuracy, exact-ID admission and production release remain separate."
   },
   "qualificationIncidents": [
     {
@@ -794,5 +937,22 @@
       },
       "correctionSha": "c1da921cd38b9f4b1b913c7103f6db94fda67c12"
     }
-  ]
+  ],
+  "previousFullRegressionBaseline": {
+    "sourceSha": "aa075946e27c164f3a869638061e43549311ab96",
+    "documentationHeadAtExecution": "923c37daac122eeef929b1ceaa866f763107b6ed",
+    "windows": 14824,
+    "cli": 667,
+    "totalExecutedCasesAcrossSuites": 15491,
+    "failed": 0,
+    "skipped": 0,
+    "status": "owner-reported-pass",
+    "relativeEvidenceDirectory": "M09-full-regression-20261201-150646",
+    "integrityManifest": "integrity.csv",
+    "manifestSha256": "135F9412AA27BFE9D6183497A1EFD9CDF3CDDC3A09B87955859BDC6AD68C5F80",
+    "verifiedFiles": 18,
+    "independentlyVerified": false,
+    "cliPopulation": "count reconciled to historical Windows 667 at 3b54c742b5b1d2bfafc2d25840a7dfa34ee46f65; individual identities not compared",
+    "limitations": "Windows host CLI execution, not fresh Linux qualification or field detection proof; 18 previously observed Windows warnings and seven CLI warnings remain."
+  }
 }
