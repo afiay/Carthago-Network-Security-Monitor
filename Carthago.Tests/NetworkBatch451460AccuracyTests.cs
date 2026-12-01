@@ -29,7 +29,7 @@ public sealed class NetworkBatch451460AccuracyTests
         ("R457", "JETDIRECT_PRINTER_IDENTITY_AND_EXPOSURE_UNAVAILABLE", 9100, "TCP", "TCP", 1, 76, 5, 20),
         ("R458", "IPP_OPERATION_AND_RESPONSE_UNAVAILABLE", 631, "TCP", "HTTP", 1, 76, 5, 20),
         ("R459", "SMB_BROWSER_ELECTION_MESSAGE_UNAVAILABLE", 138, "UDP", "SMB", 1, 76, 5, 20),
-        ("R460", "NBNS_DISTINCT_NAME_SWEEP_UNAVAILABLE", 137, "UDP", "NBNS", 4, 76, 5, 20)
+        ("R460", "NO_MATCH", 137, "UDP", "NBNS", 8, 76, 1, 10)
     };
 
     public static IEnumerable<object[]> MissingProducerCases()
@@ -84,6 +84,13 @@ public sealed class NetworkBatch451460AccuracyTests
         };
         switch (id)
         {
+            case "R460":
+                // Match public metadata of a complete local NBNS question, but
+                // deliberately omit the capture-owned name digest.
+                record.Source = "10.94.2.11";
+                record.Length = 92;
+                record.L4Len = 50;
+                break;
             case "R451":
                 // A wire parser can label some MQTT CONNECT frames but does
                 // not attest anonymous flags or correlated CONNACK success.
@@ -152,6 +159,12 @@ public sealed class NetworkBatch451460AccuracyTests
         string id, string reason, int port, string transport, string application, string variation)
     {
         var record = Observation(id, port, transport, application);
+        var captureRule = id == "R460" ? CreateRule(id) : null;
+        Task<RuleEvaluationResult> EvaluateCase(TrafficRecord value, int seconds = 0)
+            => captureRule is null
+                ? Evaluate(id, value, seconds)
+                : captureRule.EvaluateAsync(new RuleEvaluationContext(
+                    value, Sensitivity.Balanced, Epoch.AddSeconds(seconds))).AsTask();
         switch (variation)
         {
             case "typed-observation":
@@ -200,11 +213,14 @@ public sealed class NetworkBatch451460AccuracyTests
                 record.IsUdp = transport == "TCP";
                 break;
             case "threshold-burst":
-                // Even the four-observation defaults R453/R456/R460
-                // cannot be satisfied by uncorroborated request shapes.
-                for (var i = 0; i < 5; i++)
-                    AssertMissingProducer(await Evaluate(id,
-                        Observation(id, port, transport, application), i * 10), reason);
+                // Exceed the current candidate threshold using unique IDs on
+                // the same detector; missing capture provenance must still fail closed.
+                for (var i = 0; i < (id == "R460" ? 9 : 5); i++)
+                {
+                    var sample = Observation(id, port, transport, application);
+                    if (id == "R460") sample.Id = Guid.NewGuid();
+                    AssertMissingProducer(await EvaluateCase(sample, i * (id == "R460" ? 1 : 10)), reason);
+                }
                 break;
             case "claimed-success":
                 record.Info = "CONNACK accepted; IPP job completed; SSDP response verified";
@@ -212,7 +228,7 @@ public sealed class NetworkBatch451460AccuracyTests
             case "duplicate-id":
                 var duplicate = Observation(id, port, transport, application);
                 duplicate.Id = record.Id;
-                AssertMissingProducer(await Evaluate(id, duplicate, 20), reason);
+                AssertMissingProducer(await EvaluateCase(duplicate, 20), reason);
                 break;
             case "spoofed-service-name":
                 record.HttpHost = "claimed-" + id.ToLowerInvariant() + ".example.test";
@@ -225,15 +241,13 @@ public sealed class NetworkBatch451460AccuracyTests
                 record.Info = "MQTT CONNECT; mDNS PTR; SSDP M-SEARCH; NBNS query";
                 break;
             case "after-cooldown":
-                AssertMissingProducer(await Evaluate(id,
-                    Observation(id, port, transport, application), 0), reason);
-                AssertMissingProducer(await Evaluate(id,
-                    Observation(id, port, transport, application), 31 * 60), reason);
+                AssertMissingProducer(await EvaluateCase(Observation(id, port, transport, application), 0), reason);
+                AssertMissingProducer(await EvaluateCase(Observation(id, port, transport, application), 31 * 60), reason);
                 break;
         }
 
-        var result = await Evaluate(id, record, variation == "after-cooldown" ? 62 * 60 : 60);
-        if (variation == "missing-source")
+        var result = await EvaluateCase(record, variation == "after-cooldown" ? 62 * 60 : 60);
+        if (id != "R460" && (variation == "missing-source"))
         {
             Assert.False(result.Matched);
             Assert.Empty(result.Events);
@@ -256,7 +270,7 @@ public sealed class NetworkBatch451460AccuracyTests
         yield return new object[] { "R457", 1, 76, 5, 20 };
         yield return new object[] { "R458", 1, 76, 5, 20 };
         yield return new object[] { "R459", 1, 76, 5, 20 };
-        yield return new object[] { "R460", 4, 76, 5, 20 };
+        yield return new object[] { "R460", 8, 76, 1, 10 };
     }
 
     [Theory]
@@ -266,7 +280,9 @@ public sealed class NetworkBatch451460AccuracyTests
     {
         var profile = CreateRule(id).PrecisionProfile;
 
-        Assert.Equal(RuleRuntimeMode.Alert, profile.DefaultMode);
+        Assert.Equal(id == "R460" ? RuleRuntimeMode.Shadow : RuleRuntimeMode.Alert, profile.DefaultMode);
+        if (id == "R460")
+            Assert.Equal(RulePrecisionMaturity.Candidate, profile.Maturity);
         Assert.Equal(threshold, profile.Threshold);
         Assert.Equal(confidence, profile.MinimumConfidence);
         Assert.Equal(TimeSpan.FromMinutes(windowMinutes), profile.Window);
