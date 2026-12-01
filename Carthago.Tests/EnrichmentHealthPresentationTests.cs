@@ -89,14 +89,14 @@ public sealed class EnrichmentHealthPresentationTests
                 ["whois"] = new(1, 0, 0, 0, 0, 0, 5, 5),
                 [secret] = new(1, 0, 0, 0, 0, 0, 5, 5)
             },
-            EnrichmentStorage = new(new(1, 32, 0), new(2, 32, 1),
-                new(1, 1, secret))
+            EnrichmentStorage = new(Destinations: new(2, 32, 1), Assets: new(1, 32, 0),
+                Checkpoints: new(1, 1, secret))
         };
         var now = System.DateTimeOffset.Parse("2026-11-17T05:00:00Z");
         var json = EnrichmentHealthPresentation.ExportCounters(stats, now, 42, now);
         using var doc = System.Text.Json.JsonDocument.Parse(json);
         var providers = doc.RootElement.GetProperty("providers");
-        Assert.Equal(1, providers.EnumerateObject().Count());
+        Assert.Single(providers.EnumerateObject());
         Assert.Equal(1, providers.GetProperty("whois").GetProperty("Success").GetInt64());
         Assert.False(providers.TryGetProperty(secret, out _));
         Assert.DoesNotContain(secret, json);
@@ -104,6 +104,9 @@ public sealed class EnrichmentHealthPresentationTests
         Assert.Equal(1, storage.GetProperty("checkpointFailures").GetInt64());
         Assert.True(storage.GetProperty("checkpointDiagnosticPresent").GetBoolean());
         Assert.Equal(1, storage.GetProperty("destinations").GetProperty("Rejected").GetInt64());
+        Assert.Equal(2, storage.GetProperty("destinations").GetProperty("Count").GetInt32());
+        Assert.Equal(0, storage.GetProperty("assets").GetProperty("Rejected").GetInt64());
+        Assert.Equal(1, storage.GetProperty("assets").GetProperty("Count").GetInt32());
     }
 
     [Fact]
@@ -320,7 +323,9 @@ public sealed class EnrichmentHealthPresentationTests
         Assert.Contains("WARNING: invalid provider outcome, cache-path or latency counters", display.Summary);
         var row = display.Providers.Single(p => p.Provider == "whois");
         Assert.Equal(success, row.Success);
-        Assert.Equal(success == 0 ? "—" : "100.0%", row.SuccessShare);
+        // An inconsistent duration snapshot must suppress both derived metrics.
+        Assert.Equal("—", row.SuccessShare);
+        Assert.Equal("—", row.Latency);
     }
 
     [Fact]
@@ -402,7 +407,7 @@ public sealed class EnrichmentHealthPresentationTests
     }
 
     [Fact]
-    public void Geo_Lookup_Failure_Share_Uses_Exact_Overflowing_Attempt_Population()
+    public void Geo_Lookup_Overflow_Retains_Exact_Attempt_Population_Without_Derived_Rate()
     {
         var stats = new TrafficCaptureService.StatsSnapshot
         {
@@ -410,7 +415,8 @@ public sealed class EnrichmentHealthPresentationTests
         };
         var summary = EnrichmentHealthPresentation.Build(stats).Summary;
         Assert.Contains("City: 18446744073709551614 attempts", summary);
-        Assert.Contains("failure share 50.0%", summary);
+        Assert.Contains("failed (failure share —)", summary);
+        Assert.DoesNotContain("failure share 50.0%", summary);
         Assert.Contains("WARNING: GeoIP lookup outcome counters invalid or exceed Int64", summary);
     }
 
@@ -947,11 +953,12 @@ public sealed class EnrichmentHealthPresentationTests
         long writes, long failures)
     {
         var summary = EnrichmentHealthPresentation.StorageSummary(new(
-            new(assetCount, assetLimit, assetRejected),
-            new(destinationCount, destinationLimit, destinationRejected),
-            new(writes, failures, null)));
+            Destinations: new(destinationCount, destinationLimit, destinationRejected),
+            Assets: new(assetCount, assetLimit, assetRejected),
+            Checkpoints: new(writes, failures, null)));
         Assert.Contains("WARNING: enrichment registry capacity or checkpoint counters inconsistent", summary);
-        Assert.Contains($"Current/last session assets: {assetCount}/{assetLimit}", summary);
+        Assert.Contains($"Current/last session assets: {assetCount}/{assetLimit}, capacity-rejected observations: {assetRejected}", summary);
+        Assert.Contains($"external destinations: {destinationCount}/{destinationLimit}, capacity-rejected observations: {destinationRejected}", summary);
         Assert.Contains($"Checkpoint writes: {writes}, failures: {failures}", summary);
     }
 
