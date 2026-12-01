@@ -15,7 +15,7 @@
   },
   "currentImplementation": {
     "milestone": "M09.3-4",
-    "sourceSha": "3a3de91902635021b57be8d7017be393521c5bbc",
+    "sourceSha": "9754073123e5bd6c8ada7af8bca02effc305c533",
     "parentBaselineDocumentationSha": "c5f940cd02270ed0d493ec8c110270f386d9b465",
     "status": "authored-unexecuted",
     "changedFiles": [
@@ -97,7 +97,15 @@
       "provenance": "reconciled owner transcripts by xUnit failed display identity; not original TRX comparison"
     },
     "scope": "Test and qualification tooling plus explicit optional content pack replay root. Default runtime benchmark path behavior unchanged. No detector mode, rule registration, confidence, holdout data or evidence admission changed.",
-    "limitations": "No local Windows compilation, PowerShell syntax execution, test run or full external-layout regression performed. Test assembly checkout path metadata requires rebuild after moving checkout. Existing default benchmark root remains layout-dependent unless caller supplies explicit root; repository-wide fixture inventory not established."
+    "limitations": "No local Windows compilation, PowerShell syntax execution, test run or full external-layout regression performed. Test assembly checkout path metadata requires rebuild after moving checkout. Existing default benchmark root remains layout-dependent unless caller supplies explicit root; repository-wide fixture inventory not established.",
+    "previousSourceSha": "3a3de91902635021b57be8d7017be393521c5bbc",
+    "qualificationRunnerCorrection": {
+      "file": "scripts/verify-regression-cleanup.ps1",
+      "sourceSha": "9754073123e5bd6c8ada7af8bca02effc305c533",
+      "comparison": "TRX case GUID + class + method + display + occurrence multiplicity; each execution GUID must be valid and unique within run; no comparison of execution GUID across runs",
+      "selfTest": "synthetic duplicate display, shared case/display multiplicity, reorder invariance, duplicate execution rejection",
+      "limitations": "Exact comparison is limited to TRX-observable identities and multiplicities. Repeated identical case ID/display rows cannot be individually distinguished; report their count. Cross-run case ID stability and actual baseline compatibility pending owner execution."
+    }
   },
   "migration": {
     "status": "owner-reported-pass",
@@ -599,8 +607,8 @@
   },
   "nextQualification": {
     "milestone": "M09.3-4",
-    "sourceSha": "3a3de91902635021b57be8d7017be393521c5bbc",
-    "status": "not-executed",
+    "sourceSha": "9754073123e5bd6c8ada7af8bca02effc305c533",
+    "status": "blocked-first-attempt-correction-authored-unexecuted",
     "script": "scripts/verify-regression-cleanup.ps1",
     "baselineSourceSha": "aa075946e27c164f3a869638061e43549311ab96",
     "expectedWindows": 14830,
@@ -633,7 +641,8 @@
     "externalLayoutPopulation": "derive from corresponding successful full Windows TRX; compare exact class/display identities",
     "buildPolicy": "nonincremental Release warning-as-error builds; no-build test only after successful build",
     "evidencePolicy": "verify original baseline manifest and artifacts first, unique external evidence directory; hash snapshot before creating manifest; verify complete inventory and size/hash; preserve failures",
-    "executionGate": "all three test executions, exact identity comparisons and evidence packaging must pass"
+    "executionGate": "all three test executions, exact identity comparisons and evidence packaging must pass",
+    "identityPolicy": "TRX-observable case IDs, class/method/display and multiplicity; unchanged case IDs required; repeated execution GUID rejected; report indistinguishable row counts"
   },
   "fullRegressionBaseline": {
     "sourceSha": "aa075946e27c164f3a869638061e43549311ab96",
@@ -651,5 +660,20 @@
     "independentlyVerified": false,
     "cliPopulation": "count reconciled to historical Windows 667 at 3b54c742b5b1d2bfafc2d25840a7dfa34ee46f65; individual identities not compared",
     "limitations": "Windows host CLI execution, not fresh Linux qualification or field detection proof; 18 previously observed Windows warnings and seven CLI warnings remain."
-  }
+  },
+  "qualificationIncidents": [
+    {
+      "milestone": "M09.5",
+      "sourceSha": "3a3de91902635021b57be8d7017be393521c5bbc",
+      "documentationHead": "a2c67f2e45db7c1ee011740397a7fa4ce28f7f5a",
+      "status": "owner-reported-blocked-preflight",
+      "stage": "baseline TRX identity parsing before new regression execution",
+      "error": "Duplicate test identity: SensitiveTelemetryContractTests.R163_Rejects_Invalid_Request_Target_Whitespace_Or_Control (truncated theory display name)",
+      "provenance": "owner-console-transcript",
+      "newTestExecution": false,
+      "newRunDirectoryCreated": false,
+      "rootCause": "Parser assumed class + display name was unique. Source contains separate long theory inputs differing beyond truncated prefix. Original raw TRX not independently inspected.",
+      "correctionSha": "9754073123e5bd6c8ada7af8bca02effc305c533"
+    }
+  ]
 }
