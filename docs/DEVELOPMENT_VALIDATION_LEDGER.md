@@ -1,3 +1,14 @@
+## 2026-12-01 — M10.3 bounded window acceptance
+
+### M10.3 — accepted standard-layout regression
+
+Owner execution at `ebd7825d5ffcd829a8ba8c792b90b4c071daf88f`, documentation HEAD `4a4fab49efc7d1a8241a62b559e8c17af83d6a8f`: **14887/14887 Windows, 667/667 CLI**, 15554 total cases, zero warnings/errors and zero failed/skipped. Both build/test exits 0. Windows identities missing 0/new 20/unexpected 0; CLI identities missing/new/unexpected 0; zero indistinguishable rows. Evidence `M10.3-parser-observation-windows-20261201-223959-831eefdc`, 37 files verified; manifest SHA256 `51AC6A2DEF1141DD9A3ED3FF132C4FC70B580B45AD852882CA0FF9806A9CFA45`.
+
+- Windows: TRX SHA256 `45959A0532ED8CBA764BA82FE6BEE98591728DD39214D1DD3977E1DA9D62FE0C`; build 99.395 s, test 292.969 s.
+- CLI: TRX SHA256 `990E8C2E4356FA4C9CDE7C75133E9209F80325E663BF3A717B15EE9791627842`; build 7.327 s, test 7.438 s.
+
+External layout not rerun. Raw evidence not independently inspected. Completion-window software acceptance only; no physical deduplication, capture completeness, decoder eligibility, calibration, field accuracy or R536 authority. Prior baseline preserved.
+
 ## 2026-12-01 — M10.3 bounded completion-time windows implementation
 
 Source `ebd7825d5ffcd829a8ba8c792b90b4c071daf88f` after accepted M10.2 `8e42400d0668855afd39cd83a6814d4667ad1c9a`. Four source/test/runner files; bounded active/latest closed diagnostic intervals, monotonic timing, session and completion-sequence integrity, explicit skipped/rejected counts, legacy counting preserved. Twenty new Facts. AUTHORED-UNEXECUTED: clean warning-as-error full regression 14887 Windows and 667 CLI, exact identity preservation plus 20 new cases, verified external evidence. No physical packet deduplication or capture completeness proof; no R536 promotion, calibrated rate or field accuracy. [Parser design](05-detection-quality/R536_PARSER_TELEMETRY.md), [recovery report](05-detection-quality/REGRESSION_RECOVERY_20261201.md), [machine receipts](05-detection-quality/regression-recovery-20261201.json).
