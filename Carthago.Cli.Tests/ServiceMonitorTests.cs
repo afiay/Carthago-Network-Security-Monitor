@@ -81,25 +81,27 @@ public sealed class ServiceMonitorTests
     {
         var adapter = new Fake();
         var entered = new TaskCompletionSource<bool>(TaskCreationOptions.RunContinuationsAsynchronously);
-        var release = new TaskCompletionSource<bool>(TaskCreationOptions.RunContinuationsAsynchronously);
+        using var release = new ManualResetEventSlim(false);
         using var run = new ServiceMonitorRun(new("id", null, 1, false),
             _ => Task.FromResult<IForegroundCapture>(adapter), TextWriter.Null,
             sample: _ =>
             {
                 entered.TrySetResult(true);
-                release.Task.WaitAsync(TimeSpan.FromSeconds(5)).GetAwaiter().GetResult();
+                // The publication callback is synchronous; gate it with a bounded event.
+                if (!release.Wait(TimeSpan.FromSeconds(5)))
+                    throw new TimeoutException("Synthetic publication gate was not released.");
             });
         try
         {
             await entered.Task.WaitAsync(TimeSpan.FromSeconds(5));
             Assert.False(run.Started.IsCompleted);
             Assert.True(adapter.CaptureRequested);
-            release.TrySetResult(true);
+            release.Set();
             await run.Started.WaitAsync(TimeSpan.FromSeconds(5));
         }
         finally
         {
-            release.TrySetResult(true);
+            release.Set();
             run.RequestStop();
             Assert.Equal(130, await run.Completion.WaitAsync(TimeSpan.FromSeconds(5)));
         }
@@ -125,13 +127,15 @@ public sealed class ServiceMonitorTests
     {
         var adapter = new Fake();
         var entered = new TaskCompletionSource<bool>(TaskCreationOptions.RunContinuationsAsynchronously);
-        var release = new TaskCompletionSource<bool>(TaskCreationOptions.RunContinuationsAsynchronously);
+        using var release = new ManualResetEventSlim(false);
         using var run = new ServiceMonitorRun(new("id", null, 1, false),
             _ => Task.FromResult<IForegroundCapture>(adapter), TextWriter.Null,
             sample: _ =>
             {
                 entered.TrySetResult(true);
-                release.Task.WaitAsync(TimeSpan.FromSeconds(5)).GetAwaiter().GetResult();
+                // The publication callback is synchronous; gate it with a bounded event.
+                if (!release.Wait(TimeSpan.FromSeconds(5)))
+                    throw new TimeoutException("Synthetic publication gate was not released.");
             });
         try
         {
@@ -140,7 +144,7 @@ public sealed class ServiceMonitorTests
         }
         finally
         {
-            release.TrySetResult(true);
+            release.Set();
             run.RequestStop();
             Assert.Equal(130, await run.Completion.WaitAsync(TimeSpan.FromSeconds(5)));
         }
