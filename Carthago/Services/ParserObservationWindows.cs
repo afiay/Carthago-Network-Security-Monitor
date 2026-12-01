@@ -16,7 +16,10 @@ public sealed record ParserObservationInterval(long Index, bool Closed,
 public sealed record ParserObservationWindowSnapshot(Guid SessionId, TimeSpan Duration,
     ParserObservationInterval Current, ParserObservationInterval? LatestClosed,
     long LastAcceptedSequence, long SkippedIntervals, long RejectedObservations,
-    bool SequenceAndClockConsistent);
+    bool SequenceAndClockConsistent)
+{
+    public ParserRateDiagnostic? RateDiagnostic { get; init; }
+}
 
 // Single-owner serialization: the Npcap diagnostics gate protects every call.
 // Constant storage: active counters plus one immutable closed interval.
@@ -35,6 +38,7 @@ internal sealed class ParserObservationWindows
     private readonly long[] _adapter = new long[Enum.GetValues<NpcapParseOutcomeKind>().Length + 1];
     private readonly long[] _core = new long[Enum.GetValues<PortableFrameOutcomeKind>().Length + 1];
     private ParserObservationInterval? _latestClosed;
+    private readonly ParserRateDiagnostics _rate = new();
 
     internal ParserObservationWindows(Guid session, TimeSpan duration, TimeProvider clock)
     {
@@ -70,6 +74,8 @@ internal sealed class ParserObservationWindows
         if (next != _index)
         {
             _latestClosed = CopyInterval(true);
+            if (next - _index == 1) _rate.ObserveClosed(_latestClosed);
+            else _rate.OnGap(next - 1);
             // Do not fabricate observed zero-count intervals after a long gap.
             _skipped += next - _index - 1;
             _index = next;
@@ -128,7 +134,11 @@ internal sealed class ParserObservationWindows
     internal ParserObservationWindowSnapshot Snapshot()
     {
         Advance();
+        if (!_consistent) _rate.Invalidate();
         return new(_session, _duration, CopyInterval(false), _latestClosed,
-            _lastSequence, _skipped, _rejected, _consistent);
+            _lastSequence, _skipped, _rejected, _consistent)
+        {
+            RateDiagnostic = _rate.Current
+        };
     }
 }
