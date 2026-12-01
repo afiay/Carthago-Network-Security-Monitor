@@ -647,7 +647,7 @@ namespace Carthago.Services
             // Exactly one coarse outcome for each completed adapter observation.
             // Only exceptions retain the historical lifetime parse-error count.
             var outcome = _packetHandler.ObservePacket(packet);
-            diagnostics.Record(outcome.Kind);
+            diagnostics.Record(outcome);
             if (outcome.Error is { } error)
             {
                 Interlocked.Increment(ref _packetsParseErrors);
