@@ -1,3 +1,14 @@
+## 2026-12-01 — M10.1 Npcap diagnostics acceptance
+
+### M10.1 — accepted standard-layout regression
+
+Owner execution at `74f318ee890257b47971a9643ccfd2376fa31c81`, documentation HEAD `d1438fdaa08dd6c8d0a217f04d2d00b5dfc2c1dc`: **14842/14842 Windows, 667/667 CLI**, 15509 total executions, zero warnings/errors and zero failed/skipped. Both clean warning-as-error build and test exits 0. Windows identities missing 0/new 12/unexpected 0; CLI identities missing/new/unexpected 0; zero indistinguishable rows. Evidence `M10.1-npcap-diagnostics-20261201-215215-ac68ac6e`, 37 files verified; manifest SHA256 `9874068EE59A41D2C30A2C784AB9CC868222BB785349A1D5CCC07E413C7E9331`.
+
+- Windows: TRX SHA256 `8356F2C825DC4D27B836253EF97478344CCE2E54C57B246E83010F1F0C4CE2A2`; build 109.25 s, test 311.815 s.
+- CLI: TRX SHA256 `5A1571E4333DA854CB3FA5C28087B1D64D58A5A561D4C24799F31FA3BEFF5C3F`; build 6.417 s, test 7.348 s.
+
+External layout not rerun. Raw artifacts not independently inspected. Synthetic adapter diagnostics acceptance only; native capture, actual restart, protocol-decoder attribution, bounded rates and R536 remain separate. R536 remains fail-closed. Prior M09 baseline preserved.
+
 ## 2026-12-01 — M10.1 typed Npcap adapter diagnostics implementation
 
 Source `74f318ee890257b47971a9643ccfd2376fa31c81` after qualified M09 `c1da921cd38b9f4b1b913c7103f6db94fda67c12`. Five source/test/runner files; separate raw acquisition from shared processor exception and ambiguous null returns, session-owned coherent diagnostics and secondary post-parse count. Original parser contract and R536 fail-closed authority unchanged. Twelve authored helper/concurrency/idle tests; no new native capture, decoder-specific evidence or rate calibration. NpcapDiagnostics runner profile requires clean warning-as-error builds, 14842 Windows and 667 CLI, exact identity preservation plus 12 new cases, verified evidence. External layout not rerun in this profile. AUTHORED-UNEXECUTED. [R536 engineering design](05-detection-quality/R536_PARSER_TELEMETRY.md), [recovery report](05-detection-quality/REGRESSION_RECOVERY_20261201.md), [machine receipts](05-detection-quality/regression-recovery-20261201.json).
