@@ -117,10 +117,10 @@ public sealed class DetectionActivityDiagnosisTests
     }
 
     [Theory]
-    [InlineData(null, 5, "FIRST SNAPSHOT")]
-    [InlineData(5, 5, "NO NEW ENGINE EVALUATIONS")]
-    [InlineData(5, 7, "2 new calls")]
-    [InlineData(7, 1, "COUNTERS RESET")]
+    [InlineData(null, 5L, "FIRST SNAPSHOT")]
+    [InlineData(5L, 5L, "NO NEW ENGINE EVALUATIONS")]
+    [InlineData(5L, 7L, "2 new calls")]
+    [InlineData(7L, 1L, "COUNTERS RESET")]
     public void Progress_Uses_Two_Snapshots_Without_Claiming_Rule_Matches(
         long? prior, long current, string expected)
     {
