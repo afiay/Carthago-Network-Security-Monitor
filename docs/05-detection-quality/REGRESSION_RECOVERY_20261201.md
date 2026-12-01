@@ -96,6 +96,16 @@ Owner run at `9754073123e5bd6c8ada7af8bca02effc305c533` (documentation HEAD `84f
 
 Retry correction `c1da921cd38b9f4b1b913c7103f6db94fda67c12`: remove invalid comment delimiter without changing AssemblyMetadata configuration. Exact corrected XML bytes matched Git blob `c783787e39b868039b678ebf50668bf2bef54686` and parsed successfully using Python XML parser. Repository read confirmed missing root Carthago.sln marker, verified Carthago/Carthago.csproj and normal-browsing replay fixture; resolver and its new test now use actual application project marker. Retry runner accepts only original baseline, reviewed blocked source or expected source, requires ancestor relationship and detached checkout, and parses suite project XML before MSBuild. No additional test cases; expected 14830 Windows, 667 CLI. Seven CLI warning locations qualified at prior source; 18 known Windows warning locations remain awaiting clean build. Corrected revision AUTHORED-UNEXECUTED, repeat full gate rather than transferring acceptance to untested revision. No detection-policy, frozen fixture data, or exact-ID admission changes.
 
+### M09.3-4 consolidated cleanup acceptance — 2026-12-01
+
+Owner execution at `c1da921cd38b9f4b1b913c7103f6db94fda67c12`, documentation HEAD `69555a9624f8eef8b4a3c1abf9d825668b4f9204`: **14830/14830 Windows, 667/667 CLI, 67/67 selected external-layout tests**, zero failed/skipped. All three nonincremental warning-as-error builds report zero warnings/errors; all build and test exits 0. Standard populations total 15497; 67 repeated subset executions bring execution count to 15564, not additional distinct tests. Windows identities missing 0/new 6/unexpected 0; CLI and external-layout identities missing/new/unexpected 0. Five Windows and one CLI display collision groups resolved, zero indistinguishable rows. Historical 49 external-only failures addressed within the selected population; no claim of full external-layout qualification. Evidence `M09.3-4-cleanup-20261201-200145-93969d41`: manifest SHA256 `C05E34151B1DBC138238CACADF916AFC43D9604F2933B41BE927A8D4500E2BFA`, 50 files verified by owner. TRX hashes and durations:
+
+- Windows: `5B33785E2C8026349E9D4710CFFE2797FC13BD29E5AD34EB7A12BF04808E2E8E`; build 135.019 s, test 290.845 s.
+- CLI: `F00D22D9FBB7F7A104215710570AB9877E8CB7B70E1063E9D07FF91908048433`; build 6.581 s, test 7.094 s.
+- ExternalLayout: `A3D88304015CB47A2A00FD6677F2B2732EFA510C55F320B887D6D268ADA073CC`; build 47.742 s, test 231.057 s.
+
+Original blocked attempts preserved. All 25 known diagnostics now absent from these clean builds. Prior M09 accepted baseline retained as history. No raw artifact independent verification, new Linux qualification, detector accuracy improvement, exact-ID admission, or release approval inferred. Next: R536 trusted parser telemetry engineering, starting with typed outcomes and fault isolation without promoting the rule.
+
 ## Evidence policy (effective now)
 
 - Repository: implementation design/decisions, milestone acceptance ledger, machine-readable metadata and source references; original captures, TRX, logs, sensitive local paths and credentials remain outside version control.
