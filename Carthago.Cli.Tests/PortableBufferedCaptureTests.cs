@@ -70,13 +70,14 @@ public sealed class PortableBufferedCaptureTests
         internal bool BlockAtEnd,FailStart,FailRead,FailStop,FailDispose;
         internal int ReadCount,Stops,Disposals;
         internal readonly TaskCompletionSource<bool> Blocked=new(TaskCreationOptions.RunContinuationsAsynchronously);
+        internal ManualResetEventSlim? BlockedSignal;
         public ValueTask<int> StartAsync(CancellationToken token)
             =>FailStart?ValueTask.FromException<int>(new InvalidOperationException()):ValueTask.FromResult(101);
         public async ValueTask<PortableCaptureFrame?> ReadAsync(CancellationToken token)
         {
             if(ReadCount<Count)return Frame(ReadCount++);
             if(FailRead)throw new InvalidOperationException();
-            if(BlockAtEnd){Blocked.TrySetResult(true);await Task.Delay(Timeout.InfiniteTimeSpan,token);}
+            if(BlockAtEnd){Blocked.TrySetResult(true);BlockedSignal?.Set();await Task.Delay(Timeout.InfiniteTimeSpan,token);}
             return null;
         }
         public ValueTask StopAsync(){Stops++;return FailStop?ValueTask.FromException(new InvalidOperationException()):ValueTask.CompletedTask;}
@@ -116,15 +117,24 @@ public sealed class PortableBufferedCaptureTests
     [Fact]
     public async Task ObserverFailureAbandonsRemainingAcceptedFramesAndStopsReading()
     {
-        var s=new Source{BlockAtEnd=true};using var cancel=new CancellationTokenSource();
+        using var producerAtEnd = new ManualResetEventSlim(false);
+        var s=new Source{BlockAtEnd=true,BlockedSignal=producerAtEnd};using var cancel=new CancellationTokenSource();
+        int observedAfterProducer = 0;
         // Wait for producer to enqueue all three before failing first observation.
         var run=PortableBufferedCaptureRun.RunAsync(s,new[]{"R589"},cancel.Token,10,4096,
-            observe:_=>{s.Blocked.Task.WaitAsync(TimeSpan.FromSeconds(5)).GetAwaiter().GetResult();throw new InvalidOperationException();});
+            observe:_=>
+            {
+                if (!producerAtEnd.Wait(TimeSpan.FromSeconds(5)))
+                    throw new TimeoutException("Producer did not reach the synthetic end gate.");
+                Interlocked.Exchange(ref observedAfterProducer, 1);
+                throw new InvalidOperationException();
+            });
         try
         {
             var r=await run.WaitAsync(TimeSpan.FromSeconds(10));
             Assert.Equal(PortableCaptureRun.Completion.Failed,r.Status);
             Assert.Equal("observation_failed",r.Failure);
+            Assert.Equal(1, Volatile.Read(ref observedAfterProducer));
             Assert.Equal(1L,r.Pipeline.Processed);Assert.Equal(2L,r.Pipeline.Abandoned);
             Assert.Equal(0,r.Pipeline.Pending);Assert.Equal(1,s.Stops);Assert.Equal(1,s.Disposals);
             Balanced(r.Pipeline);
