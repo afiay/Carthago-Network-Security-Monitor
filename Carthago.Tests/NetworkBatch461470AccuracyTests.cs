@@ -22,7 +22,7 @@ public sealed class NetworkBatch461470AccuracyTests
     {
         ("R461", "DHCP_DISTINCT_CLIENT_LEASE_EXHAUSTION_UNAVAILABLE", 67, "UDP", "DHCP", 1, 76, 5, 20),
         ("R462", "DHCP_OFFER_SERVER_AUTHORITY_UNAVAILABLE", 68, "UDP", "DHCP", 1, 76, 5, 20),
-        ("R463", "ARP_GRATUITOUS_RATE_BASELINE_UNAVAILABLE", 0, "ARP", "ARP", 4, 76, 5, 20),
+        ("R463", "NO_MATCH", 0, "ARP", "ARP", 16, 76, 1, 10),
         ("R464", "ARP_IP_MAC_BINDING_TRANSITIONS_UNAVAILABLE", 0, "ARP", "ARP", 1, 76, 5, 20),
         ("R465", "IPV6_ROUTER_ADVERTISEMENT_PREFIX_HISTORY_UNAVAILABLE", 0, "ICMPv6", "ICMPv6", 1, 76, 5, 20),
         ("R466", "WIFI_CONTROLLER_IDENTITY_AND_PROBE_OUTCOME_UNAVAILABLE", 443, "TCP", "HTTP", 1, 76, 5, 20),
@@ -92,7 +92,12 @@ public sealed class NetworkBatch461470AccuracyTests
                 break;
             case "R463":
                 record.MacSource = "02:00:00:00:00:01";
+                record.MacDestination = "FF:FF:FF:FF:FF:FF";
+                record.Destination = record.Source;
+                record.IpVersion = null;
+                record.ProtocolVersion = "ARP/IPv4";
                 record.Info = "gratuitous ARP";
+                // No capture-owned sender-MAC consistency flag.
                 break;
             case "R464":
                 record.MacSource = "02:00:00:00:00:02";
@@ -163,6 +168,12 @@ public sealed class NetworkBatch461470AccuracyTests
         string id, string reason, int port, string transport, string application, string variation)
     {
         var record = Observation(id, port, transport, application);
+        var captureRule = id == "R463" ? CreateRule(id) : null;
+        Task<RuleEvaluationResult> EvaluateCase(TrafficRecord value, int seconds = 0)
+            => captureRule is null
+                ? Evaluate(id, value, seconds)
+                : captureRule.EvaluateAsync(new RuleEvaluationContext(
+                    value, Sensitivity.Balanced, Epoch.AddSeconds(seconds))).AsTask();
         switch (variation)
         {
             case "typed-observation":
@@ -217,11 +228,14 @@ public sealed class NetworkBatch461470AccuracyTests
                 record.IsUdp = transport == "TCP";
                 break;
             case "threshold-burst":
-                // Even the four-observation defaults R463/R470
-                // cannot be satisfied by uncorroborated request shapes.
-                for (var i = 0; i < 5; i++)
-                    AssertMissingProducer(await Evaluate(id,
-                        Observation(id, port, transport, application), i * 10), reason);
+                // Exceed the current candidate threshold using unique IDs on
+                // the same detector; missing capture provenance must still fail closed.
+                for (var i = 0; i < (id == "R463" ? 17 : 5); i++)
+                {
+                    var sample = Observation(id, port, transport, application);
+                    if (id == "R463") sample.Id = Guid.NewGuid();
+                    AssertMissingProducer(await EvaluateCase(sample, i * (id == "R463" ? 1 : 10)), reason);
+                }
                 break;
             case "claimed-success":
                 record.Info = "DHCP lease exhausted; rogue server verified; ADB authorized; MDM enrolled";
@@ -229,7 +243,7 @@ public sealed class NetworkBatch461470AccuracyTests
             case "duplicate-id":
                 var duplicate = Observation(id, port, transport, application);
                 duplicate.Id = record.Id;
-                AssertMissingProducer(await Evaluate(id, duplicate, 20), reason);
+                AssertMissingProducer(await EvaluateCase(duplicate, 20), reason);
                 break;
             case "spoofed-service-name":
                 record.HttpHost = "claimed-" + id.ToLowerInvariant() + ".example.test";
@@ -242,15 +256,13 @@ public sealed class NetworkBatch461470AccuracyTests
                 record.Info = "DHCP OFFER; gratuitous ARP; SLAAC prefix; CAPWAP; ADB";
                 break;
             case "after-cooldown":
-                AssertMissingProducer(await Evaluate(id,
-                    Observation(id, port, transport, application), 0), reason);
-                AssertMissingProducer(await Evaluate(id,
-                    Observation(id, port, transport, application), 21 * 60), reason);
+                AssertMissingProducer(await EvaluateCase(Observation(id, port, transport, application), 0), reason);
+                AssertMissingProducer(await EvaluateCase(Observation(id, port, transport, application), 21 * 60), reason);
                 break;
         }
 
-        var result = await Evaluate(id, record, variation == "after-cooldown" ? 42 * 60 : 60);
-        if (variation == "missing-source" || variation == "missing-destination")
+        var result = await EvaluateCase(record, variation == "after-cooldown" ? 42 * 60 : 60);
+        if (id != "R463" && (variation == "missing-source" || variation == "missing-destination"))
         {
             Assert.False(result.Matched);
             Assert.Empty(result.Events);
@@ -266,7 +278,7 @@ public sealed class NetworkBatch461470AccuracyTests
     {
         yield return new object[] { "R461", 1, 76, 5, 20 };
         yield return new object[] { "R462", 1, 76, 5, 20 };
-        yield return new object[] { "R463", 4, 76, 5, 20 };
+        yield return new object[] { "R463", 16, 76, 1, 10 };
         yield return new object[] { "R464", 1, 76, 5, 20 };
         yield return new object[] { "R465", 1, 76, 5, 20 };
         yield return new object[] { "R466", 1, 76, 5, 20 };
@@ -283,7 +295,9 @@ public sealed class NetworkBatch461470AccuracyTests
     {
         var profile = CreateRule(id).PrecisionProfile;
 
-        Assert.Equal(RuleRuntimeMode.Alert, profile.DefaultMode);
+        Assert.Equal(id == "R463" ? RuleRuntimeMode.Shadow : RuleRuntimeMode.Alert, profile.DefaultMode);
+        if (id == "R463")
+            Assert.Equal(RulePrecisionMaturity.Candidate, profile.Maturity);
         Assert.Equal(threshold, profile.Threshold);
         Assert.Equal(confidence, profile.MinimumConfidence);
         Assert.Equal(TimeSpan.FromMinutes(windowMinutes), profile.Window);
