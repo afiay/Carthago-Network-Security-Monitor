@@ -7,9 +7,9 @@ namespace Carthago.Tests;
 public sealed class TestRepositoryPathsTests
 {
     [Fact]
-    public void BuildCheckoutContainsSolutionAndReplayFixtures()
+    public void BuildCheckoutContainsProjectAndReplayFixtures()
     {
-        Assert.True(File.Exists(TestRepositoryPaths.Resolve("Carthago.sln")));
+        Assert.True(File.Exists(TestRepositoryPaths.Resolve("Carthago", "Carthago.csproj")));
         Assert.True(File.Exists(TestRepositoryPaths.Resolve("Tests", "RuleReplaySamples",
             "benign", "normal-browsing.json")));
     }
