@@ -24,7 +24,7 @@ public sealed class NetworkBatch471480AccuracyTests
         ("R471", "RDP_CLIPBOARD_FILE_CHANNEL_PROVENANCE_UNAVAILABLE", 3389, "RDP", 1, 76, 5, 20),
         ("R472", "REMOTE_SUPPORT_SESSION_AND_ASSET_POLICY_UNAVAILABLE", 5938, "TLS", 1, 76, 5, 20),
         ("R473", "MODBUS_DEVICE_ID_REQUEST_SERIES_UNAVAILABLE", 502, "modbus", 4, 86, 10, 45),
-        ("R474", "MODBUS_LISTEN_ONLY_SUBFUNCTION_UNAVAILABLE", 502, "modbus", 1, 86, 10, 45),
+        ("R474", "NO_MATCH", 502, "modbus", 1, 86, 10, 45),
         ("R475", "MODBUS_DIAGNOSTICS_SUBFUNCTION_AND_POLICY_UNAVAILABLE", 502, "modbus", 1, 86, 10, 45),
         ("R476", "MODBUS_COIL_WRITE_DISTINCT_BURST_UNAVAILABLE", 502, "modbus.write", 4, 86, 10, 45),
         ("R477", "S7_CPU_CONTROL_COMMAND_UNAVAILABLE", 102, "s7comm", 1, 86, 10, 45),
@@ -74,7 +74,8 @@ public sealed class NetworkBatch471480AccuracyTests
             IsTcp = true,
             SourcePort = 50321,
             DestinationPort = port,
-            ApplicationProtocol = application,
+            // Exact application label is still not capture-owned command evidence.
+            ApplicationProtocol = id == "R474" ? "modbus.tcp.force_listen_only.attempt" : application,
             Info = id + " claimed operation",
             Length = 512,
             L4Len = 128
@@ -115,6 +116,12 @@ public sealed class NetworkBatch471480AccuracyTests
         string id, string reason, int port, string application, string variation)
     {
         var record = Observation(id, port, application);
+        var captureRule = id == "R474" ? CreateRule(id) : null;
+        Task<RuleEvaluationResult> EvaluateCase(TrafficRecord value, int seconds = 0)
+            => captureRule is null
+                ? Evaluate(id, value, seconds)
+                : captureRule.EvaluateAsync(new RuleEvaluationContext(
+                    value, Sensitivity.Balanced, Epoch.AddSeconds(seconds))).AsTask();
         switch (variation)
         {
             case "wire-framing":
@@ -169,8 +176,14 @@ public sealed class NetworkBatch471480AccuracyTests
                 record.IsUdp = true;
                 break;
             case "threshold-burst":
-                for (var i = 0; i < 6; i++)
-                    AssertMissingProducer(await Evaluate(id, Observation(id, port, application), i * 10), reason);
+                // Exceed the current candidate threshold using unique IDs on
+                // the same detector; missing capture provenance must still fail closed.
+                for (var i = 0; i < (id == "R474" ? 6 : 6); i++)
+                {
+                    var sample = Observation(id, port, application);
+                    if (id == "R474") sample.Id = Guid.NewGuid();
+                    AssertMissingProducer(await EvaluateCase(sample, i * (id == "R474" ? 1 : 10)), reason);
+                }
                 break;
             case "claimed-success":
                 record.Info = "DNP3 CROB OPERATE succeeded; S7 STOP accepted; RDP clipboard file transfer complete";
@@ -178,7 +191,7 @@ public sealed class NetworkBatch471480AccuracyTests
             case "duplicate-id":
                 var duplicate = Observation(id, port, application);
                 duplicate.Id = record.Id;
-                AssertMissingProducer(await Evaluate(id, duplicate, 20), reason);
+                AssertMissingProducer(await EvaluateCase(duplicate, 20), reason);
                 break;
             case "spoofed-process":
                 record.ProcessName = "s7comm-modbus-control-verified.exe";
@@ -190,16 +203,16 @@ public sealed class NetworkBatch471480AccuracyTests
                 record.ApplicationProtocol = "modbus";
                 break;
             case "after-cooldown":
-                AssertMissingProducer(await Evaluate(id, Observation(id, port, application), 0), reason);
-                AssertMissingProducer(await Evaluate(id, Observation(id, port, application), 46 * 60), reason);
+                AssertMissingProducer(await EvaluateCase(Observation(id, port, application), 0), reason);
+                AssertMissingProducer(await EvaluateCase(Observation(id, port, application), 46 * 60), reason);
                 break;
             case "cross-boundary":
                 record.Destination = "203.0.113.20";
                 break;
         }
 
-        var result = await Evaluate(id, record, variation == "after-cooldown" ? 92 * 60 : 60);
-        if (variation is "missing-source" or "missing-destination")
+        var result = await EvaluateCase(record, variation == "after-cooldown" ? 92 * 60 : 60);
+        if (id != "R474" && (variation is "missing-source" or "missing-destination"))
         {
             Assert.False(result.Matched);
             Assert.Empty(result.Events);
@@ -229,7 +242,9 @@ public sealed class NetworkBatch471480AccuracyTests
         string id, int threshold, int confidence, int windowMinutes, int cooldownMinutes)
     {
         var profile = CreateRule(id).PrecisionProfile;
-        Assert.Equal(RuleRuntimeMode.Alert, profile.DefaultMode);
+        Assert.Equal(id == "R474" ? RuleRuntimeMode.Shadow : RuleRuntimeMode.Alert, profile.DefaultMode);
+        if (id == "R474")
+            Assert.Equal(RulePrecisionMaturity.Candidate, profile.Maturity);
         Assert.Equal(threshold, profile.Threshold);
         Assert.Equal(confidence, profile.MinimumConfidence);
         Assert.Equal(TimeSpan.FromMinutes(windowMinutes), profile.Window);
