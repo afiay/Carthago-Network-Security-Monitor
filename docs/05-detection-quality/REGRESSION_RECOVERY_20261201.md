@@ -2,7 +2,7 @@
 
 ## Scope and current checkpoint
 
-Branch `feature/carthago-reliability-hardening`. This is a retrospective of the December 1 recovery chain, not a reconstruction of every earlier historical commit. See the [development validation ledger](../DEVELOPMENT_VALIDATION_LEDGER.md) and [machine-readable run receipts](regression-recovery-20261201.json). Latest owner-reported cumulative software pass: `aa075946e27c164f3a869638061e43549311ab96`, 795/795 (M08.3); evidence packaging repair pending. Full Windows and CLI gate is OPEN. No authority, confidence floor, rule promotion or exact-ID admission changed by this documentation.
+Branch `feature/carthago-reliability-hardening`. This is a retrospective of the December 1 recovery chain, not a reconstruction of every earlier historical commit. See the [development validation ledger](../DEVELOPMENT_VALIDATION_LEDGER.md) and [machine-readable run receipts](regression-recovery-20261201.json). Latest owner-reported cumulative software pass: `aa075946e27c164f3a869638061e43549311ab96`, 795/795 (M08.3); evidence packaging repaired and verified by owner. Full Windows and CLI gate is OPEN. No authority, confidence floor, rule promotion or exact-ID admission changed by this documentation.
 
 ## Implementation and acceptance history
 
@@ -56,6 +56,14 @@ Owner execution at `aa075946e27c164f3a869638061e43549311ab96` against documentat
 
 **Evidence packaging OPEN:** the streaming enumeration/hash/export pipeline attempted to read its own open integrity.csv and emitted FileReadError. The subsequent PASS line cannot establish packaging success. Preserve original incomplete manifest and execution evidence; compare the current TRX hash and parsed counters with the recorded receipt, materialize a snapshot of input files before writing a new manifest, exclude the new manifest itself, verify coverage and hashes, and explicitly fail on any read/write/mismatch. Do not silently overwrite the original manifest. A repaired manifest is retrospective and does not prove original hashes for other files. No software rerun needed if artifact reconciliation succeeds. Full Windows/CLI regression remains open; zero historical failures is a projection, not a measured result. No production or rule-specific evidence admission change.
 
+### M08.3-E evidence packaging acceptance — 2026-12-01
+
+Owner reran evidence reconciliation only (no software rerun). Source identity, original TRX SHA256 and 795/795 counters reconciled; all 11 inventoried files verified. Original failed integrity.csv preserved. Repaired manifest `M08.3-r118-20261201-145408/integrity-repaired-20261201-150112.csv`, SHA256 `42C285D435CCE7553F6FB0DB4B6670DC638B2C36512C8C92E2CC3C1C3A684B2F`. Original TRX SHA256 `1643B8B9865845850AAB226E8DDCE6DB73B6B0DF9708F1F282346E8E4234B3DC` unchanged. Software and evidence packaging both owner-reported PASS; the historical incident remains recorded above. The repaired manifest excludes itself and records retrospective hashes, not original hashes for every artifact. Raw files have not been independently reviewed; no exact-ID or live authority change.
+
+### M09 — full regression acceptance plan (NOT EXECUTED)
+
+Pin implementation `aa075946e27c164f3a869638061e43549311ab96`; verify documentation-only HEAD difference and clean detached worktree. Retain standard repository-relative build layout to avoid the known external-artifact fixture issue. Execute both unfiltered Windows and CLI test projects, preserve each attempt independently including failures, exact SHA, command, environment, stdout/stderr, TRX, exit code and counters. Windows expected 14824, no failed/skipped; CLI exact current population not established, require nonempty run and zero failures/skips, record actual population and reconcile against a reviewed inventory before claiming exact-population acceptance. Do not equate aggregate green tests with independent detection accuracy. Materialize input list and hashes before creating new manifest; verify complete inventory, SHA256 and sizes; no packaging PASS after read/write errors. No new implementation changes before this baseline gate. Warning backlog 18 remains separate.
+
 ## Evidence policy (effective now)
 
 - Repository: implementation design/decisions, milestone acceptance ledger, machine-readable metadata and source references; original captures, TRX, logs, sensitive local paths and credentials remain outside version control.
@@ -69,7 +77,7 @@ Owner execution at `aa075946e27c164f3a869638061e43549311ab96` against documentat
 ## Next authorized gates
 
 1. M08.2 cumulative 757/757 PASS recorded; obtain the actual SHA256 from the external integrity manifest for artifact reconciliation.
-2. M08.3 795/795 software PASS recorded; reconcile TRX hash and repair the evidence manifest before closing packaging.
+2. M08.3 795/795 software and retrospective evidence packaging PASS recorded; proceed to M09.
 3. Full Windows and CLI regression using standard worktree layout, verify exact counts and compare old/new failures. Record 18 warning backlog and fixture resolution separately.
 4. Dedicated R536 attribution fault injection, typed outcomes, trusted telemetry and bounded rate evidence; then controlled live capture. Manual GUI, clean restart, incident correlation and independent precision/recall still pending.
 
