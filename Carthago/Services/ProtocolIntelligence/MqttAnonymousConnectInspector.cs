@@ -20,7 +20,7 @@ namespace Carthago.Services.ProtocolIntelligence
             observation = default;
             if (!completePlaintextSameFlow || connect.Length < 14 || connect.Length > 4096
                 || connack.Length != 4 || connect[0] != 0x10 || connack[0] != 0x20
-                || connack[1] != 2 || connack[2] != 0 || connack[3] > 5)
+                || connack[1] != 2 || connack[3] > 5)
                 return false;
 
             int position = 1, multiplier = 1, remaining = 0;
