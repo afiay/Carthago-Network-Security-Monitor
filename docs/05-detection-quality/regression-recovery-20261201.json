@@ -14,9 +14,14 @@
     "total": 757
   },
   "currentImplementation": {
-    "sourceSha": "16c728f7808a19946451d7dca4760d1acdabefdf",
-    "status": "owner-reported-pass",
-    "expectedCumulativeTests": 757,
+    "sourceSha": "aa075946e27c164f3a869638061e43549311ab96",
+    "parentSha": "d7645252b32dfaf76dac45fea17ecfbb78693816",
+    "milestone": "M08.3",
+    "status": "authored-unexecuted",
+    "changedFiles": [
+      "Carthago.Tests/R118AdvancedAccuracyBatchTests.cs"
+    ],
+    "expectedCumulativeTests": 795,
     "filters": [
       "NetworkBatch451460AccuracyTests",
       "NetworkBatch461470AccuracyTests",
@@ -26,11 +31,13 @@
       "DetectionActivityDiagnosisTests",
       "MqttAnonymousConnectInspectorTests",
       "MemcachedStatsExchangeInspectorTests",
-      "RadiusAccessRejectExchangeVerifierTests"
+      "RadiusAccessRejectExchangeVerifierTests",
+      "R118AdvancedAccuracyBatchTests"
     ],
-    "expectedFullWindowsTests": 14820,
-    "remainingHistoricalFailuresProjection": 1,
-    "projectionConditionalOnM082Pass": false
+    "expectedFullWindowsTests": 14824,
+    "additionalTestCases": 4,
+    "projectedRemainingHistoricalFailuresAfterPass": 0,
+    "limitations": "Test fixture simulates internal capture flag; production policy unchanged. No raw capture, exact-ID evidence admission, independent detection accuracy or authentication success claim."
   },
   "migration": {
     "status": "owner-reported-pass",
@@ -390,12 +397,31 @@
     }
   ],
   "openGates": [
-    "M08.3 R118 authorization regression",
+    "M08.3 cumulative 795 tests; original contradictory header assertion and four new cases",
     "M09 full Windows and CLI regression, standard worktree layout",
     "Resolve repository-independent fixture paths and 18 warnings",
     "R536 dedicated parser fault-injection, typed outcomes and trusted producer; remain fail-closed",
     "Manual GUI, clean restart, live capture, incident linkage, independent detection precision/recall"
   ],
   "exactIdEvidenceAdmissionChanged": false,
-  "authorityChanged": false
+  "authorityChanged": false,
+  "previousImplementation": {
+    "sourceSha": "16c728f7808a19946451d7dca4760d1acdabefdf",
+    "status": "owner-reported-pass",
+    "expectedCumulativeTests": 757,
+    "filters": [
+      "NetworkBatch451460AccuracyTests",
+      "NetworkBatch461470AccuracyTests",
+      "NetworkBatch471480AccuracyTests",
+      "EnrichmentHealthPresentationTests",
+      "EnrichmentWorkerHealthTests",
+      "DetectionActivityDiagnosisTests",
+      "MqttAnonymousConnectInspectorTests",
+      "MemcachedStatsExchangeInspectorTests",
+      "RadiusAccessRejectExchangeVerifierTests"
+    ],
+    "expectedFullWindowsTests": 14820,
+    "remainingHistoricalFailuresProjection": 1,
+    "projectionConditionalOnM082Pass": false
+  }
 }
