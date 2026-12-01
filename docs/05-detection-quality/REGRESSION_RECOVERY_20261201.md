@@ -80,6 +80,12 @@ Source `3a3de91902635021b57be8d7017be393521c5bbc`, preceding accepted baseline `
 
 Next gate: local consolidated qualification. These fixes target the known failure set, not a proof of repository-wide layout independence. R536 remains separate and fail-closed until this baseline is accepted.
 
+### M09.5 — Qualification runner identity collision (BLOCKED; correction AUTHORED-UNEXECUTED)
+
+Owner first attempt using source `3a3de91902635021b57be8d7017be393521c5bbc` and documentation HEAD `a2c67f2e45db7c1ee011740397a7fa4ce28f7f5a` failed during baseline Read-Trx at line 67: duplicate class/display identity for SensitiveTelemetryContractTests.R163_Rejects_Invalid_Request_Target_Whitespace_Or_Control. No new regression execution or new run evidence directory reached. Preserve the owner transcript as a tooling incident; previously accepted M09 raw evidence and hashes remain unchanged. Source review confirms distinct theory input strings differ after a shared long prefix; display truncation is consistent with the reported collision. The actual original TRX case GUIDs have not been independently inspected.
+
+Correction `9754073123e5bd6c8ada7af8bca02effc305c533` changes only scripts/verify-regression-cleanup.ps1. Validate definition case GUIDs, class/method, result case GUIDs and unique per-run execution GUIDs; compare case GUID + class + method + display with occurrence multiplicity, not execution GUIDs across runs. Distinct case IDs remain distinguishable despite colliding display names; repeated identical case/display rows are retained and explicitly reported as indistinguishable, not represented as independently attested rows. Synthetic in-memory self-test covers collisions, shared case multiplicity, reordering and duplicate execution GUID rejection. Keep expected Windows 14830, CLI 667, six additional Windows identities, zero removed, matching external-layout population and warning-as-error gates unchanged. Raw baseline manifest verification still required. No test cases changed or removed; no additional test project cases authored. PowerShell execution and cross-run case ID stability remain unverified.
+
 ## Evidence policy (effective now)
 
 - Repository: implementation design/decisions, milestone acceptance ledger, machine-readable metadata and source references; original captures, TRX, logs, sensitive local paths and credentials remain outside version control.
