@@ -58,6 +58,27 @@ namespace Carthago.Tests.ProtocolIntelligence
             Assert.True(result.BrokerAccepted);
         }
 
+        [Theory]
+        [InlineData(0, 0, 0, true, true)]
+        [InlineData(0, 1, 0, true, true)]
+        [InlineData(0, 0, 5, true, false)]
+        [InlineData(0, 1, 5, false, false)]
+        [InlineData(2, 0, 0, true, true)]
+        [InlineData(2, 1, 0, false, false)]
+        [InlineData(2, 0, 5, true, false)]
+        [InlineData(2, 1, 5, false, false)]
+        [InlineData(0, 2, 0, false, false)]
+        public void SessionFlagMatrix(int connectFlags, int ackFlags, int returnCode,
+            bool valid, bool accepted)
+        {
+            var connect = (byte[])Connect.Clone();
+            connect[9] = (byte)connectFlags;
+            Assert.Equal(valid, MqttAnonymousConnectInspector.TryInspect(connect,
+                new byte[] { 0x20, 2, (byte)ackFlags, (byte)returnCode }, true, out var result));
+            Assert.Equal(accepted, result.BrokerAccepted);
+            if (valid) Assert.Equal((byte)returnCode, result.ReturnCode);
+        }
+
         [Fact]
         public void InvalidUtf8OrNulClientIdCannotBeAccepted()
         {
