@@ -608,7 +608,7 @@
   "nextQualification": {
     "milestone": "M09.3-4",
     "sourceSha": "9754073123e5bd6c8ada7af8bca02effc305c533",
-    "status": "blocked-first-attempt-correction-authored-unexecuted",
+    "status": "blocked-checkout-cleanliness-local-remediation-pending",
     "script": "scripts/verify-regression-cleanup.ps1",
     "baselineSourceSha": "aa075946e27c164f3a869638061e43549311ab96",
     "expectedWindows": 14830,
@@ -674,6 +674,38 @@
       "newRunDirectoryCreated": false,
       "rootCause": "Parser assumed class + display name was unique. Source contains separate long theory inputs differing beyond truncated prefix. Original raw TRX not independently inspected.",
       "correctionSha": "9754073123e5bd6c8ada7af8bca02effc305c533"
+    },
+    {
+      "milestone": "M09.5",
+      "sourceSha": "9754073123e5bd6c8ada7af8bca02effc305c533",
+      "documentationHead": "7539d5c1b2be73d985813f824e6cfd14b49fc880",
+      "status": "owner-reported-blocked-preflight",
+      "stage": "development checkout cleanliness after baseline identity reconciliation",
+      "provenance": "owner-console-transcript",
+      "syntax": "PASS",
+      "identitySelfTest": "PASS",
+      "baselineWindows": {
+        "total": 14824,
+        "displayCollisionGroups": 5,
+        "indistinguishableRows": 0
+      },
+      "baselineCli": {
+        "total": 667,
+        "displayCollisionGroups": 1,
+        "indistinguishableRows": 0
+      },
+      "trackedChangesReported": false,
+      "stagedChangesReported": false,
+      "gitStatusUntracked": [
+        "TestResults.migration-backup-20261201-131043/"
+      ],
+      "gitLsFilesOtherDirectories": [
+        ".superpowers/",
+        "TestResults.migration-backup-20261201-131043/"
+      ],
+      "newTestExecution": false,
+      "newRunDirectoryCreated": false,
+      "resolution": "Proposed exact repository-local info/exclude entry /TestResults.migration-backup-20261201-131043/ only; preserve backup, do not ignore .superpowers or other unknown changes. Recheck git status --porcelain and fail closed if any remaining changes. Local remediation not yet executed."
     }
   ]
 }
