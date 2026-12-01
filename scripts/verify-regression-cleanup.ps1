@@ -7,7 +7,7 @@ param(
     [Parameter(Mandatory=$true)][ValidatePattern('^[0-9A-Fa-f]{64}$')][string]$BaselineManifestSHA256,
     [Parameter(Mandatory=$true)][ValidatePattern('^[0-9a-f]{40}$')][string]$ExpectedSource,
     [Parameter(Mandatory=$true)][ValidatePattern('^[0-9a-f]{40}$')][string]$ExpectedDocumentationHead,
-    [ValidateSet('Cleanup','NpcapDiagnostics')][string]$Profile='Cleanup'
+    [ValidateSet('Cleanup','NpcapDiagnostics','CoreParserAttribution')][string]$Profile='Cleanup'
 )
 $ErrorActionPreference = 'Stop'
 Set-StrictMode -Version Latest
@@ -22,7 +22,7 @@ if ($Profile -eq 'Cleanup') {
     $reviewedPredecessors=@($baselineSource,'9754073123e5bd6c8ada7af8bca02effc305c533',$ExpectedSource)
     $requireExternalLayout=$true
     $runPrefix='M09.3-4-cleanup'
-} else {
+} elseif ($Profile -eq 'NpcapDiagnostics') {
     $baselineSource='c1da921cd38b9f4b1b913c7103f6db94fda67c12'
     $baselineWindows=14830
     $expectedWindows=14842
@@ -31,6 +31,15 @@ if ($Profile -eq 'Cleanup') {
     $reviewedPredecessors=@($baselineSource,$ExpectedSource)
     $requireExternalLayout=$false
     $runPrefix='M10.1-npcap-diagnostics'
+} else {
+    $baselineSource='74f318ee890257b47971a9643ccfd2376fa31c81'
+    $baselineWindows=14842
+    $expectedWindows=14867
+    $expectedNewWindows=25
+    $allowedNewClass='Carthago.Tests.PortableFrameOutcomeTests'
+    $reviewedPredecessors=@($baselineSource,$ExpectedSource)
+    $requireExternalLayout=$false
+    $runPrefix='M10.2-core-parser-attribution'
 }
 function Git-Checked {
     param([string]$Directory,[string[]]$Arguments)
