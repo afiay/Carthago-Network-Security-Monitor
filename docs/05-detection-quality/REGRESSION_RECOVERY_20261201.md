@@ -135,6 +135,15 @@ PacketHandler uses the typed core API for live Npcap observation. The adapter va
 
 Acceptance: CoreParserAttribution profile requires verified M10.1 baseline manifest, clean detached source, full nonincremental Release warning-as-error Windows 14867 (14842 + 25) and CLI 667, zero failed/skipped, no removed identities, exactly 25 new identities from PortableFrameOutcomeTests, no CLI changes, verified external evidence manifest. No external-layout rerun because fixture resolution is unchanged. Current source inspection only; local build and PowerShell execution pending. Next: specify genuinely eligible per-protocol attempts and fault semantics, then bounded monotonic windows. Do not feed core diagnostics to R536 or promote the rule.
 
+### M10.2 — accepted standard-layout regression
+
+Owner execution at `8e42400d0668855afd39cd83a6814d4667ad1c9a`, documentation HEAD `627427c7a21d33704ae22e1462159fad78ce053d`: **14867/14867 Windows, 667/667 CLI**, 15534 total cases, zero warnings/errors and zero failed/skipped. Both build/test exits 0. Windows identities missing 0/new 25/unexpected 0; CLI identities missing/new/unexpected 0; zero indistinguishable rows. Evidence `M10.2-core-parser-attribution-20261201-221756-c8b184f9`, 37 files verified; manifest SHA256 `93FB76136A8A8753D217F5F7405D31E67BAF4816DCFDAB52F83E657A9FB47E9E`.
+
+- Windows: TRX SHA256 `CCE1E5CDD2C3F37C7DAA5ED1AB6C5DEADDF0EDD999EE3CDBE9A0BB0225E357A0`; build 101.235 s, test 270.416 s.
+- CLI: TRX SHA256 `B6463FEA08CA552DC1A4AF180B6900EEDED372FAE9400BF915FE520C14B89D4A`; build 5.488 s, test 6.962 s.
+
+External layout not rerun. Raw evidence not independently inspected. Core attribution software acceptance does not qualify individual protocol inspectors, live capture, performance or trusted R536 rate evidence. R536 remains fail-closed. Prior baseline preserved.
+
 ## Evidence policy (effective now)
 
 - Repository: implementation design/decisions, milestone acceptance ledger, machine-readable metadata and source references; original captures, TRX, logs, sensitive local paths and credentials remain outside version control.
