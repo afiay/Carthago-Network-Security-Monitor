@@ -2,7 +2,7 @@
 
 ## Scope and current checkpoint
 
-Branch `feature/carthago-reliability-hardening`. This is a retrospective of the December 1 recovery chain, not a reconstruction of every earlier historical commit. See the [development validation ledger](../DEVELOPMENT_VALIDATION_LEDGER.md) and [machine-readable run receipts](regression-recovery-20261201.json). Latest owner-reported cumulative software pass: `16c728f7808a19946451d7dca4760d1acdabefdf`, 757/757 (M08.2). Full Windows and CLI gate is OPEN. No authority, confidence floor, rule promotion or exact-ID admission changed by this documentation.
+Branch `feature/carthago-reliability-hardening`. This is a retrospective of the December 1 recovery chain, not a reconstruction of every earlier historical commit. See the [development validation ledger](../DEVELOPMENT_VALIDATION_LEDGER.md) and [machine-readable run receipts](regression-recovery-20261201.json). Latest owner-reported cumulative software pass: `16c728f7808a19946451d7dca4760d1acdabefdf`, 757/757 (M08.2). Latest implementation: `aa075946e27c164f3a869638061e43549311ab96`, M08.3 AUTHORED-UNEXECUTED (795 cumulative expected). Full Windows and CLI gate is OPEN. No authority, confidence floor, rule promotion or exact-ID admission changed by this documentation.
 
 ## Implementation and acceptance history
 
@@ -44,6 +44,12 @@ Implementation commits `547202a6bbf22f25173b0a4d85e4bef3edd59caa`, `fa4388e368a7
 
 16c728f7808a19946451d7dca4760d1acdabefdf: test fixture now varies response endpoints independently rather than moving both sides of a reciprocal tuple; identifier mismatch is isolated from authenticator mutation. Four additional endpoint cases. Production cryptographic verifier unchanged. Owner cumulative 757/757 PASS; 0 failures/skips, exit 0, 18 warnings; test duration 18.5 s, build and test 102.0 s. Evidence: `M08.2-radius-20261201-143958/m08.2-cumulative.trx` and `integrity.csv` (hash value not supplied; raw files not independently reviewed). R289 integration and independently established capture provenance not claimed. One historical failure (R118) is projected to remain; full regression must confirm. Expected Windows population 14820 (14802 + 14 MQTT/Memcached + 4 RADIUS). CLI count not yet established for this SHA.
 
+### M08.3 — R118 authorization contradiction fixture
+
+Implementation source `aa075946e27c164f3a869638061e43549311ab96`. Historical failure `Trusted_Default_Pair_Flag_Cannot_Override_Contradictory_Wire_Authorization` occurred at line 134 (Assert.True on the internal capture flag), before detector execution. The generic `NetworkBatch116120Context.Basic` replay fixture supplies synthetic headers but never sets `HttpBasicDefaultCredentialObserved`. Explicitly seed the flag in this isolated test only; do not broaden the shared fixture. Production `SensitiveTelemetryContracts.HasDefaultCredentialAuthenticationAttempt` already rejects contradictory singleton Authorization values and duplicate fields even with the flag set. Add four negative theory cases: non-Basic scheme, malformed Basic, empty field and duplicate redacted fields. Each asserts flag present, no match and no events. Existing redacted-authorization positive and negative controls preserved. No production source, profiles, thresholds, or exact-ID admission changed.
+
+AUTHORED-UNEXECUTED: R118 suite 38 expected (34 historical + 4 new); cumulative target 795 (757 + 38). Full Windows population projected 14824 (14820 + 4); zero remaining historical failures is conditional on successful qualification and must be confirmed by full regression. Synthetic internal flag seeding tests contradiction policy, not capture provenance or real authentication. No raw TRX inspected or field-validation authority granted.
+
 ## Evidence policy (effective now)
 
 - Repository: implementation design/decisions, milestone acceptance ledger, machine-readable metadata and source references; original captures, TRX, logs, sensitive local paths and credentials remain outside version control.
@@ -57,7 +63,7 @@ Implementation commits `547202a6bbf22f25173b0a4d85e4bef3edd59caa`, `fa4388e368a7
 ## Next authorized gates
 
 1. M08.2 cumulative 757/757 PASS recorded; obtain the actual SHA256 from the external integrity manifest for artifact reconciliation.
-2. M08.3 R118 contradictory authorization regression; review actual source and evidence before edits.
+2. M08.3 R118 cumulative qualification at its exact implementation SHA, 795 expected; preserve all attempts and SHA256 receipt.
 3. Full Windows and CLI regression using standard worktree layout, verify exact counts and compare old/new failures. Record 18 warning backlog and fixture resolution separately.
 4. Dedicated R536 attribution fault injection, typed outcomes, trusted telemetry and bounded rate evidence; then controlled live capture. Manual GUI, clean restart, incident correlation and independent precision/recall still pending.
 
