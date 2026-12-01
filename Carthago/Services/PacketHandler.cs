@@ -14,7 +14,7 @@ namespace Carthago.Services
     public class PacketHandler
     {
         private readonly PortablePacketProcessor _processor;
-        private readonly Func<byte[], LinkLayers, TrafficRecord?> _observedFrameParser;
+        private readonly Func<byte[], LinkLayers, PortableFrameOutcome> _observedFrameParser;
 
         public PacketHandler() : this(() => DateTime.UtcNow) { }
 
@@ -30,7 +30,7 @@ namespace Carthago.Services
                 der => X509Ja4X.FromCertificateDer(der), () => DateTime.Now,
                 handshakes, latency, (isError, message) =>
                 { if (isError) Console.Error.WriteLine(message); else Console.WriteLine(message); });
-            _observedFrameParser = ParseFrame;
+            _observedFrameParser = ObserveFrame;
         }
 
         public TrafficRecord? ParsePacket(PacketCapture e)
@@ -56,8 +56,11 @@ namespace Carthago.Services
             {
                 return NpcapParseOutcome.AcquisitionFailure(error);
             }
-            return NpcapParseOutcome.ObserveFrame(data, linkType, _observedFrameParser);
+            return NpcapParseOutcome.ObserveCoreFrame(data, linkType, _observedFrameParser);
         }
+
+        internal PortableFrameOutcome ObserveFrame(byte[] data, LinkLayers linkLayerType)
+            => _processor.ObserveFrame(data, (int)linkLayerType);
 
         internal TrafficRecord? ParseFrame(byte[] data, LinkLayers linkLayerType)
             => _processor.ParseFrame(data, (int)linkLayerType);
