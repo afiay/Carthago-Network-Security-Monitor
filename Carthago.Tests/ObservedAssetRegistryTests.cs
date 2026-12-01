@@ -267,7 +267,8 @@ public sealed class ObservedAssetRegistryTests
         var session = service.GetObservedAssetSession();
         Assert.NotEqual(Guid.Empty, session.SessionId);
         Assert.Empty(session.Rows);
-        Assert.Empty(session.Communications);
+        Assert.NotNull(session.Communications);
+        Assert.Empty(session.Communications!);
 
         var readers = System.Linq.Enumerable.Range(0, 4).Select(_ =>
             System.Threading.Tasks.Task.Run(() =>
@@ -277,10 +278,11 @@ public sealed class ObservedAssetRegistryTests
                     var stats = service.GetStats();
                     Assert.Equal(session.SessionId, stats.RegistrySessionId);
                     Assert.False(stats.RegistryRunPresent);
+                    Assert.NotNull(stats.EnrichmentStorage);
                     Assert.Equal(new RegistryCapacitySnapshot(0, 2048, 0),
-                        stats.EnrichmentStorage.Assets);
+                        stats.EnrichmentStorage!.Assets);
                     Assert.Equal(new RegistryCapacitySnapshot(0, 2048, 0),
-                        stats.EnrichmentStorage.Destinations);
+                        stats.EnrichmentStorage!.Destinations);
                     Assert.Null(stats.TlsCapacity);
                     // Snapshot and statistics must agree on the idle session identity.
                     // This also checks that concurrent read paths do not publish
@@ -288,7 +290,8 @@ public sealed class ObservedAssetRegistryTests
                     var observed = service.GetObservedAssetSession();
                     Assert.Equal(stats.RegistrySessionId, observed.SessionId);
                     Assert.Empty(observed.Rows);
-                    Assert.Empty(observed.Communications);
+                    Assert.NotNull(observed.Communications);
+                    Assert.Empty(observed.Communications!);
                 }
             }));
         await System.Threading.Tasks.Task.WhenAll(readers);
@@ -331,8 +334,10 @@ public sealed class ObservedAssetRegistryTests
         Assert.False(second.GetStats().RegistryRunPresent);
         Assert.Empty(firstSession.Rows);
         Assert.Empty(secondSession.Rows);
-        Assert.Empty(firstSession.Communications);
-        Assert.Empty(secondSession.Communications);
+        Assert.NotNull(firstSession.Communications);
+        Assert.Empty(firstSession.Communications!);
+        Assert.NotNull(secondSession.Communications);
+        Assert.Empty(secondSession.Communications!);
 
         // Stopping one instance must not invalidate another instance's idle
         // registry, statistics path, or ability to stop independently.
@@ -341,8 +346,9 @@ public sealed class ObservedAssetRegistryTests
         var surviving = second.GetStats();
         Assert.Equal(secondSession.SessionId, surviving.RegistrySessionId);
         Assert.False(surviving.RegistryRunPresent);
-        Assert.Equal(new RegistryCapacitySnapshot(0, 2048, 0), surviving.EnrichmentStorage.Assets);
-        Assert.Equal(new RegistryCapacitySnapshot(0, 2048, 0), surviving.EnrichmentStorage.Destinations);
+        Assert.NotNull(surviving.EnrichmentStorage);
+        Assert.Equal(new RegistryCapacitySnapshot(0, 2048, 0), surviving.EnrichmentStorage!.Assets);
+        Assert.Equal(new RegistryCapacitySnapshot(0, 2048, 0), surviving.EnrichmentStorage!.Destinations);
         Assert.Equal(secondSession.SessionId, second.GetObservedAssetSession().SessionId);
 
         // Verify that stopping the first instance does not destabilize concurrent
@@ -357,10 +363,12 @@ public sealed class ObservedAssetRegistryTests
                     Assert.Equal(secondSession.SessionId, stats.RegistrySessionId);
                     Assert.Equal(stats.RegistrySessionId, observed.SessionId);
                     Assert.False(stats.RegistryRunPresent);
-                    Assert.Equal(new RegistryCapacitySnapshot(0, 2048, 0), stats.EnrichmentStorage.Assets);
-                    Assert.Equal(new RegistryCapacitySnapshot(0, 2048, 0), stats.EnrichmentStorage.Destinations);
+                    Assert.NotNull(stats.EnrichmentStorage);
+                    Assert.Equal(new RegistryCapacitySnapshot(0, 2048, 0), stats.EnrichmentStorage!.Assets);
+                    Assert.Equal(new RegistryCapacitySnapshot(0, 2048, 0), stats.EnrichmentStorage!.Destinations);
                     Assert.Empty(observed.Rows);
-                    Assert.Empty(observed.Communications);
+                    Assert.NotNull(observed.Communications);
+                    Assert.Empty(observed.Communications!);
                 }
             }));
         await System.Threading.Tasks.Task.WhenAll(readers);
@@ -374,7 +382,8 @@ public sealed class ObservedAssetRegistryTests
             Assert.NotEqual(secondSession.SessionId, replacementSession.SessionId);
             Assert.Equal(replacementSession.SessionId, replacement.GetStats().RegistrySessionId);
             Assert.Empty(replacementSession.Rows);
-            Assert.Empty(replacementSession.Communications);
+            Assert.NotNull(replacementSession.Communications);
+            Assert.Empty(replacementSession.Communications!);
             Assert.Equal(secondSession.SessionId, second.GetStats().RegistrySessionId);
         }
         await second.StopHeadlessAsync(timeout.Token);
