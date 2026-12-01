@@ -18,8 +18,7 @@ public sealed class R275R343R485PairedReplayTests
     [Fact]
     public async Task Paired_Replays_Separate_Unsupported_Producers_From_ParserBacked_Bacnet()
     {
-        var replayDirectory = Path.Combine(AppContext.BaseDirectory,
-            "..", "..", "..", "..", "Tests", "RuleReplaySamples");
+        var replayDirectory = TestRepositoryPaths.Resolve("Tests", "RuleReplaySamples");
         var report = await new TuningBenchmarkRunner().RunAsync(new TuningBenchmarkOptions
         {
             ReplayDirectory = replayDirectory
