@@ -8,16 +8,16 @@
   "evidenceRootSemantics": "Operator installation path, configurable for tooling; never embed in production source. Earlier TestResults relative paths migrated by owner; individual artifact availability verified only where explicitly recorded.",
   "provenancePolicy": "Owner console records are reviewed attestations, not independently attested source or admitted exact-ID evidence. Null/unavailable hashes must not be manufactured. Raw TRX, logs and capture artifacts remain external; no promotion or field accuracy inferred.",
   "latestObservedTargetedPass": {
-    "sourceSha": "16c728f7808a19946451d7dca4760d1acdabefdf",
-    "runId": "M08.2",
-    "passed": 757,
-    "total": 757
+    "sourceSha": "aa075946e27c164f3a869638061e43549311ab96",
+    "runId": "M08.3",
+    "passed": 795,
+    "total": 795
   },
   "currentImplementation": {
     "sourceSha": "aa075946e27c164f3a869638061e43549311ab96",
     "parentSha": "d7645252b32dfaf76dac45fea17ecfbb78693816",
     "milestone": "M08.3",
-    "status": "authored-unexecuted",
+    "status": "owner-reported-software-pass-evidence-packaging-open",
     "changedFiles": [
       "Carthago.Tests/R118AdvancedAccuracyBatchTests.cs"
     ],
@@ -394,10 +394,55 @@
         "test": 18.5,
         "buildAndTest": 102
       }
+    },
+    {
+      "id": "M08.3",
+      "sourceSha": "aa075946e27c164f3a869638061e43549311ab96",
+      "scope": "targeted-cumulative",
+      "status": "owner-reported-pass",
+      "relativeEvidenceDirectory": "M08.3-r118-20261201-145408",
+      "trx": "m08.3-cumulative.trx",
+      "counts": {
+        "total": 795,
+        "passed": 795,
+        "failed": 0,
+        "skipped": 0
+      },
+      "exitCode": 0,
+      "filters": [
+        "NetworkBatch451460AccuracyTests",
+        "NetworkBatch461470AccuracyTests",
+        "NetworkBatch471480AccuracyTests",
+        "EnrichmentHealthPresentationTests",
+        "EnrichmentWorkerHealthTests",
+        "DetectionActivityDiagnosisTests",
+        "MqttAnonymousConnectInspectorTests",
+        "MemcachedStatsExchangeInspectorTests",
+        "RadiusAccessRejectExchangeVerifierTests",
+        "R118AdvancedAccuracyBatchTests"
+      ],
+      "command": "dotnet test .\\Carthago.Tests\\Carthago.Tests.csproj -c Release --filter \"FullyQualifiedName~NetworkBatch451460AccuracyTests|FullyQualifiedName~NetworkBatch461470AccuracyTests|FullyQualifiedName~NetworkBatch471480AccuracyTests|FullyQualifiedName~EnrichmentHealthPresentationTests|FullyQualifiedName~EnrichmentWorkerHealthTests|FullyQualifiedName~DetectionActivityDiagnosisTests|FullyQualifiedName~MqttAnonymousConnectInspectorTests|FullyQualifiedName~MemcachedStatsExchangeInspectorTests|FullyQualifiedName~RadiusAccessRejectExchangeVerifierTests|FullyQualifiedName~R118AdvancedAccuracyBatchTests\" --logger \"trx;LogFileName=m08.3-cumulative.trx\" --results-directory <run-directory>",
+      "provenance": "owner-console-transcript",
+      "sourceShaAttested": false,
+      "evidenceAdmitted": false,
+      "artifactHashIndependentlyVerified": false,
+      "notes": "Owner cumulative software PASS; 38 R118 cases included. Documentation-only revision difference PASS. Manifest generation attempted to hash its own open output file and reported FileReadError. Final script PASS text does not establish evidence packaging acceptance. Preserve incomplete original manifest; independently rehash the TRX against the printed SHA256 and produce a separate verified manifest. No test rerun required if original artifact and metadata reconcile. Raw files not independently inspected.",
+      "warnings": 18,
+      "artifactSha256": "1643B8B9865845850AAB226E8DDCE6DB73B6B0DF9708F1F282346E8E4234B3DC",
+      "integrityManifest": "integrity.csv",
+      "durationSeconds": {
+        "wallClock": 207.228
+      },
+      "documentationHeadAtExecution": "713c750802e1ab3ebcb2f7cdcda20d8ad757468c",
+      "artifactHashProvenance": "owner-console-transcript",
+      "integrityManifestStatus": "repair-required",
+      "documentationOnlyDifferenceVerifiedByOwner": true,
+      "executionLog": "execution.log",
+      "qualificationGate": "software-pass-evidence-packaging-open"
     }
   ],
   "openGates": [
-    "M08.3 cumulative 795 tests; original contradictory header assertion and four new cases",
+    "M08.3 reconcile TRX hash and repair self-referential integrity manifest without overwriting failed original",
     "M09 full Windows and CLI regression, standard worktree layout",
     "Resolve repository-independent fixture paths and 18 warnings",
     "R536 dedicated parser fault-injection, typed outcomes and trusted producer; remain fail-closed",
