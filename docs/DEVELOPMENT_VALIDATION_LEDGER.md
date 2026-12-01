@@ -1,3 +1,7 @@
+## 2026-12-01 — M09.5 baseline parser PASS; backup preflight blocker
+
+Owner syntax and TRX identity self-test PASS; baseline 14824 Windows (5 display collision groups), 667 CLI (1 group), zero indistinguishable rows each. Checkout blocked by retained untracked migration backup; no tracked/staged diffs reported. Proposed exact local info/exclude entry only, preserving backup and strict cleanliness gate; no blanket ignore, deletion or new tests. Source `9754073123e5bd6c8ada7af8bca02effc305c533`. Local remediation pending. See [report](05-detection-quality/REGRESSION_RECOVERY_20261201.md) and [receipts](05-detection-quality/regression-recovery-20261201.json).
+
 ## 2026-12-01 — M09.5 preflight identity collision and correction
 
 Owner attempt blocked in baseline TRX parser: duplicate truncated R163 theory display identity. No new test execution. Prior accepted full regression unchanged. Correction `9754073123e5bd6c8ada7af8bca02effc305c533` (previous implementation `3a3de91902635021b57be8d7017be393521c5bbc`) modifies only qualification runner: case GUID/class/method/display plus multiplicity; validate unique per-run execution GUIDs; report indistinguishable rows and self-test collision/reorder/duplicate-execution behavior. AUTHORED-UNEXECUTED, same Windows 14830 and CLI 667 targets; no rule/source fixture changes, no baseline evidence modification. [Recovery report](05-detection-quality/REGRESSION_RECOVERY_20261201.md) and [receipts](05-detection-quality/regression-recovery-20261201.json) preserve failure and limitations.
