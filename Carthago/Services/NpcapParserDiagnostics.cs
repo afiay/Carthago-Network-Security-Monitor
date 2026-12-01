@@ -94,8 +94,8 @@ namespace Carthago.Services
 
     /// <summary>
     /// Coherent counts for completed observations belonging to one Npcap
-    /// capture session. Not a sampled time window, eligible population,
-    /// protocol-decoder error rate or trusted rule-evaluation payload.
+    /// capture session, with a separate bounded completion-window snapshot.
+    /// Neither is an eligible decoder population or trusted rule-evaluation payload.
     /// </summary>
     public sealed record NpcapParserSessionSnapshot(Guid SessionId, long Parsed,
         long MissingFrameData, long ProcessorReturnedNoRecord, long AcquisitionExceptions,
