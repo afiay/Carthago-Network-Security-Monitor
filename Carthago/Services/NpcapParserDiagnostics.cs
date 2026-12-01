@@ -141,7 +141,7 @@ namespace Carthago.Services
             }
         }
 
-        internal void Record(NpcapParseOutcome outcome)
+        internal void RecordObservation(NpcapParseOutcome outcome)
         {
             lock (_gate)
             {
