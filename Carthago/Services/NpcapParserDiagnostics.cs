@@ -1,5 +1,7 @@
 // SPDX-License-Identifier: MIT
 using System;
+using System.Collections.Generic;
+using System.Collections.ObjectModel;
 using Carthago.Models;
 using PacketDotNet;
 
@@ -19,15 +21,20 @@ namespace Carthago.Services
 
     internal readonly struct NpcapParseOutcome
     {
-        private NpcapParseOutcome(NpcapParseOutcomeKind kind, TrafficRecord? record, Exception? error)
+        private NpcapParseOutcome(NpcapParseOutcomeKind kind, TrafficRecord? record, Exception? error,
+            PortableFrameOutcomeKind? coreKind = null, bool incompleteIpRecord = false)
         {
             Kind = kind;
             Record = record;
             Error = error;
+            CoreKind = coreKind;
+            IncompleteIpRecord = incompleteIpRecord;
         }
 
         internal NpcapParseOutcomeKind Kind { get; }
         internal TrafficRecord? Record { get; }
+        internal PortableFrameOutcomeKind? CoreKind { get; }
+        internal bool IncompleteIpRecord { get; }
         // Transient only, for the existing service logging path. The diagnostic
         // snapshot never retains the exception, message, frame or record.
         internal Exception? Error { get; }
@@ -59,6 +66,30 @@ namespace Carthago.Services
                 return new(NpcapParseOutcomeKind.ProcessorException, null, error);
             }
         }
+        // The live adapter uses the core's actual disposition, not a second
+        // parse or an inference from the record's text or protocol label.
+        internal static NpcapParseOutcome ObserveCoreFrame(byte[]? data, LinkLayers linkType,
+            Func<byte[], LinkLayers, PortableFrameOutcome> process)
+        {
+            ArgumentNullException.ThrowIfNull(process);
+            if (data is null)
+                return new(NpcapParseOutcomeKind.MissingFrameData, null, null);
+            try
+            {
+                var core = process(data, linkType);
+                bool hasRecord = core.Kind is PortableFrameOutcomeKind.RecordProduced
+                    or PortableFrameOutcomeKind.RecordProducedWithApplicationFault;
+                if (!Enum.IsDefined(core.Kind) || hasRecord != (core.Record is not null) ||
+                    (!hasRecord && core.IncompleteIpRecord))
+                    throw new InvalidOperationException("Inconsistent core parser disposition.");
+                return new(hasRecord ? NpcapParseOutcomeKind.Parsed : NpcapParseOutcomeKind.ProcessorReturnedNoRecord,
+                    core.Record, null, core.Kind, core.IncompleteIpRecord);
+            }
+            catch (Exception error)
+            {
+                return new(NpcapParseOutcomeKind.ProcessorException, null, error);
+            }
+        }
     }
 
     /// <summary>
@@ -72,6 +103,10 @@ namespace Carthago.Services
     {
         // Post-parse failures are a secondary outcome of a successful parse,
         // never an additional parser observation or a parser failure.
+        // Secondary core breakdown; do not add these counts to the coarse total.
+        public IReadOnlyDictionary<string, long> CoreOutcomes { get; init; } =
+            new ReadOnlyDictionary<string, long>(new Dictionary<string, long>());
+        public long IncompleteIpRecords { get; init; }
         public decimal CompletedObservations => (decimal)Parsed + MissingFrameData +
             ProcessorReturnedNoRecord + AcquisitionExceptions + ProcessorExceptions;
     }
@@ -80,7 +115,8 @@ namespace Carthago.Services
     {
         private readonly object _gate = new();
         private readonly Guid _sessionId;
-        private long _parsed, _missing, _noRecord, _acquisition, _processor, _postParse;
+        private long _parsed, _missing, _noRecord, _acquisition, _processor, _postParse, _incompleteIp;
+        private readonly Dictionary<PortableFrameOutcomeKind, long> _core = new();
 
         internal NpcapParserDiagnostics(Guid sessionId)
         {
@@ -105,6 +141,21 @@ namespace Carthago.Services
             }
         }
 
+        internal void Record(NpcapParseOutcome outcome)
+        {
+            lock (_gate)
+            {
+                // Monitor locks are reentrant; keep both levels coherent.
+                Record(outcome.Kind);
+                if (outcome.CoreKind is { } coreKind)
+                {
+                    _core.TryGetValue(coreKind, out var count);
+                    _core[coreKind] = count + 1;
+                    if (outcome.IncompleteIpRecord) _incompleteIp++;
+                }
+            }
+        }
+
         internal void RecordPostParseException()
         {
             lock (_gate) _postParse++;
@@ -113,8 +164,16 @@ namespace Carthago.Services
         internal NpcapParserSessionSnapshot Snapshot()
         {
             lock (_gate)
+            {
+                var core = new Dictionary<string, long>(StringComparer.Ordinal);
+                foreach (var entry in _core) core.Add(entry.Key.ToString(), entry.Value);
                 return new(_sessionId, _parsed, _missing, _noRecord, _acquisition,
-                    _processor, _postParse);
+                    _processor, _postParse)
+                {
+                    CoreOutcomes = new ReadOnlyDictionary<string, long>(core),
+                    IncompleteIpRecords = _incompleteIp
+                };
+            }
         }
     }
 }
