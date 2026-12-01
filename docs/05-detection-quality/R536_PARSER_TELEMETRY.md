@@ -2,7 +2,7 @@
 
 ## Status and source traceability
 
-M09.3-4 is the accepted software baseline at `c1da921cd38b9f4b1b913c7103f6db94fda67c12`: 14830 Windows, 667 CLI, 67 repeated external-layout cases, zero warnings/errors and zero failed/skipped. Local evidence package `M09.3-4-cleanup-20261201-200145-93969d41` verified 50 files; see the recovery receipts for reported digests. M10.1 implementation `74f318ee890257b47971a9643ccfd2376fa31c81` is AUTHORED-UNEXECUTED. R536 remains fail-closed with `PARSER_FAILURE_RATE_TRUSTED_WINDOW_UNAVAILABLE`. No rule promotion, exact-ID admission or field-accuracy claim.
+M09.3-4 is the accepted software baseline at `c1da921cd38b9f4b1b913c7103f6db94fda67c12`: 14830 Windows, 667 CLI, 67 repeated external-layout cases, zero warnings/errors and zero failed/skipped. Local evidence package `M09.3-4-cleanup-20261201-200145-93969d41` verified 50 files; see the recovery receipts for reported digests. M10.1 implementation `74f318ee890257b47971a9643ccfd2376fa31c81` is owner-reported software-qualified. R536 remains fail-closed with `PARSER_FAILURE_RATE_TRUSTED_WINDOW_UNAVAILABLE`. No rule promotion, exact-ID admission or field-accuracy claim.
 
 ## Problem definition
 
@@ -42,3 +42,13 @@ The NpcapDiagnostics profile in scripts/verify-regression-cleanup.ps1 verifies t
 6. M10.7 — Controlled live lab validation: demonstrate native acquisition, parser outcomes, known injected failures versus benign/unsupported input, actual session restart, independent rate reconstruction, incident correlation, and measurable precision/recall. Keep synthetic software acceptance separate from field evidence and release admission.
 
 The registered rule ID and existing precision profile remain unchanged throughout M10.1. No further detector should consume the coarse diagnostic snapshot as trusted rate evidence.
+
+### M10.1 — accepted standard-layout regression
+
+Owner execution at `74f318ee890257b47971a9643ccfd2376fa31c81`, documentation HEAD `d1438fdaa08dd6c8d0a217f04d2d00b5dfc2c1dc`: **14842/14842 Windows, 667/667 CLI**, 15509 total executions, zero warnings/errors and zero failed/skipped. Both clean warning-as-error build and test exits 0. Windows identities missing 0/new 12/unexpected 0; CLI identities missing/new/unexpected 0; zero indistinguishable rows. Evidence `M10.1-npcap-diagnostics-20261201-215215-ac68ac6e`, 37 files verified; manifest SHA256 `9874068EE59A41D2C30A2C784AB9CC868222BB785349A1D5CCC07E413C7E9331`.
+
+- Windows: TRX SHA256 `8356F2C825DC4D27B836253EF97478344CCE2E54C57B246E83010F1F0C4CE2A2`; build 109.25 s, test 311.815 s.
+- CLI: TRX SHA256 `5A1571E4333DA854CB3FA5C28087B1D64D58A5A561D4C24799F31FA3BEFF5C3F`; build 6.417 s, test 7.348 s.
+
+External layout not rerun. Raw artifacts not independently inspected. Synthetic adapter diagnostics acceptance only; native capture, actual restart, protocol-decoder attribution, bounded rates and R536 remain separate. R536 remains fail-closed. Prior M09 baseline preserved.
+
