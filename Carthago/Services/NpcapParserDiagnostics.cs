@@ -107,6 +107,7 @@ namespace Carthago.Services
         public IReadOnlyDictionary<string, long> CoreOutcomes { get; init; } =
             new ReadOnlyDictionary<string, long>(new Dictionary<string, long>());
         public long IncompleteIpRecords { get; init; }
+        public ParserObservationWindowSnapshot? ObservationWindows { get; init; }
         public decimal CompletedObservations => (decimal)Parsed + MissingFrameData +
             ProcessorReturnedNoRecord + AcquisitionExceptions + ProcessorExceptions;
     }
@@ -115,20 +116,30 @@ namespace Carthago.Services
     {
         private readonly object _gate = new();
         private readonly Guid _sessionId;
+        private readonly ParserObservationWindows _windows;
+        private long _windowSequence;
         private long _parsed, _missing, _noRecord, _acquisition, _processor, _postParse, _incompleteIp;
         private readonly Dictionary<PortableFrameOutcomeKind, long> _core = new();
 
-        internal NpcapParserDiagnostics(Guid sessionId)
+        internal NpcapParserDiagnostics(Guid sessionId, TimeProvider? clock = null)
         {
             if (sessionId == Guid.Empty)
                 throw new ArgumentException("Capture session identity is required.", nameof(sessionId));
             _sessionId = sessionId;
+            _windows = new ParserObservationWindows(sessionId, TimeSpan.FromMinutes(5), clock ?? TimeProvider.System);
         }
 
         internal void Record(NpcapParseOutcomeKind kind)
         {
             lock (_gate)
             {
+                RecordCoarse(kind);
+                RecordWindow(kind, null, false);
+            }
+        }
+
+        private void RecordCoarse(NpcapParseOutcomeKind kind)
+        {
                 switch (kind)
                 {
                     case NpcapParseOutcomeKind.Parsed: _parsed++; break;
@@ -138,15 +149,22 @@ namespace Carthago.Services
                     case NpcapParseOutcomeKind.ProcessorException: _processor++; break;
                     default: throw new ArgumentOutOfRangeException(nameof(kind));
                 }
-            }
+        }
+
+        private void RecordWindow(NpcapParseOutcomeKind kind, PortableFrameOutcomeKind? core, bool incomplete)
+        {
+            if (_windowSequence < long.MaxValue) _windowSequence++;
+            // Window consistency failure is diagnostic only; the legacy counts
+            // and existing capture publication must continue.
+            _windows.TryRecord(_sessionId, _windowSequence, kind, core, incomplete);
         }
 
         internal void RecordObservation(NpcapParseOutcome outcome)
         {
             lock (_gate)
             {
-                // Monitor locks are reentrant; keep both levels coherent.
-                Record(outcome.Kind);
+                RecordCoarse(outcome.Kind);
+                RecordWindow(outcome.Kind, outcome.CoreKind, outcome.IncompleteIpRecord);
                 if (outcome.CoreKind is { } coreKind)
                 {
                     _core.TryGetValue(coreKind, out var count);
@@ -171,7 +189,8 @@ namespace Carthago.Services
                     _processor, _postParse)
                 {
                     CoreOutcomes = new ReadOnlyDictionary<string, long>(core),
-                    IncompleteIpRecords = _incompleteIp
+                    IncompleteIpRecords = _incompleteIp,
+                    ObservationWindows = _windows.Snapshot()
                 };
             }
         }
