@@ -549,7 +549,7 @@ namespace Carthago.Tests
         }
 
         private static string GetReplayDirectory()
-            => Path.Combine(AppContext.BaseDirectory, "..", "..", "..", "..", "Tests", "RuleReplaySamples");
+            => TestRepositoryPaths.Resolve("Tests", "RuleReplaySamples");
 
         private static string CreateTempDirectory()
         {
