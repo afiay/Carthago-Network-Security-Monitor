@@ -35,7 +35,11 @@ public sealed class R997ModbusReadWriteSamePairZeroQualityTests
     [Theory]
     [InlineData("crosses-register-end","00010000000F0117FFFF0002FFFF00020400000000")]
     public Task CompleteAlternativeWireNegative(string name,string hex)
-        => IndustrialBatchRuleAssertions.Negative(new R997_PublicModbusReadWriteSamePairZeroRule(),IndustrialBatchOperation.ModbusReadWriteSamePairZero,502,true,false,IndustrialBatchWireFixtures.Decode(hex));
+    {
+        // Preserve the descriptive theory identity and reject unnamed fixtures.
+        Assert.False(string.IsNullOrWhiteSpace(name));
+        return IndustrialBatchRuleAssertions.Negative(new R997_PublicModbusReadWriteSamePairZeroRule(),IndustrialBatchOperation.ModbusReadWriteSamePairZero,502,true,false,IndustrialBatchWireFixtures.Decode(hex));
+    }
 
     [Theory]
     [InlineData("truncated")]
