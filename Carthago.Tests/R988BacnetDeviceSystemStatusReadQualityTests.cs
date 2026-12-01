@@ -36,7 +36,11 @@ public sealed class R988BacnetDeviceSystemStatusReadQualityTests
     [Theory]
     [InlineData("wildcard-instance","810A001101040005070C0C023FFFFF1970")]
     public Task CompleteAlternativeWireNegative(string name,string hex)
-        => IndustrialBatchRuleAssertions.Negative(new R988_PublicBacnetDeviceSystemStatusReadRule(),IndustrialBatchOperation.BacnetDeviceSystemStatusRead,47808,false,false,IndustrialBatchWireFixtures.Decode(hex));
+    {
+        // Preserve the descriptive theory identity and reject unnamed fixtures.
+        Assert.False(string.IsNullOrWhiteSpace(name));
+        return IndustrialBatchRuleAssertions.Negative(new R988_PublicBacnetDeviceSystemStatusReadRule(),IndustrialBatchOperation.BacnetDeviceSystemStatusRead,47808,false,false,IndustrialBatchWireFixtures.Decode(hex));
+    }
 
     [Theory]
     [InlineData("truncated")]
