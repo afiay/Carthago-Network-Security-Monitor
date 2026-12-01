@@ -1,0 +1,363 @@
+{
+  "schemaVersion": 1,
+  "kind": "engineering-regression-recovery-receipts",
+  "dateLocal": "2026-12-01",
+  "timeZone": "Europe/Stockholm",
+  "branch": "feature/carthago-reliability-hardening",
+  "evidenceRoot": "G:\\EngineeringEvidence\\Carthago\\TestResults",
+  "evidenceRootSemantics": "Operator installation path, configurable for tooling; never embed in production source. Earlier TestResults relative paths migrated by owner; individual artifact availability verified only where explicitly recorded.",
+  "provenancePolicy": "Owner console records are reviewed attestations, not independently attested source or admitted exact-ID evidence. Null/unavailable hashes must not be manufactured. Raw TRX, logs and capture artifacts remain external; no promotion or field accuracy inferred.",
+  "latestObservedTargetedPass": {
+    "sourceSha": "6a67c367b982ddcd8417d02c6db1ad559b6d4edf",
+    "runId": "M08.1",
+    "passed": 748,
+    "total": 748
+  },
+  "currentImplementation": {
+    "sourceSha": "16c728f7808a19946451d7dca4760d1acdabefdf",
+    "status": "authored-unexecuted",
+    "expectedCumulativeTests": 757,
+    "filters": [
+      "NetworkBatch451460AccuracyTests",
+      "NetworkBatch461470AccuracyTests",
+      "NetworkBatch471480AccuracyTests",
+      "EnrichmentHealthPresentationTests",
+      "EnrichmentWorkerHealthTests",
+      "DetectionActivityDiagnosisTests",
+      "MqttAnonymousConnectInspectorTests",
+      "MemcachedStatsExchangeInspectorTests",
+      "RadiusAccessRejectExchangeVerifierTests"
+    ],
+    "expectedFullWindowsTests": 14820,
+    "remainingHistoricalFailuresProjection": 1,
+    "projectionConditionalOnM082Pass": true
+  },
+  "migration": {
+    "status": "owner-reported-pass",
+    "files": 94,
+    "sizeGiB": 0.245,
+    "sha256Verification": "owner-reported-pass",
+    "junction": "repository TestResults -> external root",
+    "originalBackupRetained": true,
+    "backupName": "TestResults.migration-backup-20261201-131043",
+    "postMigrationAvailability": "owner-reported-pass for six differential files"
+  },
+  "differential": {
+    "relativeDirectory": "differential-20261201-121400",
+    "baselineSha": "6fa29987f9e922d744ceab5aa748940bd0bf6014",
+    "candidateSha": "e7c228232c7a335fd187675ce435892d20254b4f",
+    "newFailures": 0,
+    "existingFailures": 80,
+    "recovered": 0,
+    "reportedHashes": [
+      {
+        "path": "summary.csv",
+        "sha256": "8A960C712C3997054664B8A7A839F64E04F80B96DAC1437A09FE5C24EE6AC401",
+        "provenance": "owner Get-FileHash output in required-file iteration order"
+      },
+      {
+        "path": "baseline/windows.trx",
+        "sha256": "49FAF2766E20C036C25993D139F3E46818E623F187D5DF6CA69559D8A876CE21",
+        "provenance": "owner Get-FileHash output in required-file iteration order"
+      },
+      {
+        "path": "candidate/windows.trx",
+        "sha256": "AB86DAFDA6F225F77B6234F48A69D2971DC7712B516F82AC77CAD5C0B034C4A0",
+        "provenance": "owner Get-FileHash output in required-file iteration order"
+      },
+      {
+        "path": "baseline/source-sha.txt",
+        "sha256": "F1485AA4126A4DF1CF90C8BFAB0AE73BD1861D2DB2CB67DF11D2FDE3E1F32EDA",
+        "provenance": "owner Get-FileHash output in required-file iteration order"
+      },
+      {
+        "path": "candidate/source-sha.txt",
+        "sha256": "C8A8E8AE835F290B99F3DC59908F0840BD518D27921E2C2881942970FA97815A",
+        "provenance": "owner Get-FileHash output in required-file iteration order"
+      },
+      {
+        "path": "existing-failures.txt",
+        "sha256": "1BCC2B730112D66975CD22C4B5338953A74DFB447BFED273518EAF9C0F166300",
+        "provenance": "owner Get-FileHash output in required-file iteration order"
+      }
+    ]
+  },
+  "records": [
+    {
+      "id": "RUNTIME-INITIAL",
+      "sourceSha": "af49b46b8642054866503428df687bcaab9ded59",
+      "scope": "targeted-preflight",
+      "status": "owner-reported-pass",
+      "relativeEvidenceDirectory": "demo-20261201-103821-42b864c2",
+      "trx": "demo-targeted.trx",
+      "counts": {
+        "total": 39,
+        "passed": 39,
+        "failed": 0,
+        "skipped": 0
+      },
+      "exitCode": 0,
+      "filters": [
+        "ThreatFeedRefreshReliabilityTests",
+        "JournalCapacity",
+        "NtlmV1AuthenticateInspectorTests"
+      ],
+      "command": "dotnet test .\\Carthago.Tests\\Carthago.Tests.csproj -c Release --filter \"FullyQualifiedName~ThreatFeedRefreshReliabilityTests|FullyQualifiedName~JournalCapacity|FullyQualifiedName~NtlmV1AuthenticateInspectorTests\" --logger \"trx;LogFileName=demo-targeted.trx\" --results-directory <run-directory>",
+      "provenance": "owner-console-transcript",
+      "sourceShaAttested": false,
+      "evidenceAdmitted": false,
+      "artifactHashIndependentlyVerified": false,
+      "notes": "Tests passed; WPF launch failed separately. Runtime diagnostics: runtime-20261201-114102. Installed PresentationFramework existed; original runtimeconfig lacked Desktop framework. Isolated build/launch at wpf-isolation-20261201-114251 succeeded and window responded. Historical contamination mechanism not proven.",
+      "runtimeOutcome": "fail-then-isolated-startup-pass",
+      "recordLimit": "paths from owner transcript; original raw files not independently inspected"
+    },
+    {
+      "id": "M01-RUNTIME",
+      "sourceSha": "6fa29987f9e922d744ceab5aa748940bd0bf6014",
+      "scope": "targeted-preflight",
+      "status": "owner-reported-pass",
+      "relativeEvidenceDirectory": "demo-20261201-105134-019bab6e",
+      "trx": "demo-targeted.trx",
+      "counts": {
+        "total": 39,
+        "passed": 39,
+        "failed": 0,
+        "skipped": 0
+      },
+      "exitCode": 0,
+      "filters": [
+        "ThreatFeedRefreshReliabilityTests",
+        "JournalCapacity",
+        "NtlmV1AuthenticateInspectorTests"
+      ],
+      "command": "dotnet test .\\Carthago.Tests\\Carthago.Tests.csproj -c Release --filter \"FullyQualifiedName~ThreatFeedRefreshReliabilityTests|FullyQualifiedName~JournalCapacity|FullyQualifiedName~NtlmV1AuthenticateInspectorTests\" --logger \"trx;LogFileName=demo-targeted.trx\" --results-directory <run-directory>",
+      "provenance": "owner-console-transcript",
+      "sourceShaAttested": false,
+      "evidenceAdmitted": false,
+      "artifactHashIndependentlyVerified": false,
+      "notes": "Isolated WPF and CLI framework preflight, simulation startup and normal exit 0 passed. Not manual GUI acceptance, restart or live capture.",
+      "runtimeOutcome": "startup-and-normal-exit-pass",
+      "warnings": 19
+    },
+    {
+      "id": "M02-EXTERNAL-LAYOUT",
+      "sourceSha": "e7c228232c7a335fd187675ce435892d20254b4f",
+      "scope": "external-artifact-regression",
+      "status": "owner-reported-fail",
+      "relativeEvidenceDirectory": "r536-stage1-20261201-115710",
+      "trx": "windows-regression.trx",
+      "counts": {
+        "total": 14802,
+        "passed": 14673,
+        "failed": 129,
+        "skipped": 0
+      },
+      "exitCode": 1,
+      "filters": [],
+      "command": "dotnet test .\\Carthago.Tests\\Carthago.Tests.csproj -c Release --artifacts-path <isolated-artifacts> --logger \"trx;LogFileName=windows-regression.trx\" --results-directory <run-directory>",
+      "provenance": "owner-console-transcript",
+      "sourceShaAttested": false,
+      "evidenceAdmitted": false,
+      "artifactHashIndependentlyVerified": false,
+      "notes": "CLI not executed; external artifacts layout broke fixture discovery in some tests. 49 fewer failures in later standard-layout comparison; not individually attributed.",
+      "warnings": 19
+    },
+    {
+      "id": "M03-BASELINE",
+      "sourceSha": "6fa29987f9e922d744ceab5aa748940bd0bf6014",
+      "scope": "full-windows-regression",
+      "status": "owner-reported-fail",
+      "relativeEvidenceDirectory": "differential-20261201-121400/baseline",
+      "trx": "windows.trx",
+      "counts": {
+        "total": 14802,
+        "passed": 14722,
+        "failed": 80,
+        "skipped": 0
+      },
+      "exitCode": 1,
+      "filters": [],
+      "command": "dotnet test .\\Carthago.Tests\\Carthago.Tests.csproj -c Release --logger \"trx;LogFileName=windows.trx\" --results-directory <run-directory>",
+      "provenance": "owner-console-transcript",
+      "sourceShaAttested": false,
+      "evidenceAdmitted": false,
+      "artifactHashIndependentlyVerified": false,
+      "notes": "Fresh detached worktree, standard bin/obj layout.",
+      "warnings": 19
+    },
+    {
+      "id": "M03-CANDIDATE",
+      "sourceSha": "e7c228232c7a335fd187675ce435892d20254b4f",
+      "scope": "full-windows-regression",
+      "status": "owner-reported-fail",
+      "relativeEvidenceDirectory": "differential-20261201-121400/candidate",
+      "trx": "windows.trx",
+      "counts": {
+        "total": 14802,
+        "passed": 14722,
+        "failed": 80,
+        "skipped": 0
+      },
+      "exitCode": 1,
+      "filters": [],
+      "command": "dotnet test .\\Carthago.Tests\\Carthago.Tests.csproj -c Release --logger \"trx;LogFileName=windows.trx\" --results-directory <run-directory>",
+      "provenance": "owner-console-transcript",
+      "sourceShaAttested": false,
+      "evidenceAdmitted": false,
+      "artifactHashIndependentlyVerified": false,
+      "notes": "Identical failed identities per owner comparison: 0 new, 80 existing, 0 recovered. Does not qualify R536 parser attribution or prove full regression.",
+      "warnings": 19
+    },
+    {
+      "id": "M05",
+      "sourceSha": "b06abb5967f42be076cfa1c56696c487bb48822f",
+      "scope": "targeted-cumulative",
+      "status": "owner-reported-pass",
+      "relativeEvidenceDirectory": "M05-rule-contracts-20261201-135659",
+      "trx": "m05-rule-contracts.trx",
+      "counts": {
+        "total": 570,
+        "passed": 570,
+        "failed": 0,
+        "skipped": 0
+      },
+      "exitCode": 0,
+      "filters": [
+        "NetworkBatch451460AccuracyTests",
+        "NetworkBatch461470AccuracyTests",
+        "NetworkBatch471480AccuracyTests"
+      ],
+      "command": "dotnet test .\\Carthago.Tests\\Carthago.Tests.csproj -c Release --filter \"FullyQualifiedName~NetworkBatch451460AccuracyTests|FullyQualifiedName~NetworkBatch461470AccuracyTests|FullyQualifiedName~NetworkBatch471480AccuracyTests\" --logger \"trx;LogFileName=m05-rule-contracts.trx\" --results-directory <run-directory>",
+      "provenance": "owner-console-transcript",
+      "sourceShaAttested": false,
+      "evidenceAdmitted": false,
+      "artifactHashIndependentlyVerified": false,
+      "notes": "R460/R463/R474 negative and profile contracts; remain Shadow/Candidate, no positive field claim.",
+      "warnings": 19
+    },
+    {
+      "id": "M06",
+      "sourceSha": "2587e0878a224559d09fe80eb695fb3ad0a3e725",
+      "scope": "targeted",
+      "status": "owner-reported-fail",
+      "relativeEvidenceDirectory": "M06-enrichment-20261201-140809",
+      "trx": "m06-enrichment.trx",
+      "counts": {
+        "total": 127,
+        "passed": 126,
+        "failed": 1,
+        "skipped": 0
+      },
+      "exitCode": 1,
+      "filters": [
+        "EnrichmentHealthPresentationTests",
+        "EnrichmentWorkerHealthTests"
+      ],
+      "command": "dotnet test .\\Carthago.Tests\\Carthago.Tests.csproj -c Release --filter \"FullyQualifiedName~EnrichmentHealthPresentationTests|FullyQualifiedName~EnrichmentWorkerHealthTests\" --logger \"trx;LogFileName=m06-enrichment.trx\" --results-directory <run-directory>",
+      "provenance": "owner-console-transcript",
+      "sourceShaAttested": false,
+      "evidenceAdmitted": false,
+      "artifactHashIndependentlyVerified": false,
+      "notes": "Preserved failed attempt: metadata reuse assertion still expected P1 spacing.",
+      "warnings": 18
+    },
+    {
+      "id": "M06.1",
+      "sourceSha": "f16ff06f917126f6abce25b26a14ea338976ba97",
+      "scope": "targeted",
+      "status": "owner-reported-pass",
+      "relativeEvidenceDirectory": "M06.1-enrichment-20261201-142312",
+      "trx": "m06.1-enrichment.trx",
+      "counts": {
+        "total": 127,
+        "passed": 127,
+        "failed": 0,
+        "skipped": 0
+      },
+      "exitCode": 0,
+      "filters": [
+        "EnrichmentHealthPresentationTests",
+        "EnrichmentWorkerHealthTests"
+      ],
+      "command": "dotnet test .\\Carthago.Tests\\Carthago.Tests.csproj -c Release --filter \"FullyQualifiedName~EnrichmentHealthPresentationTests|FullyQualifiedName~EnrichmentWorkerHealthTests\" --logger \"trx;LogFileName=m06.1-enrichment.trx\" --results-directory <run-directory>",
+      "provenance": "owner-console-transcript",
+      "sourceShaAttested": false,
+      "evidenceAdmitted": false,
+      "artifactHashIndependentlyVerified": false,
+      "notes": "Explicit reuse share 12.5% assertion; invalid metric suppression preserved.",
+      "warnings": 18
+    },
+    {
+      "id": "M07",
+      "sourceSha": "36663fe21f10ba84ec3622b0330476bce3a25316",
+      "scope": "targeted-cumulative",
+      "status": "owner-reported-pass",
+      "relativeEvidenceDirectory": "M07-cumulative-20261201-142750",
+      "trx": "m07-cumulative.trx",
+      "counts": {
+        "total": 717,
+        "passed": 717,
+        "failed": 0,
+        "skipped": 0
+      },
+      "exitCode": 0,
+      "filters": [
+        "NetworkBatch451460AccuracyTests",
+        "NetworkBatch461470AccuracyTests",
+        "NetworkBatch471480AccuracyTests",
+        "EnrichmentHealthPresentationTests",
+        "EnrichmentWorkerHealthTests",
+        "DetectionActivityDiagnosisTests"
+      ],
+      "command": "dotnet test .\\Carthago.Tests\\Carthago.Tests.csproj -c Release --filter \"FullyQualifiedName~NetworkBatch451460AccuracyTests|FullyQualifiedName~NetworkBatch461470AccuracyTests|FullyQualifiedName~NetworkBatch471480AccuracyTests|FullyQualifiedName~EnrichmentHealthPresentationTests|FullyQualifiedName~EnrichmentWorkerHealthTests|FullyQualifiedName~DetectionActivityDiagnosisTests\" --logger \"trx;LogFileName=m07-cumulative.trx\" --results-directory <run-directory>",
+      "provenance": "owner-console-transcript",
+      "sourceShaAttested": false,
+      "evidenceAdmitted": false,
+      "artifactHashIndependentlyVerified": false,
+      "notes": "Int64 theory data; no production diagnosis changes.",
+      "warnings": 18
+    },
+    {
+      "id": "M08.1",
+      "sourceSha": "6a67c367b982ddcd8417d02c6db1ad559b6d4edf",
+      "scope": "targeted-cumulative",
+      "status": "owner-reported-pass",
+      "relativeEvidenceDirectory": "M08.1-protocol-intelligence-20261201-143327",
+      "trx": "m08.1-cumulative.trx",
+      "counts": {
+        "total": 748,
+        "passed": 748,
+        "failed": 0,
+        "skipped": 0
+      },
+      "exitCode": 0,
+      "filters": [
+        "NetworkBatch451460AccuracyTests",
+        "NetworkBatch461470AccuracyTests",
+        "NetworkBatch471480AccuracyTests",
+        "EnrichmentHealthPresentationTests",
+        "EnrichmentWorkerHealthTests",
+        "DetectionActivityDiagnosisTests",
+        "MqttAnonymousConnectInspectorTests",
+        "MemcachedStatsExchangeInspectorTests"
+      ],
+      "command": "dotnet test .\\Carthago.Tests\\Carthago.Tests.csproj -c Release --filter \"FullyQualifiedName~NetworkBatch451460AccuracyTests|FullyQualifiedName~NetworkBatch461470AccuracyTests|FullyQualifiedName~NetworkBatch471480AccuracyTests|FullyQualifiedName~EnrichmentHealthPresentationTests|FullyQualifiedName~EnrichmentWorkerHealthTests|FullyQualifiedName~DetectionActivityDiagnosisTests|FullyQualifiedName~MqttAnonymousConnectInspectorTests|FullyQualifiedName~MemcachedStatsExchangeInspectorTests\" --logger \"trx;LogFileName=m08.1-cumulative.trx\" --results-directory <run-directory>",
+      "provenance": "owner-console-transcript",
+      "sourceShaAttested": false,
+      "evidenceAdmitted": false,
+      "artifactHashIndependentlyVerified": false,
+      "notes": "MQTT and Memcached inspector fixes and 14 extra cases; no real network qualification.",
+      "warnings": 18
+    }
+  ],
+  "openGates": [
+    "M08.2 cumulative 757 tests",
+    "M08.3 R118 authorization regression",
+    "M09 full Windows and CLI regression, standard worktree layout",
+    "Resolve repository-independent fixture paths and 18 warnings",
+    "R536 dedicated parser fault-injection, typed outcomes and trusted producer; remain fail-closed",
+    "Manual GUI, clean restart, live capture, incident linkage, independent detection precision/recall"
+  ],
+  "exactIdEvidenceAdmissionChanged": false,
+  "authorityChanged": false
+}
