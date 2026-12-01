@@ -17,6 +17,10 @@ internal sealed record EnrichmentHealthDisplay(
 
 internal static class EnrichmentHealthPresentation
 {
+    // Stable diagnostic percentage contract, independent of OS culture and P1 spacing.
+    private static string FormatShare(decimal ratio)
+        => (ratio * 100m).ToString("0.0", CultureInfo.InvariantCulture) + "%";
+
     // Explicit aggregate-only export; never serialize the entire StatsSnapshot.
     internal static string ExportCounters(TrafficCaptureService.StatsSnapshot stats,
         System.DateTimeOffset sampledUtc, int processId, System.DateTimeOffset processStartedUtc)
@@ -78,7 +82,7 @@ internal static class EnrichmentHealthPresentation
                 p.TotalElapsedMs >= 0 && p.MaxElapsedMs >= 0 && p.MaxElapsedMs <= p.TotalElapsedMs &&
                 (total > 0 || (p.TotalElapsedMs == 0 && p.MaxElapsedMs == 0));
             string share = total > 0 && validAccounting
-                ? ((decimal)p.Success / total).ToString("P1", CultureInfo.InvariantCulture) : "—";
+                ? FormatShare((decimal)p.Success / total) : "—";
             // Cache hits are path events, not completed provider outcomes.
             // Keep the denominator visible so a mean is not mistaken for
             // latency per published packet or per cache access.
@@ -131,7 +135,7 @@ internal static class EnrichmentHealthPresentation
         bool invalid = h.Absent < 0 || h.Expired < 0 || h.OwnerMismatch < 0 ||
             h.IdentityMismatch < 0 || h.Reused < 0 || completed > long.MaxValue;
         string reuse = completed <= 0 || invalid ? "—" :
-            ((decimal)h.Reused / completed).ToString("P1", CultureInfo.InvariantCulture);
+            FormatShare((decimal)h.Reused / completed);
         return (invalid ? "WARNING: TCP metadata-cache outcome counters invalid or exceed Int64; inspect probe accounting. " : string.Empty) +
             $"TCP metadata-cache probes (process lifetime): {completed.ToString(CultureInfo.InvariantCulture)} completed, {h.Absent} absent, {h.Expired} expired, " +
             $"{h.OwnerMismatch} owner mismatch, {h.IdentityMismatch} identity mismatch, {h.Reused} reused (reuse share {reuse}). " +
@@ -201,7 +205,7 @@ internal static class EnrichmentHealthPresentation
             h.Expired < 0 || h.Evicted < 0 || h.Occupancy < 0 || h.Capacity < 0 || h.Occupancy > h.Capacity ||
             h.Requests < 0 || (decimal)h.Requests != accountedRequests || accountedRequests > long.MaxValue
             ? "—"
-            : (((decimal)h.PositiveHits + h.NegativeHits) / accountedRequests).ToString("P1", CultureInfo.InvariantCulture);
+            : FormatShare(((decimal)h.PositiveHits + h.NegativeHits) / accountedRequests);
         // Each eligible request follows exactly one cache path: positive hit,
         // negative hit or miss. Requests is a derived Int64 sum that can overflow;
         // expiry/eviction are separate events.
@@ -220,7 +224,7 @@ internal static class EnrichmentHealthPresentation
         decimal attempts = h.AttemptsExact;
         bool invalid = h.Found < 0 || h.NotFound < 0 || h.Failed < 0 || h.AttemptsOverflowed;
         string rate = attempts <= 0 || invalid
-            ? "—" : ((decimal)h.Failed / attempts).ToString("P1", CultureInfo.InvariantCulture);
+            ? "—" : FormatShare((decimal)h.Failed / attempts);
         return (invalid ? "WARNING: GeoIP lookup outcome counters invalid or exceed Int64; inspect lookup accounting. " : string.Empty) +
             $"{name}: {attempts.ToString(CultureInfo.InvariantCulture)} attempts, {h.Found} found, {h.NotFound} not found, {h.Failed} failed (failure share {rate})";
     }
@@ -288,6 +292,11 @@ internal static class EnrichmentHealthPresentation
             (w.Started == 0 && (w.WaitTotalMs != 0 || w.WaitMaxMs != 0)) ||
             (completed == 0 && (w.ElapsedTotalMs != 0 || w.ElapsedMaxMs != 0)))
             accounting += " WARNING: invalid worker counters or duration accounting; inspect worker lifecycle accounting.";
+        // Keep invalid raw duration totals available to the operator; never replace
+        // them with zero or publish a derived mean from inconsistent accounting.
+        if (invalidWait || invalidElapsed)
+            accounting += System.FormattableString.Invariant(
+                $" Raw duration totals (ms): queue wait {w.WaitTotalMs}; worker elapsed {w.ElapsedTotalMs}.");
         return $"Workers (lifetime): {w.Started:N0} started, {w.Returned:N0} returned, {w.Cancelled:N0} cancelled, {w.Faulted:N0} faulted; " +
             $"in flight at snapshot: {inFlight}; " +
             $"{w.Skipped:N0} cancelled before processing. Queue wait mean/max ms (started workers: {w.Started:N0}): {Mean(w.WaitTotalMs, invalidWait ? 0 : w.Started, w.WaitMaxMs)} / {w.WaitMaxMs}; " +
