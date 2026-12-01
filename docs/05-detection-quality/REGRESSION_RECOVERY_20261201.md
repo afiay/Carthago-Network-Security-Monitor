@@ -1,0 +1,64 @@
+# Regression recovery and evidence governance — 2026-12-01
+
+## Scope and current checkpoint
+
+Branch `feature/carthago-reliability-hardening`. This is a retrospective of the December 1 recovery chain, not a reconstruction of every earlier historical commit. See the [development validation ledger](../DEVELOPMENT_VALIDATION_LEDGER.md) and [machine-readable run receipts](regression-recovery-20261201.json). Latest owner-reported cumulative software pass: `6a67c367b982ddcd8417d02c6db1ad559b6d4edf`, 748/748. Latest implementation: `16c728f7808a19946451d7dca4760d1acdabefdf`, M08.2 awaiting 757-test acceptance. Full Windows and CLI gate is OPEN. No authority, confidence floor, rule promotion or exact-ID admission changed by this documentation.
+
+## Implementation and acceptance history
+
+| Stage | Source revision | Execution and result | Evidence directory (relative to external TestResults) |
+|---|---|---|---|
+| RUNTIME-INITIAL | [af49b46b](https://github.com/afiay/Carthago-Network-Security-Monitor/commit/af49b46b8642054866503428df687bcaab9ded59) | 39/39 tests; 0 failed; owner-reported-pass | `demo-20261201-103821-42b864c2` |
+| M01-RUNTIME | [6fa29987](https://github.com/afiay/Carthago-Network-Security-Monitor/commit/6fa29987f9e922d744ceab5aa748940bd0bf6014) | 39/39 tests; 0 failed; owner-reported-pass | `demo-20261201-105134-019bab6e` |
+| M02-EXTERNAL-LAYOUT | [e7c22823](https://github.com/afiay/Carthago-Network-Security-Monitor/commit/e7c228232c7a335fd187675ce435892d20254b4f) | 14673/14802 tests; 129 failed; owner-reported-fail | `r536-stage1-20261201-115710` |
+| M03-BASELINE | [6fa29987](https://github.com/afiay/Carthago-Network-Security-Monitor/commit/6fa29987f9e922d744ceab5aa748940bd0bf6014) | 14722/14802 tests; 80 failed; owner-reported-fail | `differential-20261201-121400/baseline` |
+| M03-CANDIDATE | [e7c22823](https://github.com/afiay/Carthago-Network-Security-Monitor/commit/e7c228232c7a335fd187675ce435892d20254b4f) | 14722/14802 tests; 80 failed; owner-reported-fail | `differential-20261201-121400/candidate` |
+| M05 | [b06abb59](https://github.com/afiay/Carthago-Network-Security-Monitor/commit/b06abb5967f42be076cfa1c56696c487bb48822f) | 570/570 tests; 0 failed; owner-reported-pass | `M05-rule-contracts-20261201-135659` |
+| M06 | [2587e087](https://github.com/afiay/Carthago-Network-Security-Monitor/commit/2587e0878a224559d09fe80eb695fb3ad0a3e725) | 126/127 tests; 1 failed; owner-reported-fail | `M06-enrichment-20261201-140809` |
+| M06.1 | [f16ff06f](https://github.com/afiay/Carthago-Network-Security-Monitor/commit/f16ff06f917126f6abce25b26a14ea338976ba97) | 127/127 tests; 0 failed; owner-reported-pass | `M06.1-enrichment-20261201-142312` |
+| M07 | [36663fe2](https://github.com/afiay/Carthago-Network-Security-Monitor/commit/36663fe21f10ba84ec3622b0330476bce3a25316) | 717/717 tests; 0 failed; owner-reported-pass | `M07-cumulative-20261201-142750` |
+| M08.1 | [6a67c367](https://github.com/afiay/Carthago-Network-Security-Monitor/commit/6a67c367b982ddcd8417d02c6db1ad559b6d4edf) | 748/748 tests; 0 failed; owner-reported-pass | `M08.1-protocol-intelligence-20261201-143327` |
+| M08.2 | [16c728f7](https://github.com/afiay/Carthago-Network-Security-Monitor/commit/16c728f7808a19946451d7dca4760d1acdabefdf) | AUTHORED-UNEXECUTED; expected 757 cumulative | Not yet reported |
+
+The early 39-test run passed but its GUI launch failed. The original host configuration declared only Microsoft.NETCore.App despite installed Desktop assemblies. Isolated Release output correctly declared Microsoft.WindowsDesktop.App and produced a responding window. The readiness hardening at 6fa29987f9e922d744ceab5aa748940bd0bf6014 then passed host preflight, simulation startup and normal exit (0). Original artifact contamination mechanism not independently established. Diagnostic directories: `runtime-20261201-114102`, `wpf-isolation-20261201-114251`. No manual GUI functionality, restart, live capture or incident-linkage acceptance claimed.
+
+R536 Stage 1 (e7c228232c7a335fd187675ce435892d20254b4f) separates escaped Npcap parser exceptions from post-parse enrichment/publication errors; null/skipped outcomes are not treated as parser errors. It remains fail-closed, with no trusted producer, dedicated fault injection, or field coverage claim. The first isolated external-artifact Windows regression failed 129/14802; CLI was blocked. Some fixture roots were incorrectly inferred from AppContext.BaseDirectory; use standard repository-relative worktrees for regression until fixed. The A/B comparison at exact baseline and candidate yielded 14722/14802 both, identical 80 failed identities, 0 new, 0 recovered. The 49-count difference is layout-associated, not an individually established root cause for each case.
+
+### M05 — Rule contract reconciliation
+
+Implementation commits: `a06a143a43089556d58e3aaf85b049487fca6040`, `392ced0a246af547c784116388fc9494b270f688`, `b06abb5967f42be076cfa1c56696c487bb48822f`. Correct stale R460 (8 distinct names / 60 s / 10 min cooldown), R463 (16 frames / 60 s / 10 min cooldown), R474 (1 request / 10 min / 45 min cooldown) Shadow/Candidate profile expectations and fail-closed negative scenarios. Repeated untrusted records use the same detector; unique IDs exercise burst negatives. No production rule edits. Owner 570/570 PASS. Historical 57 failures addressed in targeted suites; no positive or independently captured detection claim.
+
+### M06 — Enrichment health
+
+Implementation commits `09244a06ea1347fe133e55ee3a5b20e27cd09ebb`, `c8fde04bc85104cbb4d0a0735dc4f647ac9d13a9`, `2587e0878a224559d09fe80eb695fb3ad0a3e725`: invariant percentage formatting, exact invalid worker duration totals, explicit destination/asset fixture arguments, and suppression of misleading rates on invalid accounting. Preserve failed first run (126/127). M06.1 f16ff06f917126f6abce25b26a14ea338976ba97 corrected a remaining legacy P1 expectation to the specific 12.5% reuse share; 127/127 PASS. Warnings reduced 19 to 18. No detection authority change.
+
+### M07 — Diagnosis
+
+36663fe21f10ba84ec3622b0330476bce3a25316: four theory inputs use Int64 literals for nullable evaluation counter binding. Three previously unexecuted failing test bodies can now run; cumulative 717/717 PASS, 18 warnings. No production diagnosis change.
+
+### M08.1 — Protocol inspectors
+
+Implementation commits `547202a6bbf22f25173b0a4d85e4bef3edd59caa`, `fa4388e368a70124335003886c728eed9a194201`, `f63b1adb96e0f58e31e27244d61483e3b4be384b`, `6a67c367b982ddcd8417d02c6db1ad559b6d4edf`. MQTT CONNACK Session Present validation now respects Clean Session and broker outcome; nine added matrix cases. Memcached accepts the structural name/value separator and publishes only fully validated stat count; five added invalid-suffix controls. Owner cumulative 748/748 PASS. Inspector scope only: capture provenance and live rule integration remain separately gated. Memcached parser remains deliberately restrictive.
+
+### M08.2 — RADIUS
+
+16c728f7808a19946451d7dca4760d1acdabefdf: test fixture now varies response endpoints independently rather than moving both sides of a reciprocal tuple; identifier mismatch is isolated from authenticator mutation. Four additional endpoint cases. Production cryptographic verifier unchanged. AUTHORED-UNEXECUTED; exact cumulative target 757. R289 integration and independently established capture provenance not claimed. A projected one historical failure (R118) remains only if M08.2 passes; full regression must confirm. Expected Windows population 14820 (14802 + 14 MQTT/Memcached + 4 RADIUS). CLI count not yet established for this SHA.
+
+## Evidence policy (effective now)
+
+- Repository: implementation design/decisions, milestone acceptance ledger, machine-readable metadata and source references; original captures, TRX, logs, sensitive local paths and credentials remain outside version control.
+- Operator external root: `G:\EngineeringEvidence\Carthago\TestResults`. Configure roots rather than hardcoding them into committed application code. Verify intended external volume and fail closed when unavailable; no silent C: evidence fallback. Directory junction preserves legacy paths. Source, active builds and dependencies stay local; temporary worktrees may be reused after source/clean checks.
+- Owner migration: 94 Carthago files, 0.245 GiB, SHA256 verification and junction PASS; original backup retained. Post-migration six differential files accessible and hashed by owner, recorded in JSON. No automatic deletion, overwrite or promotion; keep unsuccessful attempts alongside passing retries.
+- Each attempt gets unique timestamped run directory, full source SHA, exact test selector and command, exit code, TRX and test totals (including failures/skips), worktree path, summary JSON, SHA256 manifest, runtime/tool versions and warning/duration evidence where available. Save build/console logs where feasible. Preserve missing fields as missing, not inferred.
+- Each implementation commit/batch records rationale, files, test additions and limitations (AUTHORED-UNEXECUTED); after owner execution update acceptance at the tested SHA, not at a later documentation SHA. Historical passes are not reruns. Keep projections distinct from measured full regressions.
+- Owner transcript review is not independent raw TRX inspection, cryptographic source attestation, exact-ID admission or field validation. Existing exact-id-qualification.json and reviewed-execution-evidence.json are intentionally unchanged; only their established validator can admit appropriate rule-specific evidence. No synthetic aggregate test count establishes precision/recall.
+- For future acceptance, include SHA256 values from external integrity.csv or an explicit manifest output. Do not copy raw files to GitHub. Verify receipts against actual artifacts before elevating provenance.
+
+## Next authorized gates
+
+1. M08.2 cumulative 757/757, capture source SHA, TRX and integrity receipt; record any failed attempts.
+2. M08.3 R118 contradictory authorization regression; review actual source and evidence before edits.
+3. Full Windows and CLI regression using standard worktree layout, verify exact counts and compare old/new failures. Record 18 warning backlog and fixture resolution separately.
+4. Dedicated R536 attribution fault injection, typed outcomes, trusted telemetry and bounded rate evidence; then controlled live capture. Manual GUI, clean restart, incident correlation and independent precision/recall still pending.
+
+Documentation-only publication does not re-execute any source or test, certify runtime, or authorize production changes.
