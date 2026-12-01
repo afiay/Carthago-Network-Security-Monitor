@@ -14,6 +14,7 @@ namespace Carthago.Services
     public class PacketHandler
     {
         private readonly PortablePacketProcessor _processor;
+        private readonly Func<byte[], LinkLayers, TrafficRecord?> _observedFrameParser;
 
         public PacketHandler() : this(() => DateTime.UtcNow) { }
 
@@ -29,12 +30,33 @@ namespace Carthago.Services
                 der => X509Ja4X.FromCertificateDer(der), () => DateTime.Now,
                 handshakes, latency, (isError, message) =>
                 { if (isError) Console.Error.WriteLine(message); else Console.WriteLine(message); });
+            _observedFrameParser = ParseFrame;
         }
 
         public TrafficRecord? ParsePacket(PacketCapture e)
         {
             var raw = e.GetPacket();
             return raw?.Data is null ? null : ParseFrame(raw.Data, raw.LinkLayerType);
+        }
+
+        // Keep the existing public ParsePacket contract for other consumers.
+        // The live Npcap adapter needs to distinguish extraction exceptions from
+        // escaped core processing exceptions without changing frame parsing.
+        internal NpcapParseOutcome ObservePacket(PacketCapture e)
+        {
+            byte[]? data;
+            LinkLayers linkType;
+            try
+            {
+                var raw = e.GetPacket();
+                data = raw?.Data;
+                linkType = raw is null ? default : raw.LinkLayerType;
+            }
+            catch (Exception error)
+            {
+                return NpcapParseOutcome.AcquisitionFailure(error);
+            }
+            return NpcapParseOutcome.ObserveFrame(data, linkType, _observedFrameParser);
         }
 
         internal TrafficRecord? ParseFrame(byte[] data, LinkLayers linkLayerType)
