@@ -20,8 +20,7 @@ public sealed class R118R163EcsDigestReplayTests
     [Fact]
     public async Task Paired_Replays_Preserve_Redaction_And_All_Profile_Confidence_Gates()
     {
-        var directory = Path.Combine(AppContext.BaseDirectory,
-            "..", "..", "..", "..", "Tests", "RuleReplaySamples");
+        var directory = TestRepositoryPaths.Resolve("Tests", "RuleReplaySamples");
         var report = await new TuningBenchmarkRunner().RunAsync(
             new TuningBenchmarkOptions { ReplayDirectory = directory });
 
