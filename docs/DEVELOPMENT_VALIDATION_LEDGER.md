@@ -1,3 +1,7 @@
+## 2026-12-01 — M10.2 core frame disposition implementation
+
+Source `8e42400d0668855afd39cd83a6814d4667ad1c9a` after accepted M10.1 `74f318ee890257b47971a9643ccfd2376fa31c81`. Nine source/test/runner files, 16 conservative core dispositions and secondary incomplete-IP flag, Npcap coherent core breakdown, record/null behavior and legacy counters preserved. 25 new Facts. AUTHORED-UNEXECUTED: clean warning-as-error full regression 14867 Windows and 667 CLI, exact identity preservation plus 25 new cases, verified external evidence. No R536 activation, per-protocol eligibility, field accuracy or live throughput claim. [Parser design](05-detection-quality/R536_PARSER_TELEMETRY.md), [recovery report](05-detection-quality/REGRESSION_RECOVERY_20261201.md), [machine receipts](05-detection-quality/regression-recovery-20261201.json).
+
 ## 2026-12-01 — M10.1 Npcap diagnostics acceptance
 
 ### M10.1 — accepted standard-layout regression
