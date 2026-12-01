@@ -87,26 +87,33 @@ namespace Carthago.Services
             public bool TlsActive;
         }
 
+        // Existing callers keep the record/null API and logging behavior.
         internal TrafficRecord? ParseFrame(byte[] data, int linkLayerType)
+            => ObserveFrame(data, linkLayerType).Record;
+
+        internal PortableFrameOutcome ObserveFrame(byte[] data, int linkLayerType)
         {
             try
             {
                 if (data.Length == 0)
-                    return null;
+                    return new(PortableFrameOutcomeKind.EmptyFrame, null);
 
                 ReadOnlySpan<byte> frame = data;
 
-                var link = PortableFrameHeaders.ParseLink(frame, linkLayerType);
-                if (link is null) return null;
+                var link = PortableFrameHeaders.ParseLink(frame, linkLayerType, out var linkRejection);
+                if (link is null) return new(linkRejection, null);
                 string macSrc = link.Value.MacSource;
                 string macDst = link.Value.MacDestination;
 
                 // ARP remains separate from IP telemetry.
                 if (link.Value.EtherType == 0x0806)
-                    return ParseArp(frame, link.Value.Offset, macSrc, macDst);
+                {
+                    var arp = ParseArp(frame, link.Value.Offset, macSrc, macDst, out var arpRejection);
+                    return new(arp is null ? arpRejection : PortableFrameOutcomeKind.RecordProduced, arp);
+                }
 
-                var ip = PortableFrameHeaders.ParseIp(frame, link.Value);
-                if (ip is null) return null;
+                var ip = PortableFrameHeaders.ParseIp(frame, link.Value, out var ipRejection);
+                if (ip is null) return new(ipRejection, null);
                 var header = ip.Value;
                 bool isIPv4 = header.IsIPv4;
                 string srcIp = header.Source, dstIp = header.Destination;
@@ -116,8 +123,8 @@ namespace Carthago.Services
                 bool completeIpPacket = header.Complete;
 
                 // ====== L4: shared TCP / UDP / ICMP decoder ======
-                var transport = PortableTransportHeaders.Parse(frame, header);
-                if (transport is null) return null;
+                var transport = PortableTransportHeaders.Parse(frame, header, out var transportRejection);
+                if (transport is null) return new(transportRejection, null);
                 var l4 = transport.Value;
                 int? sport = l4.SourcePort, dport = l4.DestinationPort;
                 string protoLabel = l4.Protocol;
@@ -225,6 +232,7 @@ namespace Carthago.Services
                 }
 
                 // ====== L7 — span-routed, avoid double parse ======
+                bool applicationFault = false;
                 try
                 {
                     if (isTcp)
@@ -578,7 +586,7 @@ namespace Carthago.Services
                                     var s = Encoding.ASCII.GetString(normPayload);
                                     if (s.StartsWith("SSH-")) banner = s.Split('\n')[0].Trim();
                                 }
-                                catch { /* ignore */ }
+                                catch { applicationFault = true; /* retain existing record behavior */ }
 
                                 string? kex = null, enc = null, mac = null;
                                 if (banner != null)
@@ -810,6 +818,7 @@ namespace Carthago.Services
                 }
                 catch (Exception ex)
                 {
+                    applicationFault = true;
                     _diagnostic?.Invoke(true, $"[PacketHandler] L7 parse error: {ex.Message}");
                 }
 
@@ -821,12 +830,14 @@ namespace Carthago.Services
                     rec.Info = $"{rec.Protocol} {rec.Source}{sp} → {rec.Destination}{dp}";
                 }
 
-                return rec;
+                return new(applicationFault
+                    ? PortableFrameOutcomeKind.RecordProducedWithApplicationFault
+                    : PortableFrameOutcomeKind.RecordProduced, rec, !completeIpPacket);
             }
             catch (Exception ex)
             {
                 _diagnostic?.Invoke(false, $"Packet parsing error: {ex.Message}");
-                return null;
+                return new(PortableFrameOutcomeKind.InternalProcessingException, null);
             }
         }
 
@@ -1417,8 +1428,10 @@ namespace Carthago.Services
         }
 
         private TrafficRecord? ParseArp(
-            ReadOnlySpan<byte> frame, int offset, string ethernetSource, string ethernetDestination)
+            ReadOnlySpan<byte> frame, int offset, string ethernetSource, string ethernetDestination,
+            out PortableFrameOutcomeKind rejection)
         {
+            rejection = PortableFrameOutcomeKind.ArpHeaderRejected;
             const int arpLength = 28;
             if (offset < 0 || frame.Length - offset < arpLength)
                 return null;
@@ -1427,11 +1440,17 @@ namespace Carthago.Services
             if (BinaryPrimitives.ReadUInt16BigEndian(arp.Slice(0, 2)) != 1 || // Ethernet
                 BinaryPrimitives.ReadUInt16BigEndian(arp.Slice(2, 2)) != 0x0800 || // IPv4
                 arp[4] != 6 || arp[5] != 4)
+            {
+                rejection = PortableFrameOutcomeKind.UnsupportedArpFormat;
                 return null;
+            }
 
             var operation = BinaryPrimitives.ReadUInt16BigEndian(arp.Slice(6, 2));
             if (operation is not 1 and not 2)
+            {
+                rejection = PortableFrameOutcomeKind.UnsupportedArpOperation;
                 return null;
+            }
 
             var source = new IPAddress(arp.Slice(14, 4)).ToString();
             var destination = new IPAddress(arp.Slice(24, 4)).ToString();
