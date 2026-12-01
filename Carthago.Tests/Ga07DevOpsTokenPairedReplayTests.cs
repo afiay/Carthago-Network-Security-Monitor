@@ -15,7 +15,7 @@ public sealed class Ga07DevOpsTokenPairedReplayTests
     [Fact]
     public async Task Parser_Derived_Token_Shapes_Pair_With_Existing_Negatives()
     {
-        var directory = Path.Combine(AppContext.BaseDirectory, "..", "..", "..", "..", "Tests", "RuleReplaySamples");
+        var directory = TestRepositoryPaths.Resolve("Tests", "RuleReplaySamples");
         var report = await new TuningBenchmarkRunner().RunAsync(new TuningBenchmarkOptions { ReplayDirectory = directory });
         var cases = new[]
         {
