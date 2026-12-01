@@ -18,8 +18,7 @@ public sealed class Ga04ExistingRulePairedReplayTests
     [Fact]
     public async Task Credential_External_Service_And_Dns_Spike_Rules_Have_Paired_Replay_Evidence()
     {
-        var replayDirectory = Path.Combine(
-            AppContext.BaseDirectory, "..", "..", "..", "..", "Tests", "RuleReplaySamples");
+        var replayDirectory = TestRepositoryPaths.Resolve("Tests", "RuleReplaySamples");
         var report = await new TuningBenchmarkRunner().RunAsync(
             new TuningBenchmarkOptions { ReplayDirectory = replayDirectory });
 
