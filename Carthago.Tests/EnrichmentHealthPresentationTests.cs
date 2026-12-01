@@ -529,7 +529,7 @@ public sealed class EnrichmentHealthPresentationTests
             ProcessMetadataCache = new(1, 2, 3, 1, 1)
         }).Summary;
         Assert.Contains("8 completed, 1 absent, 2 expired, 3 owner mismatch, 1 identity mismatch, 1 reused", summary);
-        Assert.Contains((1.0 / 8).ToString("P1", System.Globalization.CultureInfo.InvariantCulture), summary);
+        Assert.Contains("reuse share 12.5%", summary);
         Assert.Contains("not packets or avoided native ownership scans", summary);
         Assert.Contains("fresh ownership remains required", summary);
         Assert.Contains("reuse share —", EnrichmentHealthPresentation.Build(new TrafficCaptureService.StatsSnapshot
