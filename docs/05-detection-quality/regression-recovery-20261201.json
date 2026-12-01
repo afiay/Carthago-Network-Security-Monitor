@@ -8,14 +8,14 @@
   "evidenceRootSemantics": "Operator installation path, configurable for tooling; never embed in production source. Earlier TestResults relative paths migrated by owner; individual artifact availability verified only where explicitly recorded.",
   "provenancePolicy": "Owner console records are reviewed attestations, not independently attested source or admitted exact-ID evidence. Null/unavailable hashes must not be manufactured. Raw TRX, logs and capture artifacts remain external; no promotion or field accuracy inferred.",
   "latestObservedTargetedPass": {
-    "sourceSha": "6a67c367b982ddcd8417d02c6db1ad559b6d4edf",
-    "runId": "M08.1",
-    "passed": 748,
-    "total": 748
+    "sourceSha": "16c728f7808a19946451d7dca4760d1acdabefdf",
+    "runId": "M08.2",
+    "passed": 757,
+    "total": 757
   },
   "currentImplementation": {
     "sourceSha": "16c728f7808a19946451d7dca4760d1acdabefdf",
-    "status": "authored-unexecuted",
+    "status": "owner-reported-pass",
     "expectedCumulativeTests": 757,
     "filters": [
       "NetworkBatch451460AccuracyTests",
@@ -30,7 +30,7 @@
     ],
     "expectedFullWindowsTests": 14820,
     "remainingHistoricalFailuresProjection": 1,
-    "projectionConditionalOnM082Pass": true
+    "projectionConditionalOnM082Pass": false
   },
   "migration": {
     "status": "owner-reported-pass",
@@ -348,10 +348,48 @@
       "artifactHashIndependentlyVerified": false,
       "notes": "MQTT and Memcached inspector fixes and 14 extra cases; no real network qualification.",
       "warnings": 18
+    },
+    {
+      "id": "M08.2",
+      "sourceSha": "16c728f7808a19946451d7dca4760d1acdabefdf",
+      "scope": "targeted-cumulative",
+      "status": "owner-reported-pass",
+      "relativeEvidenceDirectory": "M08.2-radius-20261201-143958",
+      "trx": "m08.2-cumulative.trx",
+      "counts": {
+        "total": 757,
+        "passed": 757,
+        "failed": 0,
+        "skipped": 0
+      },
+      "exitCode": 0,
+      "filters": [
+        "NetworkBatch451460AccuracyTests",
+        "NetworkBatch461470AccuracyTests",
+        "NetworkBatch471480AccuracyTests",
+        "EnrichmentHealthPresentationTests",
+        "EnrichmentWorkerHealthTests",
+        "DetectionActivityDiagnosisTests",
+        "MqttAnonymousConnectInspectorTests",
+        "MemcachedStatsExchangeInspectorTests",
+        "RadiusAccessRejectExchangeVerifierTests"
+      ],
+      "command": "dotnet test .\\Carthago.Tests\\Carthago.Tests.csproj -c Release --filter \"FullyQualifiedName~NetworkBatch451460AccuracyTests|FullyQualifiedName~NetworkBatch461470AccuracyTests|FullyQualifiedName~NetworkBatch471480AccuracyTests|FullyQualifiedName~EnrichmentHealthPresentationTests|FullyQualifiedName~EnrichmentWorkerHealthTests|FullyQualifiedName~DetectionActivityDiagnosisTests|FullyQualifiedName~MqttAnonymousConnectInspectorTests|FullyQualifiedName~MemcachedStatsExchangeInspectorTests|FullyQualifiedName~RadiusAccessRejectExchangeVerifierTests\" --logger \"trx;LogFileName=m08.2-cumulative.trx\" --results-directory <run-directory>",
+      "provenance": "owner-console-transcript",
+      "sourceShaAttested": false,
+      "evidenceAdmitted": false,
+      "artifactHashIndependentlyVerified": false,
+      "notes": "Owner cumulative acceptance including nine RADIUS verifier tests; four additional isolated endpoint cases. No production verifier changes. Raw TRX and integrity.csv not inspected; SHA256 value not supplied.",
+      "warnings": 18,
+      "artifactSha256": null,
+      "integrityManifest": "integrity.csv",
+      "durationSeconds": {
+        "test": 18.5,
+        "buildAndTest": 102
+      }
     }
   ],
   "openGates": [
-    "M08.2 cumulative 757 tests",
     "M08.3 R118 authorization regression",
     "M09 full Windows and CLI regression, standard worktree layout",
     "Resolve repository-independent fixture paths and 18 warnings",
