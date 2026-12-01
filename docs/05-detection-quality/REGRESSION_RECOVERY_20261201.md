@@ -2,7 +2,7 @@
 
 ## Scope and current checkpoint
 
-Branch `feature/carthago-reliability-hardening`. This is a retrospective of the December 1 recovery chain, not a reconstruction of every earlier historical commit. See the [development validation ledger](../DEVELOPMENT_VALIDATION_LEDGER.md) and [machine-readable run receipts](regression-recovery-20261201.json). Latest owner-reported cumulative software pass: `16c728f7808a19946451d7dca4760d1acdabefdf`, 757/757 (M08.2). Latest implementation: `aa075946e27c164f3a869638061e43549311ab96`, M08.3 AUTHORED-UNEXECUTED (795 cumulative expected). Full Windows and CLI gate is OPEN. No authority, confidence floor, rule promotion or exact-ID admission changed by this documentation.
+Branch `feature/carthago-reliability-hardening`. This is a retrospective of the December 1 recovery chain, not a reconstruction of every earlier historical commit. See the [development validation ledger](../DEVELOPMENT_VALIDATION_LEDGER.md) and [machine-readable run receipts](regression-recovery-20261201.json). Latest owner-reported cumulative software pass: `aa075946e27c164f3a869638061e43549311ab96`, 795/795 (M08.3); evidence packaging repair pending. Full Windows and CLI gate is OPEN. No authority, confidence floor, rule promotion or exact-ID admission changed by this documentation.
 
 ## Implementation and acceptance history
 
@@ -50,6 +50,12 @@ Implementation source `aa075946e27c164f3a869638061e43549311ab96`. Historical fai
 
 AUTHORED-UNEXECUTED: R118 suite 38 expected (34 historical + 4 new); cumulative target 795 (757 + 38). Full Windows population projected 14824 (14820 + 4); zero remaining historical failures is conditional on successful qualification and must be confirmed by full regression. Synthetic internal flag seeding tests contradiction policy, not capture provenance or real authentication. No raw TRX inspected or field-validation authority granted.
 
+### M08.3 acceptance and packaging incident — 2026-12-01
+
+Owner execution at `aa075946e27c164f3a869638061e43549311ab96` against documentation HEAD `713c750802e1ab3ebcb2f7cdcda20d8ad757468c`: cumulative **795/795 software PASS**, zero failures/skips, exit 0, 18 warnings, 207.228 s wall clock; documentation-only comparison PASS. External directory `M08.3-r118-20261201-145408`; TRX `m08.3-cumulative.trx`; owner-printed SHA256 `1643B8B9865845850AAB226E8DDCE6DB73B6B0DF9708F1F282346E8E4234B3DC`. Raw artifact not independently reviewed.
+
+**Evidence packaging OPEN:** the streaming enumeration/hash/export pipeline attempted to read its own open integrity.csv and emitted FileReadError. The subsequent PASS line cannot establish packaging success. Preserve original incomplete manifest and execution evidence; compare the current TRX hash and parsed counters with the recorded receipt, materialize a snapshot of input files before writing a new manifest, exclude the new manifest itself, verify coverage and hashes, and explicitly fail on any read/write/mismatch. Do not silently overwrite the original manifest. A repaired manifest is retrospective and does not prove original hashes for other files. No software rerun needed if artifact reconciliation succeeds. Full Windows/CLI regression remains open; zero historical failures is a projection, not a measured result. No production or rule-specific evidence admission change.
+
 ## Evidence policy (effective now)
 
 - Repository: implementation design/decisions, milestone acceptance ledger, machine-readable metadata and source references; original captures, TRX, logs, sensitive local paths and credentials remain outside version control.
@@ -63,7 +69,7 @@ AUTHORED-UNEXECUTED: R118 suite 38 expected (34 historical + 4 new); cumulative 
 ## Next authorized gates
 
 1. M08.2 cumulative 757/757 PASS recorded; obtain the actual SHA256 from the external integrity manifest for artifact reconciliation.
-2. M08.3 R118 cumulative qualification at its exact implementation SHA, 795 expected; preserve all attempts and SHA256 receipt.
+2. M08.3 795/795 software PASS recorded; reconcile TRX hash and repair the evidence manifest before closing packaging.
 3. Full Windows and CLI regression using standard worktree layout, verify exact counts and compare old/new failures. Record 18 warning backlog and fixture resolution separately.
 4. Dedicated R536 attribution fault injection, typed outcomes, trusted telemetry and bounded rate evidence; then controlled live capture. Manual GUI, clean restart, incident correlation and independent precision/recall still pending.
 
