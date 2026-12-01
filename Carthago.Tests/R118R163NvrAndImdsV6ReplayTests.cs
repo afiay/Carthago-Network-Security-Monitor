@@ -22,8 +22,7 @@ public sealed class R118R163NvrAndImdsV6ReplayTests
     [Fact]
     public async Task Paired_Replays_Respect_Redaction_And_Confidence_Gates()
     {
-        var directory = Path.Combine(AppContext.BaseDirectory,
-            "..", "..", "..", "..", "Tests", "RuleReplaySamples");
+        var directory = TestRepositoryPaths.Resolve("Tests", "RuleReplaySamples");
         var report = await new TuningBenchmarkRunner().RunAsync(
             new TuningBenchmarkOptions { ReplayDirectory = directory });
 
