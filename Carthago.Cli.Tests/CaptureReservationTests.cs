@@ -14,7 +14,12 @@ public sealed class CaptureReservationTests
         if (!OperatingSystem.IsWindows()) return;
         string name = Name();
         using (var first = WindowsCaptureReservation.AcquireNamed(name))
-            Assert.Throws<InvalidOperationException>(() => WindowsCaptureReservation.AcquireNamed(name));
+            Assert.Throws<InvalidOperationException>(() =>
+            {
+                // The platform guard must also be visible inside this delegate.
+                if (!OperatingSystem.IsWindows()) throw new PlatformNotSupportedException();
+                using var unexpected = WindowsCaptureReservation.AcquireNamed(name);
+            });
         using var next = WindowsCaptureReservation.AcquireNamed(name);
     }
 
@@ -36,7 +41,12 @@ public sealed class CaptureReservationTests
         var lease = WindowsCaptureReservation.AcquireNamed(name);
         lease.Quarantine();
         lease.Dispose();
-        Assert.Throws<InvalidOperationException>(() => WindowsCaptureReservation.AcquireNamed(name));
+        Assert.Throws<InvalidOperationException>(() =>
+            {
+                // The platform guard must also be visible inside this delegate.
+                if (!OperatingSystem.IsWindows()) throw new PlatformNotSupportedException();
+                using var unexpected = WindowsCaptureReservation.AcquireNamed(name);
+            });
     }
 
     [Fact]
@@ -49,6 +59,7 @@ public sealed class CaptureReservationTests
         {
             await Task.WhenAll(Enumerable.Range(0, 16).Select(_ => Task.Run(() =>
             {
+                if (!OperatingSystem.IsWindows()) throw new PlatformNotSupportedException();
                 try { leases.Add(WindowsCaptureReservation.AcquireNamed(name)); }
                 catch (InvalidOperationException) { }
             })));
