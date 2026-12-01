@@ -45,38 +45,113 @@ function Verify-Manifest([string]$Directory,[string]$ManifestPath) {
     }
     $entries.Count
 }
-function Read-Trx([string]$Path) {
-    [xml]$xml = Get-Content -LiteralPath $Path -Raw
-    $c = @($xml.SelectNodes("//*[local-name()='ResultSummary']/*[local-name()='Counters']"))
-    if ($c.Count -ne 1) { throw "Missing or ambiguous counters: $Path" }
-    $classes = @{}
-    foreach ($definition in $xml.SelectNodes("//*[local-name()='TestDefinitions']/*[local-name()='UnitTest']")) {
+function Read-TrxDocument([xml]$Xml,[string]$Label,[string]$SHA256='') {
+    $c = @($Xml.SelectNodes("//*[local-name()='ResultSummary']/*[local-name()='Counters']"))
+    if ($c.Count -ne 1) { throw "Missing or ambiguous counters: $Label" }
+    $definitions = @{}
+    foreach ($definition in $Xml.SelectNodes("//*[local-name()='TestDefinitions']/*[local-name()='UnitTest']")) {
         $method = $definition.SelectSingleNode("*[local-name()='TestMethod']")
-        if ($null -eq $method) { throw "Missing method: $Path" }
+        if ($null -eq $method) { throw "Missing method: $Label" }
         $class = ($method.GetAttribute('className') -split ',',2)[0].Trim()
-        $id = $definition.GetAttribute('id')
-        if (-not $id -or -not $class -or ($classes.ContainsKey($id) -and $classes[$id] -cne $class)) { throw "Ambiguous definition: $Path" }
-        $classes[$id]=$class
+        $methodName = $method.GetAttribute('name')
+        $id = $definition.GetAttribute('id').ToLowerInvariant()
+        $guid = [Guid]::Empty
+        if (-not [Guid]::TryParse($id,[ref]$guid) -or $guid -eq [Guid]::Empty -or -not $class -or -not $methodName) {
+            throw "Invalid test definition: $Label"
+        }
+        $id = $guid.ToString('D')
+        if ($definitions.ContainsKey($id) -and
+            ($definitions[$id].Class -cne $class -or $definitions[$id].Method -cne $methodName)) {
+            throw "Conflicting definitions for test ID: $id"
+        }
+        $definitions[$id] = [PSCustomObject]@{Class=$class;Method=$methodName}
     }
+    # Case IDs distinguish pre-enumerated theory rows even when their displayed
+    # arguments are truncated. Some adapters emit multiple results for one case;
+    # retain multiplicity rather than discarding rows or comparing execution GUIDs
+    # across runs (execution GUIDs identify only an individual execution).
     $ids = [Collections.Generic.Dictionary[string,string]]::new([StringComparer]::Ordinal)
+    $groups = [Collections.Generic.Dictionary[string,int]]::new([StringComparer]::Ordinal)
+    $displayGroups = [Collections.Generic.Dictionary[string,int]]::new([StringComparer]::Ordinal)
+    $executions = [Collections.Generic.HashSet[string]]::new([StringComparer]::OrdinalIgnoreCase)
     $passedResults=0
-    foreach ($result in $xml.SelectNodes("//*[local-name()='Results']/*[local-name()='UnitTestResult']")) {
-        $id=$result.GetAttribute('testId'); $name=$result.GetAttribute('testName')
-        if (-not $classes.ContainsKey($id) -or -not $name) { throw "Unresolved test identity: $Path" }
-        $class=$classes[$id]; $key='{0}::{1}' -f $class,$name
-        if ($ids.ContainsKey($key)) { throw "Duplicate test identity: $key" }
-        $ids.Add($key,$class)
+    foreach ($result in $Xml.SelectNodes("//*[local-name()='Results']/*[local-name()='UnitTestResult']")) {
+        $id=[Guid]::Empty; $execution=[Guid]::Empty
+        $name=$result.GetAttribute('testName')
+        if (-not [Guid]::TryParse($result.GetAttribute('testId'),[ref]$id) -or $id -eq [Guid]::Empty -or
+            -not [Guid]::TryParse($result.GetAttribute('executionId'),[ref]$execution) -or $execution -eq [Guid]::Empty -or -not $name) {
+            throw "Invalid result identity: $Label"
+        }
+        if (-not $executions.Add($execution.ToString('D'))) { throw "Duplicate execution ID: $execution" }
+        $idKey=$id.ToString('D')
+        if (-not $definitions.ContainsKey($idKey)) { throw "Unresolved test ID: $idKey" }
+        $definition=$definitions[$idKey]
+        # Length-prefixed fields avoid delimiter ambiguity in parameter strings.
+        $displayKey='{0}:{1}{2}:{3}{4}:{5}' -f $definition.Class.Length,$definition.Class,$definition.Method.Length,$definition.Method,$name.Length,$name
+        $groupKey=$idKey+'::'+$displayKey
+        if (-not $groups.ContainsKey($groupKey)) { $groups.Add($groupKey,0) }
+        $groups[$groupKey]++
+        if (-not $displayGroups.ContainsKey($displayKey)) { $displayGroups.Add($displayKey,0) }
+        $displayGroups[$displayKey]++
+        # The ordinal is only a multiplicity slot, never a claim about a
+        # specific indistinguishable row. Sorting/reordering results is harmless.
+        $key='{0}::occurrence={1}' -f $groupKey,$groups[$groupKey]
+        $ids.Add($key,$definition.Class)
         if ($result.GetAttribute('outcome') -ceq 'Passed') { $passedResults++ }
     }
     $counter=$c[0]
+    $shared=@($groups.Values | Where-Object { $_ -gt 1 })
+    $indistinguishable=0
+    foreach ($n in $shared) { $indistinguishable += $n }
     [PSCustomObject]@{Total=[int]$counter.GetAttribute('total');Executed=[int]$counter.GetAttribute('executed');
         Passed=[int]$counter.GetAttribute('passed');Failed=[int]$counter.GetAttribute('failed');
-        Skipped=[int]$counter.GetAttribute('notExecuted');PassedResults=$passedResults;Identities=$ids;SHA256=(Get-Sha $Path)}
+        Skipped=[int]$counter.GetAttribute('notExecuted');PassedResults=$passedResults;Identities=$ids;SHA256=$SHA256;
+        DisplayCollisionGroups=@($displayGroups.Values | Where-Object { $_ -gt 1 }).Count;
+        SharedIdentityGroups=$shared.Count;IndistinguishableRows=$indistinguishable;UniqueExecutionIds=$executions.Count}
+}
+function Read-Trx([string]$Path) {
+    [xml]$xml=Get-Content -LiteralPath $Path -Raw
+    Read-TrxDocument $xml $Path (Get-Sha $Path)
+}
+function Test-TrxIdentityContract {
+    # Two distinct case IDs share a truncated display name. A third result
+    # shares the first case ID/display and is represented by multiplicity.
+    [xml]$sample=@'
+<TestRun><TestDefinitions>
+<UnitTest id="10000000-0000-0000-0000-000000000001"><TestMethod className="Fixture.Theory" name="Check"/></UnitTest>
+<UnitTest id="10000000-0000-0000-0000-000000000002"><TestMethod className="Fixture.Theory" name="Check"/></UnitTest>
+</TestDefinitions><Results>
+<UnitTestResult testId="10000000-0000-0000-0000-000000000001" executionId="20000000-0000-0000-0000-000000000001" testName="Check(value: truncated)" outcome="Passed"/>
+<UnitTestResult testId="10000000-0000-0000-0000-000000000002" executionId="20000000-0000-0000-0000-000000000002" testName="Check(value: truncated)" outcome="Passed"/>
+<UnitTestResult testId="10000000-0000-0000-0000-000000000001" executionId="20000000-0000-0000-0000-000000000003" testName="Check(value: truncated)" outcome="Passed"/>
+</Results><ResultSummary><Counters total="3" executed="3" passed="3" failed="0" notExecuted="0"/></ResultSummary></TestRun>
+'@
+    $first=Read-TrxDocument $sample 'synthetic identity fixture'
+    Assert-GreenTrx $first 3
+    if ($first.DisplayCollisionGroups -ne 1 -or $first.SharedIdentityGroups -ne 1 -or $first.IndistinguishableRows -ne 2) {
+        throw 'TRX identity self-test did not retain the collision/multiplicity.'
+    }
+    $resultsNode=$sample.SelectSingleNode('/TestRun/Results')
+    $null=$resultsNode.PrependChild($resultsNode.LastChild)
+    $second=Read-TrxDocument $sample 'reordered identity fixture'
+    if ($second.Identities.Count -ne 3 -or @($first.Identities.Keys | Where-Object { -not $second.Identities.ContainsKey($_) }).Count -ne 0) {
+        throw 'TRX identity self-test is order dependent.'
+    }
+    $duplicate=$resultsNode.LastChild.GetAttribute('executionId')
+    $resultsNode.FirstChild.SetAttribute('executionId',$duplicate)
+    $rejected=$false
+    try { $null=Read-TrxDocument $sample 'duplicate execution fixture' }
+    catch {
+        if ($_.Exception.Message -like 'Duplicate execution ID:*') { $rejected=$true }
+        else { throw }
+    }
+    if (-not $rejected) { throw 'TRX identity self-test accepted duplicate execution ID.' }
+    Write-Host 'TRX identity self-test: PASS' -ForegroundColor Green
 }
 function Assert-GreenTrx($Trx,[int]$Expected) {
     if ($Trx.Total -ne $Expected -or $Trx.Executed -ne $Expected -or $Trx.Passed -ne $Expected -or
         $Trx.Failed -ne 0 -or $Trx.Skipped -ne 0 -or $Trx.Identities.Count -ne $Expected -or
-        $Trx.PassedResults -ne $Expected) { throw "TRX did not satisfy expected green population: $Expected" }
+        $Trx.PassedResults -ne $Expected -or $Trx.UniqueExecutionIds -ne $Expected) { throw "TRX did not satisfy expected green population: $Expected" }
 }
 function Compare-Identities($Before,$After,[string]$Directory,[int]$ExpectedNew,[string]$AllowedClass='') {
     $missing=@($Before.Keys | Where-Object { -not $After.ContainsKey($_) } | Sort-Object)
@@ -111,7 +186,7 @@ function Invoke-Suite {
     $directory=Join-Path $results $Name
     New-Item -ItemType Directory -Path $directory -ErrorAction Stop | Out-Null
     $summary=[PSCustomObject]@{Suite=$Name;Expected=$Expected;Total=$null;Passed=$null;Failed=$null;Skipped=$null;
-        BuildExitCode=$null;TestExitCode=$null;BuildSeconds=$null;TestSeconds=$null;TrxSHA256=$null;Status='FAIL';Reason='Not executed'}
+        BuildExitCode=$null;TestExitCode=$null;BuildSeconds=$null;TestSeconds=$null;TrxSHA256=$null;DisplayCollisionGroups=$null;SharedIdentityGroups=$null;IndistinguishableRows=$null;Status='FAIL';Reason='Not executed'}
     $trx=$null
     try {
         $build=Invoke-DotnetStep $directory 'build' (@('build',$Project,'-c','Release','--no-incremental','-warnaserror')+$Extra)
@@ -123,6 +198,7 @@ function Invoke-Suite {
         $summary.TestExitCode=$test.ExitCode;$summary.TestSeconds=$test.DurationSeconds
         $trx=Read-Trx (Join-Path $directory 'regression.trx')
         $summary.Total=$trx.Total;$summary.Passed=$trx.Passed;$summary.Failed=$trx.Failed;$summary.Skipped=$trx.Skipped;$summary.TrxSHA256=$trx.SHA256
+        $summary.DisplayCollisionGroups=$trx.DisplayCollisionGroups;$summary.SharedIdentityGroups=$trx.SharedIdentityGroups;$summary.IndistinguishableRows=$trx.IndistinguishableRows
         if ($test.ExitCode -ne 0) { throw 'Test process failed.' }
         Assert-GreenTrx $trx $Expected
         $summary.Status='PASS';$summary.Reason='Clean warning-as-error build and complete test result'
@@ -131,6 +207,8 @@ function Invoke-Suite {
     $summary | Format-List | Out-Host
     [PSCustomObject]@{Summary=$summary;Trx=$trx;Directory=$directory}
 }
+
+Test-TrxIdentityContract
 
 if (-not (Test-Path -LiteralPath $EvidenceRoot -PathType Container)) { throw 'External evidence root unavailable.' }
 $EvidenceRoot=(Get-Item -LiteralPath $EvidenceRoot).FullName.TrimEnd([char[]]@('\','/'))
@@ -147,6 +225,8 @@ $oldWin=Read-Trx "$baseline\Windows\regression.trx"
 $oldCli=Read-Trx "$baseline\CLI\regression.trx"
 Assert-GreenTrx $oldWin 14824
 Assert-GreenTrx $oldCli 667
+Write-Host "Baseline Windows: $($oldWin.Total), display collisions: $($oldWin.DisplayCollisionGroups), indistinguishable rows: $($oldWin.IndistinguishableRows)"
+Write-Host "Baseline CLI: $($oldCli.Total), display collisions: $($oldCli.DisplayCollisionGroups), indistinguishable rows: $($oldCli.IndistinguishableRows)"
 
 if (Get-Process -Name Carthago,testhost -ErrorAction SilentlyContinue) { throw 'Close Carthago and active test hosts.' }
 if ((Git-Checked $root @('branch','--show-current')) -cne 'feature/carthago-reliability-hardening') { throw 'Unexpected branch.' }
@@ -212,7 +292,9 @@ try {
     if ($cli.Summary.Status -eq 'PASS') { $cliIds=Compare-Identities $oldCli.Identities $cli.Trx.Identities $cli.Directory 0 }
     $summary=[PSCustomObject]@{Source=$ExpectedSource;Baseline=$baselineSource;DocumentationHead=$ExpectedDocumentationHead;
         Windows=$windows.Summary;CLI=$cli.Summary;ExternalLayout=$(if ($null -ne $layout) {$layout.Summary} else {$null});
-        WindowsIdentities=$windowsIds;CliIdentities=$cliIds;ExternalLayoutIdentities=$layoutIds}
+        WindowsIdentities=$windowsIds;CliIdentities=$cliIds;ExternalLayoutIdentities=$layoutIds;
+        BaselineIdentityDiagnostics=@{WindowsDisplayCollisionGroups=$oldWin.DisplayCollisionGroups;WindowsIndistinguishableRows=$oldWin.IndistinguishableRows;CliDisplayCollisionGroups=$oldCli.DisplayCollisionGroups;CliIndistinguishableRows=$oldCli.IndistinguishableRows};
+        IdentityScope='TRX case ID, class, method, display and multiplicity; indistinguishable rows are not individually attested'}
     $summary | ConvertTo-Json -Depth 8 | Set-Content -LiteralPath "$results\summary.json" -Encoding UTF8
     if ((Git-Checked $workspace @('rev-parse','HEAD')) -cne $ExpectedSource -or (Git-Checked $workspace @('status','--porcelain'))) { throw 'Qualification checkout changed.' }
     if ($windows.Summary.Status -eq 'PASS' -and $cli.Summary.Status -eq 'PASS' -and
