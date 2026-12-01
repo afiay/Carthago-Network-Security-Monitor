@@ -22,8 +22,7 @@ public sealed class R118R163AuthorityAndAzureReplayTests
     [Fact]
     public async Task Authority_And_Azure_Pairs_Respect_Privacy_And_Confidence_Floors()
     {
-        var directory = Path.Combine(AppContext.BaseDirectory,
-            "..", "..", "..", "..", "Tests", "RuleReplaySamples");
+        var directory = TestRepositoryPaths.Resolve("Tests", "RuleReplaySamples");
         var report = await new TuningBenchmarkRunner().RunAsync(
             new TuningBenchmarkOptions { ReplayDirectory = directory });
 
