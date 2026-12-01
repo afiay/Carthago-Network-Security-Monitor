@@ -1,3 +1,7 @@
+## 2026-12-01 — M10.4 experimental parser rate diagnostics implementation
+
+Source `de2b985c0d4d11074e2bcf5724eb559466621693` after accepted M10.3 `ebd7825d5ffcd829a8ba8c792b90b4c071daf88f`. Four source/test/runner files; bounded six-window diagnostic comparison, fully attributed broad core population, caught-fault share, accounting and gap gates, sticky invalidation and experimental Wilson-bound screening. 31 new Facts. AUTHORED-UNEXECUTED: clean warning-as-error full regression 14918 Windows and 667 CLI, exact identity preservation plus 31 new cases, verified external evidence. Parameters are not calibrated and no decoder-specific rate, field accuracy or R536 promotion is claimed. [Parser design](05-detection-quality/R536_PARSER_TELEMETRY.md), [recovery report](05-detection-quality/REGRESSION_RECOVERY_20261201.md), [machine receipts](05-detection-quality/regression-recovery-20261201.json).
+
 ## 2026-12-01 — M10.3 bounded window acceptance
 
 ### M10.3 — accepted standard-layout regression
