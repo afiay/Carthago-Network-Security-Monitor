@@ -115,6 +115,7 @@ namespace Carthago.Services
         private long _packetsCaptured;
         private long _packetsParsedOk;
         private long _packetsParseErrors;
+        private long _npcapPostParseErrors;
         private long _packetsDroppedByQueue;
         private long _ruleEventsRaised;
         private long _whoisEnriched;
@@ -635,18 +636,30 @@ namespace Carthago.Services
 
             Interlocked.Increment(ref _packetsCaptured);
             Interlocked.Exchange(ref _lastCapturedTicks, DateTime.UtcNow.Ticks);
+            // Keep the parser boundary separate from downstream enrichment and publication.
+            // A null return is not proof of a parse failure; the processor can skip frames.
+            TrafficRecord? record;
             try
             {
-                var record = _packetHandler.ParsePacket(packet);
-                if (record is null) return;
+                record = _packetHandler.ParsePacket(packet);
+            }
+            catch (Exception ex)
+            {
+                Interlocked.Increment(ref _packetsParseErrors);
+                Log(ex);
+                return;
+            }
 
-                Interlocked.Increment(ref _packetsParsedOk);
+            if (record is null) return;
+            Interlocked.Increment(ref _packetsParsedOk);
+            try
+            {
                 CaptureInterfaceEnrichment.Apply(record, interfaceContext ?? CaptureInterfaceContext.UnknownNpcap);
                 PublishRecord(record, token);
             }
             catch (Exception ex)
             {
-                Interlocked.Increment(ref _packetsParseErrors);
+                Interlocked.Increment(ref _npcapPostParseErrors);
                 Log(ex);
             }
         }
@@ -1416,6 +1429,7 @@ namespace Carthago.Services
             PacketsCaptured = Interlocked.Read(ref _packetsCaptured),
             PacketsParsedOk = Interlocked.Read(ref _packetsParsedOk),
             PacketsParseErrors = Interlocked.Read(ref _packetsParseErrors),
+            NpcapPostParseErrors = Interlocked.Read(ref _npcapPostParseErrors),
             PacketsDroppedByQueue = Interlocked.Read(ref _packetsDroppedByQueue),
             UiBatchesDelivered = Interlocked.Read(ref _uiBatchesDelivered),
             UiBatchLastDurationMs = Interlocked.Read(ref _uiBatchLastDurationMs),
@@ -1519,6 +1533,7 @@ namespace Carthago.Services
             Interlocked.Exchange(ref _packetsCaptured, 0);
             Interlocked.Exchange(ref _packetsParsedOk, 0);
             Interlocked.Exchange(ref _packetsParseErrors, 0);
+            Interlocked.Exchange(ref _npcapPostParseErrors, 0);
             Interlocked.Exchange(ref _packetsDroppedByQueue, 0);
             Interlocked.Exchange(ref _ruleEventsRaised, 0);
             Interlocked.Exchange(ref _whoisEnriched, 0);
@@ -1561,7 +1576,10 @@ namespace Carthago.Services
         {
             public long PacketsCaptured { get; init; }
             public long PacketsParsedOk { get; init; }
+            // Escaped Npcap parser exceptions only; not all decoder-internal failures.
             public long PacketsParseErrors { get; init; }
+            // Exceptions after a successful Npcap parse, including publication/enrichment.
+            public long NpcapPostParseErrors { get; init; }
             public long PacketsDroppedByQueue { get; init; }
             public long UiBatchesDelivered { get; init; }
             public long UiBatchLastDurationMs { get; init; }
