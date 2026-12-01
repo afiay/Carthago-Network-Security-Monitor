@@ -14,7 +14,7 @@ public sealed class Ga06CanonicalReplayLabelTests
     [Fact]
     public async Task Legacy_Negative_Labels_Reference_Registered_Detectors()
     {
-        var directory = Path.Combine(AppContext.BaseDirectory, "..", "..", "..", "..", "Tests", "RuleReplaySamples");
+        var directory = TestRepositoryPaths.Resolve("Tests", "RuleReplaySamples");
         var report = await new TuningBenchmarkRunner().RunAsync(new TuningBenchmarkOptions { ReplayDirectory = directory });
         var registered = report.RuleHardeningAudit.Select(item => item.RuleId).ToHashSet(StringComparer.OrdinalIgnoreCase);
         foreach (var sample in report.SampleResults)
