@@ -16,8 +16,7 @@ public sealed class Ga08DevOpsEnvironmentScopeTests
     [Fact]
     public async Task Exact_CiCd_Scope_Qualifies_Strong_Matches_Without_Bypassing_Profile()
     {
-        var source = Path.Combine(AppContext.BaseDirectory, "..", "..", "..", "..",
-            "Tests", "RuleReplaySamples", "malicious");
+        var source = TestRepositoryPaths.Resolve("Tests", "RuleReplaySamples", "malicious");
         var directory = Path.Combine(Path.GetTempPath(), "carthago-ga08-" + Guid.NewGuid().ToString("N"));
         Directory.CreateDirectory(directory);
         try
