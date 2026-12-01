@@ -38,7 +38,11 @@ public sealed class R996Dnp3AbsoluteTimeWriteQualityTests
     [InlineData("reserved-destination","056412C4F0FF07000F57C0C002320107010000000000003FC1")]
     [InlineData("reserved-source","056412C40100F0FF465CC0C002320107010000000000003FC1")]
     public Task CompleteAlternativeWireNegative(string name,string hex)
-        => IndustrialBatchRuleAssertions.Negative(new R996_PublicDnp3AbsoluteTimeWriteRule(),IndustrialBatchOperation.Dnp3AbsoluteTimeWrite,20000,false,true,IndustrialBatchWireFixtures.Decode(hex));
+    {
+        // Preserve the descriptive theory identity and reject unnamed fixtures.
+        Assert.False(string.IsNullOrWhiteSpace(name));
+        return IndustrialBatchRuleAssertions.Negative(new R996_PublicDnp3AbsoluteTimeWriteRule(),IndustrialBatchOperation.Dnp3AbsoluteTimeWrite,20000,false,true,IndustrialBatchWireFixtures.Decode(hex));
+    }
 
     [Theory]
     [InlineData("truncated")]
