@@ -48,6 +48,7 @@ namespace Carthago.Services
         private bool _captureCleanupFailed;
         private ILiveDevice? _device;
         private CaptureInterfaceContext? _pcapInterfaceContext;
+        private NpcapParserDiagnostics? _npcapParserDiagnostics;
         private ICaptureSource? _captureSource;
         private CancellationTokenSource? _runCts;
         private DnsConnectionEnrichment? _dnsConnections;
@@ -282,6 +283,7 @@ namespace Carthago.Services
                 device = _device;
                 _device = null;
                 _pcapInterfaceContext = null;
+                _npcapParserDiagnostics = null;
                 source = _captureSource;
                 _captureSource = null;
                 etwChannel = _etwChannel;
@@ -583,6 +585,7 @@ namespace Carthago.Services
             {
                 _device = device;
                 _pcapInterfaceContext = interfaceContext;
+                _npcapParserDiagnostics = new NpcapParserDiagnostics(_observedAssets.SessionId);
             }
 
             // The shared stop path owns cleanup even on partial startup.
@@ -624,32 +627,35 @@ namespace Carthago.Services
         {
             CancellationToken token;
             CaptureInterfaceContext? interfaceContext;
+            NpcapParserDiagnostics diagnostics;
             lock (_lifecycleLock)
             {
-                if (_runCts is null || _runCts.IsCancellationRequested || _disposed != 0)
+                if (_runCts is null || _runCts.IsCancellationRequested || _disposed != 0 ||
+                    _device is null || _npcapParserDiagnostics is null)
                     return;
                 if (sender is ILiveDevice senderDevice && !ReferenceEquals(senderDevice, _device))
                     return; // ignore a late callback from a previous capture device
                 token = _runCts.Token;
                 interfaceContext = _pcapInterfaceContext;
+                // A late completion retains its original diagnostics owner.
+                // It cannot increment the replacement session's counters.
+                diagnostics = _npcapParserDiagnostics;
             }
 
             Interlocked.Increment(ref _packetsCaptured);
             Interlocked.Exchange(ref _lastCapturedTicks, DateTime.UtcNow.Ticks);
-            // Keep the parser boundary separate from downstream enrichment and publication.
-            // A null return is not proof of a parse failure; the processor can skip frames.
-            TrafficRecord? record;
-            try
-            {
-                record = _packetHandler.ParsePacket(packet);
-            }
-            catch (Exception ex)
+            // Exactly one coarse outcome for each completed adapter observation.
+            // Only exceptions retain the historical lifetime parse-error count.
+            var outcome = _packetHandler.ObservePacket(packet);
+            diagnostics.Record(outcome.Kind);
+            if (outcome.Error is { } error)
             {
                 Interlocked.Increment(ref _packetsParseErrors);
-                Log(ex);
+                Log(error);
                 return;
             }
 
+            var record = outcome.Record;
             if (record is null) return;
             Interlocked.Increment(ref _packetsParsedOk);
             try
@@ -660,6 +666,7 @@ namespace Carthago.Services
             catch (Exception ex)
             {
                 Interlocked.Increment(ref _npcapPostParseErrors);
+                diagnostics.RecordPostParseException();
                 Log(ex);
             }
         }
@@ -1418,11 +1425,13 @@ namespace Carthago.Services
             (EnrichmentStorageSnapshot Storage, (int Retained, int Closed, long CapacityRejections)? Tls) session;
             Guid registrySessionId;
             bool registryRunPresent;
+            NpcapParserSessionSnapshot? parserSession;
             lock (_lifecycleLock)
             {
                 registrySessionId = _observedAssets.SessionId;
                 registryRunPresent = _runCts is { IsCancellationRequested: false };
                 session = SnapshotSessionHealth(_observedAssets, _tlsConnections, checkpoints);
+                parserSession = _npcapParserDiagnostics?.Snapshot();
             }
             return new()
             {
@@ -1430,6 +1439,7 @@ namespace Carthago.Services
             PacketsParsedOk = Interlocked.Read(ref _packetsParsedOk),
             PacketsParseErrors = Interlocked.Read(ref _packetsParseErrors),
             NpcapPostParseErrors = Interlocked.Read(ref _npcapPostParseErrors),
+            NpcapParserSession = parserSession,
             PacketsDroppedByQueue = Interlocked.Read(ref _packetsDroppedByQueue),
             UiBatchesDelivered = Interlocked.Read(ref _uiBatchesDelivered),
             UiBatchLastDurationMs = Interlocked.Read(ref _uiBatchLastDurationMs),
@@ -1576,10 +1586,13 @@ namespace Carthago.Services
         {
             public long PacketsCaptured { get; init; }
             public long PacketsParsedOk { get; init; }
-            // Escaped Npcap parser exceptions only; not all decoder-internal failures.
+            // Legacy aggregate: escaped Npcap acquisition and processor exceptions.
             public long PacketsParseErrors { get; init; }
             // Exceptions after a successful Npcap parse, including publication/enrichment.
             public long NpcapPostParseErrors { get; init; }
+            // Active Npcap session diagnostics, independent of ResetStats.
+            // Null for idle/stopped/ETW; not evidence of native packet delivery.
+            public NpcapParserSessionSnapshot? NpcapParserSession { get; init; }
             public long PacketsDroppedByQueue { get; init; }
             public long UiBatchesDelivered { get; init; }
             public long UiBatchLastDurationMs { get; init; }
