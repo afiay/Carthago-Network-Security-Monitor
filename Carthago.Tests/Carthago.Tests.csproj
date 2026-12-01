@@ -16,7 +16,7 @@
     </PackageReference>
   </ItemGroup>
 
-  <!-- Test-only checkout identity, independent of bin/obj or --artifacts-path. -->
+  <!-- Test-only checkout identity, independent of the build output layout. -->
   <ItemGroup>
     <AssemblyMetadata Include="Carthago.TestProjectDirectory" Value="$(MSBuildProjectDirectory)" />
   </ItemGroup>
