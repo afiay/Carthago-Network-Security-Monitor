@@ -14,30 +14,90 @@
     "total": 795
   },
   "currentImplementation": {
-    "sourceSha": "aa075946e27c164f3a869638061e43549311ab96",
-    "parentSha": "d7645252b32dfaf76dac45fea17ecfbb78693816",
-    "milestone": "M08.3",
-    "status": "owner-reported-software-and-evidence-packaging-pass",
+    "milestone": "M09.3-4",
+    "sourceSha": "3a3de91902635021b57be8d7017be393521c5bbc",
+    "parentBaselineDocumentationSha": "c5f940cd02270ed0d493ec8c110270f386d9b465",
+    "status": "authored-unexecuted",
     "changedFiles": [
-      "Carthago.Tests/R118AdvancedAccuracyBatchTests.cs"
+      "Carthago.Cli.Tests/CaptureReservationTests.cs",
+      "Carthago.Cli.Tests/PortableBufferedCaptureTests.cs",
+      "Carthago.Cli.Tests/ServiceMonitorTests.cs",
+      "Carthago.Tests/Carthago.Tests.csproj",
+      "Carthago.Tests/ContentPackTestHarness.cs",
+      "Carthago.Tests/Ga03ExistingRulePairedReplayTests.cs",
+      "Carthago.Tests/Ga04ExistingRulePairedReplayTests.cs",
+      "Carthago.Tests/Ga05JenkinsCrumbPairedReplayTests.cs",
+      "Carthago.Tests/Ga06CanonicalReplayLabelTests.cs",
+      "Carthago.Tests/Ga07DevOpsTokenPairedReplayTests.cs",
+      "Carthago.Tests/Ga08DevOpsEnvironmentScopeTests.cs",
+      "Carthago.Tests/ObservedAssetRegistryTests.cs",
+      "Carthago.Tests/R1000SnmpIpv4ForwardingDisableQualityTests.cs",
+      "Carthago.Tests/R102PairedReplayQualityTests.cs",
+      "Carthago.Tests/R118R163AuthorityAndAzureReplayTests.cs",
+      "Carthago.Tests/R118R163EcsDigestReplayTests.cs",
+      "Carthago.Tests/R118R163NvrAndImdsV6ReplayTests.cs",
+      "Carthago.Tests/R118R163PairedReplayQualityTests.cs",
+      "Carthago.Tests/R275R343R485PairedReplayTests.cs",
+      "Carthago.Tests/R988BacnetDeviceSystemStatusReadQualityTests.cs",
+      "Carthago.Tests/R989BacnetDeviceAllPropertiesReadQualityTests.cs",
+      "Carthago.Tests/R990BacnetInputOutOfServiceQualityTests.cs",
+      "Carthago.Tests/R995Dnp3IntegrityReadQualityTests.cs",
+      "Carthago.Tests/R996Dnp3AbsoluteTimeWriteQualityTests.cs",
+      "Carthago.Tests/R997ModbusReadWriteSamePairZeroQualityTests.cs",
+      "Carthago.Tests/R998ModbusBulkFileWriteQualityTests.cs",
+      "Carthago.Tests/R999SnmpInterfaceAdminDownQualityTests.cs",
+      "Carthago.Tests/SyntheticHoldoutContractTests.cs",
+      "Carthago.Tests/SyntheticHoldoutV2ContractTests.cs",
+      "Carthago.Tests/TestRepositoryPaths.cs",
+      "Carthago.Tests/TestRepositoryPathsTests.cs",
+      "Carthago.Tests/TuningBenchmarkTests.cs",
+      "Carthago/Engine/ContentPacks/ContentPackBenchmarkRunner.cs",
+      "scripts/verify-regression-cleanup.ps1"
     ],
-    "expectedCumulativeTests": 795,
-    "filters": [
-      "NetworkBatch451460AccuracyTests",
-      "NetworkBatch461470AccuracyTests",
-      "NetworkBatch471480AccuracyTests",
-      "EnrichmentHealthPresentationTests",
-      "EnrichmentWorkerHealthTests",
-      "DetectionActivityDiagnosisTests",
-      "MqttAnonymousConnectInspectorTests",
-      "MemcachedStatsExchangeInspectorTests",
-      "RadiusAccessRejectExchangeVerifierTests",
-      "R118AdvancedAccuracyBatchTests"
-    ],
-    "expectedFullWindowsTests": 14824,
-    "additionalTestCases": 4,
-    "projectedRemainingHistoricalFailuresAfterPass": 0,
-    "limitations": "Test fixture simulates internal capture flag; production policy unchanged. No raw capture, exact-ID evidence admission, independent detection accuracy or authentication success claim."
+    "additionalTestCases": 6,
+    "expectedFullWindowsTests": 14830,
+    "expectedFullCliTests": 667,
+    "warningBacklog": {
+      "Windows": {
+        "CS8604": 5,
+        "CS8602": 4,
+        "xUnit1026": 9
+      },
+      "CLI": {
+        "CA1416": 4,
+        "xUnit1031": 3
+      },
+      "total": 25,
+      "disposition": "source corrections authored; zero-warning build pending"
+    },
+    "historicalLayoutFailureDifference": {
+      "externalOnly": 49,
+      "common": 80,
+      "classes": {
+        "TuningBenchmarkTests": 11,
+        "SyntheticHoldoutV2ContractTests": 9,
+        "ReplayOtParserIntegrationTests": 6,
+        "R118R163PairedReplayQualityTests": 5,
+        "ContentPackBenchmarkAndHuntTests": 3,
+        "ContentPackDocumentationTests": 2,
+        "R102PairedReplayQualityTests": 1,
+        "R118R163NvrAndImdsV6ReplayTests": 1,
+        "Ga06CanonicalReplayLabelTests": 1,
+        "Ga04ExistingRulePairedReplayTests": 1,
+        "R118R163AuthorityAndAzureReplayTests": 1,
+        "Ga07DevOpsTokenPairedReplayTests": 1,
+        "Ga03ExistingRulePairedReplayTests": 1,
+        "Ga05JenkinsCrumbPairedReplayTests": 1,
+        "R118R163EcsDigestReplayTests": 1,
+        "R275R343R485PairedReplayTests": 1,
+        "SyntheticHoldoutContractTests": 1,
+        "ContentPackLifecycleTests": 1,
+        "Ga08DevOpsEnvironmentScopeTests": 1
+      },
+      "provenance": "reconciled owner transcripts by xUnit failed display identity; not original TRX comparison"
+    },
+    "scope": "Test and qualification tooling plus explicit optional content pack replay root. Default runtime benchmark path behavior unchanged. No detector mode, rule registration, confidence, holdout data or evidence admission changed.",
+    "limitations": "No local Windows compilation, PowerShell syntax execution, test run or full external-layout regression performed. Test assembly checkout path metadata requires rebuild after moving checkout. Existing default benchmark root remains layout-dependent unless caller supplies explicit root; repository-wide fixture inventory not established."
   },
   "migration": {
     "status": "owner-reported-pass",
@@ -511,8 +571,8 @@
     }
   ],
   "openGates": [
-    "M09.3 eliminate 25 known warnings, clean build and full Windows/CLI requalification",
-    "M09.4 audit and address repository-relative fixture resolution",
+    "M09.3-4 clean warning-as-error builds, 14830 Windows, 667 CLI, external-layout regression for affected classes, exact identities and evidence packaging",
+    "Remaining repository-wide path inventory; full external-layout run if needed",
     "R536 dedicated parser fault-injection, typed outcomes and trusted producer; remain fail-closed",
     "Manual GUI, clean restart, live capture, incident linkage, independent detection precision/recall"
   ],
@@ -538,28 +598,42 @@
     "projectionConditionalOnM082Pass": false
   },
   "nextQualification": {
-    "milestone": "M09",
-    "sourceSha": "aa075946e27c164f3a869638061e43549311ab96",
-    "status": "owner-reported-pass",
-    "layout": "existing clean detached worktree, standard bin/obj layout",
-    "suites": [
-      {
-        "project": "Carthago.Tests/Carthago.Tests.csproj",
-        "expectedTotal": 14824,
-        "expectedFailed": 0,
-        "expectedSkipped": 0
-      },
-      {
-        "project": "Carthago.Cli.Tests/Carthago.Cli.Tests.csproj",
-        "expectedTotal": null,
-        "minimumTotal": 1,
-        "expectedFailed": 0,
-        "expectedSkipped": 0,
-        "observedTotal": 667
-      }
+    "milestone": "M09.3-4",
+    "sourceSha": "3a3de91902635021b57be8d7017be393521c5bbc",
+    "status": "not-executed",
+    "script": "scripts/verify-regression-cleanup.ps1",
+    "baselineSourceSha": "aa075946e27c164f3a869638061e43549311ab96",
+    "expectedWindows": 14830,
+    "expectedCli": 667,
+    "expectedNewWindowsIdentities": 6,
+    "expectedRemovedWindowsIdentities": 0,
+    "expectedCliIdentityChanges": 0,
+    "externalLayoutClasses": [
+      "TuningBenchmarkTests",
+      "SyntheticHoldoutV2ContractTests",
+      "ReplayOtParserIntegrationTests",
+      "R118R163PairedReplayQualityTests",
+      "ContentPackBenchmarkAndHuntTests",
+      "ContentPackDocumentationTests",
+      "R102PairedReplayQualityTests",
+      "R118R163NvrAndImdsV6ReplayTests",
+      "Ga06CanonicalReplayLabelTests",
+      "Ga04ExistingRulePairedReplayTests",
+      "R118R163AuthorityAndAzureReplayTests",
+      "Ga07DevOpsTokenPairedReplayTests",
+      "Ga03ExistingRulePairedReplayTests",
+      "Ga05JenkinsCrumbPairedReplayTests",
+      "R118R163EcsDigestReplayTests",
+      "R275R343R485PairedReplayTests",
+      "SyntheticHoldoutContractTests",
+      "ContentPackLifecycleTests",
+      "Ga08DevOpsEnvironmentScopeTests",
+      "TestRepositoryPathsTests"
     ],
-    "cliPopulationPolicy": "Current exact CLI count not established; record actual count, compare with prior reviewed inventory before declaring exact-population qualification.",
-    "evidencePolicy": "Unique external run directory, separate stdout/stderr logs, TRX and summaries, materialize inventory and hashes before writing manifest, verify coverage and hash, preserve failed attempts."
+    "externalLayoutPopulation": "derive from corresponding successful full Windows TRX; compare exact class/display identities",
+    "buildPolicy": "nonincremental Release warning-as-error builds; no-build test only after successful build",
+    "evidencePolicy": "verify original baseline manifest and artifacts first, unique external evidence directory; hash snapshot before creating manifest; verify complete inventory and size/hash; preserve failures",
+    "executionGate": "all three test executions, exact identity comparisons and evidence packaging must pass"
   },
   "fullRegressionBaseline": {
     "sourceSha": "aa075946e27c164f3a869638061e43549311ab96",
