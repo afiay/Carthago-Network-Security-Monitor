@@ -15,9 +15,9 @@
   },
   "currentImplementation": {
     "milestone": "M09.3-4",
-    "sourceSha": "9754073123e5bd6c8ada7af8bca02effc305c533",
+    "sourceSha": "c1da921cd38b9f4b1b913c7103f6db94fda67c12",
     "parentBaselineDocumentationSha": "c5f940cd02270ed0d493ec8c110270f386d9b465",
-    "status": "authored-unexecuted",
+    "status": "authored-unexecuted-after-partial-pass",
     "changedFiles": [
       "Carthago.Cli.Tests/CaptureReservationTests.cs",
       "Carthago.Cli.Tests/PortableBufferedCaptureTests.cs",
@@ -68,7 +68,7 @@
         "xUnit1031": 3
       },
       "total": 25,
-      "disposition": "source corrections authored; zero-warning build pending"
+      "disposition": "Seven CLI warnings eliminated by clean warning-as-error build at prior source; 18 known Windows warning locations corrected in source but clean Windows build blocked; retry both suites at corrected revision."
     },
     "historicalLayoutFailureDifference": {
       "externalOnly": 49,
@@ -97,14 +97,31 @@
       "provenance": "reconciled owner transcripts by xUnit failed display identity; not original TRX comparison"
     },
     "scope": "Test and qualification tooling plus explicit optional content pack replay root. Default runtime benchmark path behavior unchanged. No detector mode, rule registration, confidence, holdout data or evidence admission changed.",
-    "limitations": "No local Windows compilation, PowerShell syntax execution, test run or full external-layout regression performed. Test assembly checkout path metadata requires rebuild after moving checkout. Existing default benchmark root remains layout-dependent unless caller supplies explicit root; repository-wide fixture inventory not established.",
-    "previousSourceSha": "3a3de91902635021b57be8d7017be393521c5bbc",
+    "limitations": "CLI clean build and 667 tests passed at previous source, but corrected source and Windows/external-layout tests not yet executed. Test assembly checkout path metadata requires rebuild after moving checkout. Existing default benchmark root remains layout-dependent unless caller supplies explicit root; repository-wide fixture inventory not established.",
+    "previousSourceSha": "9754073123e5bd6c8ada7af8bca02effc305c533",
     "qualificationRunnerCorrection": {
       "file": "scripts/verify-regression-cleanup.ps1",
       "sourceSha": "9754073123e5bd6c8ada7af8bca02effc305c533",
       "comparison": "TRX case GUID + class + method + display + occurrence multiplicity; each execution GUID must be valid and unique within run; no comparison of execution GUID across runs",
       "selfTest": "synthetic duplicate display, shared case/display multiplicity, reorder invariance, duplicate execution rejection",
       "limitations": "Exact comparison is limited to TRX-observable identities and multiplicities. Repeated identical case ID/display rows cannot be individually distinguished; report their count. Cross-run case ID stability and actual baseline compatibility pending owner execution."
+    },
+    "retryCorrection": {
+      "sourceSha": "c1da921cd38b9f4b1b913c7103f6db94fda67c12",
+      "changedFiles": [
+        "Carthago.Tests/Carthago.Tests.csproj",
+        "Carthago.Tests/TestRepositoryPaths.cs",
+        "Carthago.Tests/TestRepositoryPathsTests.cs",
+        "scripts/verify-regression-cleanup.ps1"
+      ],
+      "xmlBlobSha": "c783787e39b868039b678ebf50668bf2bef54686",
+      "validation": "Exact corrected project bytes matched Git blob SHA-1 and parsed successfully with Python XML parser; application project and replay fixture existence confirmed via repository read; no Windows build performed.",
+      "changes": [
+        "Remove XML comment double hyphen without changing MSBuild configuration",
+        "Replace nonexistent root Carthago.sln marker with verified Carthago/Carthago.csproj in resolver and one new test",
+        "Allow exactly the reviewed blocked detached source as retry predecessor, verify ancestry and detached state",
+        "Parse suite project XML before invoking MSBuild"
+      ]
     }
   },
   "migration": {
@@ -576,6 +593,45 @@
       },
       "warnings": 7,
       "notes": "Observed 667 matches historical reviewed count at 3b54c742; compare endpoint reported no CLI test or linked industrial fixture file changes (178 changed paths); exact TRX identities not independently reconciled."
+    },
+    {
+      "id": "M09.3-4-CLI-attempt1",
+      "sourceSha": "9754073123e5bd6c8ada7af8bca02effc305c533",
+      "documentationHeadAtExecution": "84f1dfd519dbf556468c1c0f8b985bac4de97f7a",
+      "scope": "full-unfiltered-cli-clean-build",
+      "status": "owner-reported-pass",
+      "relativeEvidenceDirectory": "M09.3-4-cleanup-20261201-163017-276f2ba2/CLI",
+      "trx": "regression.trx",
+      "counts": {
+        "total": 667,
+        "passed": 667,
+        "failed": 0,
+        "skipped": 0
+      },
+      "exitCode": 0,
+      "buildExitCode": 0,
+      "filters": [],
+      "command": "dotnet build Carthago.Cli.Tests\\Carthago.Cli.Tests.csproj -c Release --no-incremental -warnaserror; dotnet test Carthago.Cli.Tests\\Carthago.Cli.Tests.csproj -c Release --no-build --no-restore --logger \"trx;LogFileName=regression.trx\" --results-directory <suite-directory>",
+      "artifactSha256": "3271FC68F807207A2FC26EFEF9519DC4B979285DD7AD369C966E1BC5F8DB30EA",
+      "artifactHashIndependentlyVerified": false,
+      "provenance": "owner-console-transcript",
+      "sourceShaAttested": false,
+      "evidenceAdmitted": false,
+      "durationSeconds": {
+        "build": 12.753,
+        "test": 8.261
+      },
+      "warnings": 0,
+      "identities": {
+        "missing": 0,
+        "new": 0,
+        "unexpectedNew": 0,
+        "displayCollisionGroups": 1,
+        "sharedIdentityGroups": 0,
+        "indistinguishableRows": 0,
+        "status": "owner-reported-pass"
+      },
+      "notes": "CLI clean build and full execution PASS; combined qualification gate failed because Windows project XML invalid. Evidence packaging passed independently. No Linux qualification."
     }
   ],
   "openGates": [
@@ -607,8 +663,8 @@
   },
   "nextQualification": {
     "milestone": "M09.3-4",
-    "sourceSha": "9754073123e5bd6c8ada7af8bca02effc305c533",
-    "status": "blocked-checkout-cleanliness-local-remediation-pending",
+    "sourceSha": "c1da921cd38b9f4b1b913c7103f6db94fda67c12",
+    "status": "partial-pass-correction-authored-unexecuted",
     "script": "scripts/verify-regression-cleanup.ps1",
     "baselineSourceSha": "aa075946e27c164f3a869638061e43549311ab96",
     "expectedWindows": 14830,
@@ -706,6 +762,37 @@
       "newTestExecution": false,
       "newRunDirectoryCreated": false,
       "resolution": "Proposed exact repository-local info/exclude entry /TestResults.migration-backup-20261201-131043/ only; preserve backup, do not ignore .superpowers or other unknown changes. Recheck git status --porcelain and fail closed if any remaining changes. Local remediation not yet executed."
+    },
+    {
+      "milestone": "M09.3-4",
+      "sourceSha": "9754073123e5bd6c8ada7af8bca02effc305c533",
+      "documentationHead": "84f1dfd519dbf556468c1c0f8b985bac4de97f7a",
+      "status": "owner-reported-partial-pass-windows-build-blocked",
+      "stage": "Windows project load",
+      "error": "MSB4025 at line 19 position 63: XML comment contains double hyphen",
+      "windows": {
+        "expected": 14830,
+        "buildExitCode": 1,
+        "buildSeconds": 0.699,
+        "total": null,
+        "passed": null,
+        "failed": null,
+        "skipped": null,
+        "testExecuted": false
+      },
+      "cliRecordId": "M09.3-4-CLI-attempt1",
+      "externalLayoutExecuted": false,
+      "localBackupExclusion": "owner-reported-pass",
+      "baselineManifestReconciliation": "owner-reported-pass",
+      "evidence": {
+        "relativeDirectory": "M09.3-4-cleanup-20261201-163017-276f2ba2",
+        "manifest": "integrity.csv",
+        "manifestSha256": "7F28BC0F4096E012161A9702054D07A9043F88A7C1E0A59AD0BD79914D22556E",
+        "verifiedFiles": 31,
+        "status": "owner-reported-pass",
+        "independentlyVerified": false
+      },
+      "correctionSha": "c1da921cd38b9f4b1b913c7103f6db94fda67c12"
     }
   ]
 }
