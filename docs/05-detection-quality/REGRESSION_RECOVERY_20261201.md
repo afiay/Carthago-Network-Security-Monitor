@@ -2,7 +2,7 @@
 
 ## Scope and current checkpoint
 
-Branch `feature/carthago-reliability-hardening`. This is a retrospective of the December 1 recovery chain, not a reconstruction of every earlier historical commit. See the [development validation ledger](../DEVELOPMENT_VALIDATION_LEDGER.md) and [machine-readable run receipts](regression-recovery-20261201.json). Latest owner-reported cumulative software pass: `aa075946e27c164f3a869638061e43549311ab96`, 795/795 (M08.3); evidence packaging repaired and verified by owner. Full Windows and CLI gate is OPEN. No authority, confidence floor, rule promotion or exact-ID admission changed by this documentation.
+Branch `feature/carthago-reliability-hardening`. This is a retrospective of the December 1 recovery chain, not a reconstruction of every earlier historical commit. See the [development validation ledger](../DEVELOPMENT_VALIDATION_LEDGER.md) and [machine-readable run receipts](regression-recovery-20261201.json). Latest owner-reported cumulative software pass: `aa075946e27c164f3a869638061e43549311ab96`, 795/795 (M08.3); evidence packaging repaired and verified by owner. Full Windows and CLI execution PASS (14824 + 667); count-level CLI reconciliation completed; exact identity comparison not performed. No authority, confidence floor, rule promotion or exact-ID admission changed by this documentation.
 
 ## Implementation and acceptance history
 
@@ -64,6 +64,10 @@ Owner reran evidence reconciliation only (no software rerun). Source identity, o
 
 Pin implementation `aa075946e27c164f3a869638061e43549311ab96`; verify documentation-only HEAD difference and clean detached worktree. Retain standard repository-relative build layout to avoid the known external-artifact fixture issue. Execute both unfiltered Windows and CLI test projects, preserve each attempt independently including failures, exact SHA, command, environment, stdout/stderr, TRX, exit code and counters. Windows expected 14824, no failed/skipped; CLI exact current population not established, require nonempty run and zero failures/skips, record actual population and reconcile against a reviewed inventory before claiming exact-population acceptance. Do not equate aggregate green tests with independent detection accuracy. Materialize input list and hashes before creating new manifest; verify complete inventory, SHA256 and sizes; no packaging PASS after read/write errors. No new implementation changes before this baseline gate. Warning backlog 18 remains separate.
 
+### M09 full regression acceptance — 2026-12-01
+
+Owner execution at `aa075946e27c164f3a869638061e43549311ab96` with documentation HEAD `923c37daac122eeef929b1ceaa866f763107b6ed`: Windows **14824/14824**, CLI **667/667**, zero failed/skipped, both exit 0. Standard bin/obj layout. Combined 15491 executed cases across suites, not unique detection rules. Windows wall 444.536 s, CLI wall 37.647 s. Evidence `M09-full-regression-20261201-150646`: Windows/regression.trx SHA256 `D311EE620FE9DB5F5BFC08EF3DF5E82DEE17D3E23AD5A620E2207CFE194F98E3`; CLI/regression.trx SHA256 `87D410AD2892D419185C622E3602842D473021606966345BCFB93842521E0454`. Manifest `integrity.csv` SHA256 `135F9412AA27BFE9D6183497A1EFD9CDF3CDDC3A09B87955859BDC6AD68C5F80`, 18 files verified by owner. Original 80 differential failures absent from the full run at the expected Windows population. Historical CLI 667/667 at 3b54c742b5b1d2bfafc2d25840a7dfa34ee46f65 is documented in ledger; GitHub compare reported 178 changed paths with no CLI test or linked industrial fixture changes. Count reconciled, exact test identities not compared. No independent raw TRX review, Linux rerun, field accuracy or rule promotion. Windows incremental compile does not prove zero warnings; 18 Windows previously reported plus 7 CLI warnings in this run remain. Next: warning and fixture-path cleanup as one bounded batch; retain baseline evidence.
+
 ## Evidence policy (effective now)
 
 - Repository: implementation design/decisions, milestone acceptance ledger, machine-readable metadata and source references; original captures, TRX, logs, sensitive local paths and credentials remain outside version control.
@@ -78,7 +82,7 @@ Pin implementation `aa075946e27c164f3a869638061e43549311ab96`; verify documentat
 
 1. M08.2 cumulative 757/757 PASS recorded; obtain the actual SHA256 from the external integrity manifest for artifact reconciliation.
 2. M08.3 795/795 software and retrospective evidence packaging PASS recorded; proceed to M09.
-3. Full Windows and CLI regression using standard worktree layout, verify exact counts and compare old/new failures. Record 18 warning backlog and fixture resolution separately.
+3. Full Windows and CLI execution PASS; next warning cleanup (25 known diagnostics) and fixture resolution, followed by clean regression.
 4. Dedicated R536 attribution fault injection, typed outcomes, trusted telemetry and bounded rate evidence; then controlled live capture. Manual GUI, clean restart, incident correlation and independent precision/recall still pending.
 
 Documentation-only publication does not re-execute any source or test, certify runtime, or authorize production changes.
