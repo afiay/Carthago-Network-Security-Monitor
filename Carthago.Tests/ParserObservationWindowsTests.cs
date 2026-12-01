@@ -54,8 +54,8 @@ public sealed class ParserObservationWindowsTests
         var s = windows.Snapshot();
         Assert.NotNull(s.LatestClosed);
         Assert.True(s.LatestClosed!.Closed);
-        Assert.Equal(0L, s.LatestClosed.Index);
-        Assert.Equal(1L, s.LatestClosed.CompletedObservations);
+        Assert.Equal(0L, s.LatestClosed!.Index);
+        Assert.Equal(1L, s.LatestClosed!.CompletedObservations);
         Assert.Equal(1L, s.Current.Index);
         Assert.Equal(1L, s.Current.CompletedObservations);
     }
@@ -105,10 +105,10 @@ public sealed class ParserObservationWindowsTests
         var after = windows.Snapshot();
         Assert.Equal(1L, before.LatestClosed!.CompletedObservations);
         Assert.Equal(2L, after.LatestClosed!.CompletedObservations);
-        Assert.Equal(1L, after.LatestClosed.Index);
+        Assert.Equal(1L, after.LatestClosed!.Index);
         Assert.Equal(0L, before.Current.CompletedObservations);
         Assert.Throws<NotSupportedException>(() =>
-            ((IDictionary<string, long>)before.LatestClosed.AdapterOutcomes).Add("fake", 1));
+            ((IDictionary<string, long>)before.LatestClosed!.AdapterOutcomes).Add("fake", 1));
     }
 
     [Fact]
@@ -309,6 +309,6 @@ public sealed class ParserObservationWindowsTests
         Assert.Equal(TimeSpan.FromMinutes(5), w.Duration);
         Assert.Equal(1L, w.Current.Index);
         Assert.Equal(1L, w.LatestClosed!.WithoutCoreDisposition);
-        Assert.Equal(1L, w.LatestClosed.AdapterOutcomes["MissingFrameData"]);
+        Assert.Equal(1L, w.LatestClosed!.AdapterOutcomes["MissingFrameData"]);
     }
 }
