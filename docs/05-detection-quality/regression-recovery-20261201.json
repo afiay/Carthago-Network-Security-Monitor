@@ -452,11 +452,67 @@
         "independentlyVerified": false,
         "scope": "retrospective integrity of inventoried files, not proof of their original hashes"
       }
+    },
+    {
+      "id": "M09-Windows",
+      "sourceSha": "aa075946e27c164f3a869638061e43549311ab96",
+      "documentationHeadAtExecution": "923c37daac122eeef929b1ceaa866f763107b6ed",
+      "scope": "full-unfiltered-windows",
+      "status": "owner-reported-pass",
+      "relativeEvidenceDirectory": "M09-full-regression-20261201-150646/Windows",
+      "trx": "regression.trx",
+      "counts": {
+        "total": 14824,
+        "passed": 14824,
+        "failed": 0,
+        "skipped": 0
+      },
+      "exitCode": 0,
+      "filters": [],
+      "command": "dotnet test .\\Carthago.Tests\\Carthago.Tests.csproj -c Release --logger \"trx;LogFileName=regression.trx\" --results-directory <suite-directory>",
+      "artifactSha256": "D311EE620FE9DB5F5BFC08EF3DF5E82DEE17D3E23AD5A620E2207CFE194F98E3",
+      "artifactHashIndependentlyVerified": false,
+      "provenance": "owner-console-transcript",
+      "sourceShaAttested": false,
+      "evidenceAdmitted": false,
+      "durationSeconds": {
+        "wallClock": 444.536
+      },
+      "warnings": null,
+      "notes": "Expected population 14824 reconciled; incremental build does not prove warning-free."
+    },
+    {
+      "id": "M09-CLI",
+      "sourceSha": "aa075946e27c164f3a869638061e43549311ab96",
+      "documentationHeadAtExecution": "923c37daac122eeef929b1ceaa866f763107b6ed",
+      "scope": "full-unfiltered-cli",
+      "status": "owner-reported-pass",
+      "relativeEvidenceDirectory": "M09-full-regression-20261201-150646/CLI",
+      "trx": "regression.trx",
+      "counts": {
+        "total": 667,
+        "passed": 667,
+        "failed": 0,
+        "skipped": 0
+      },
+      "exitCode": 0,
+      "filters": [],
+      "command": "dotnet test .\\Carthago.Cli.Tests\\Carthago.Cli.Tests.csproj -c Release --logger \"trx;LogFileName=regression.trx\" --results-directory <suite-directory>",
+      "artifactSha256": "87D410AD2892D419185C622E3602842D473021606966345BCFB93842521E0454",
+      "artifactHashIndependentlyVerified": false,
+      "provenance": "owner-console-transcript",
+      "sourceShaAttested": false,
+      "evidenceAdmitted": false,
+      "durationSeconds": {
+        "wallClock": 37.647
+      },
+      "warnings": 7,
+      "notes": "Observed 667 matches historical reviewed count at 3b54c742; compare endpoint reported no CLI test or linked industrial fixture file changes (178 changed paths); exact TRX identities not independently reconciled."
     }
   ],
   "openGates": [
-    "M09 full Windows and CLI regression, standard worktree layout",
-    "Resolve repository-independent fixture paths and 18 warnings",
+    "M09.3 eliminate 25 known warnings, clean build and full Windows/CLI requalification",
+    "M09.4 audit and address repository-relative fixture resolution",
     "R536 dedicated parser fault-injection, typed outcomes and trusted producer; remain fail-closed",
     "Manual GUI, clean restart, live capture, incident linkage, independent detection precision/recall"
   ],
@@ -484,7 +540,7 @@
   "nextQualification": {
     "milestone": "M09",
     "sourceSha": "aa075946e27c164f3a869638061e43549311ab96",
-    "status": "not-executed",
+    "status": "owner-reported-pass",
     "layout": "existing clean detached worktree, standard bin/obj layout",
     "suites": [
       {
@@ -498,10 +554,28 @@
         "expectedTotal": null,
         "minimumTotal": 1,
         "expectedFailed": 0,
-        "expectedSkipped": 0
+        "expectedSkipped": 0,
+        "observedTotal": 667
       }
     ],
     "cliPopulationPolicy": "Current exact CLI count not established; record actual count, compare with prior reviewed inventory before declaring exact-population qualification.",
     "evidencePolicy": "Unique external run directory, separate stdout/stderr logs, TRX and summaries, materialize inventory and hashes before writing manifest, verify coverage and hash, preserve failed attempts."
+  },
+  "fullRegressionBaseline": {
+    "sourceSha": "aa075946e27c164f3a869638061e43549311ab96",
+    "documentationHeadAtExecution": "923c37daac122eeef929b1ceaa866f763107b6ed",
+    "windows": 14824,
+    "cli": 667,
+    "totalExecutedCasesAcrossSuites": 15491,
+    "failed": 0,
+    "skipped": 0,
+    "status": "owner-reported-pass",
+    "relativeEvidenceDirectory": "M09-full-regression-20261201-150646",
+    "integrityManifest": "integrity.csv",
+    "manifestSha256": "135F9412AA27BFE9D6183497A1EFD9CDF3CDDC3A09B87955859BDC6AD68C5F80",
+    "verifiedFiles": 18,
+    "independentlyVerified": false,
+    "cliPopulation": "count reconciled to historical Windows 667 at 3b54c742b5b1d2bfafc2d25840a7dfa34ee46f65; individual identities not compared",
+    "limitations": "Windows host CLI execution, not fresh Linux qualification or field detection proof; 18 previously observed Windows warnings and seven CLI warnings remain."
   }
 }
