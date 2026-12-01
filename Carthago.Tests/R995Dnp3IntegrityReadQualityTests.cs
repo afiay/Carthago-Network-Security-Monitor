@@ -39,7 +39,11 @@ public sealed class R995Dnp3IntegrityReadQualityTests
     [InlineData("reserved-source","056414C40100F0FF9F37C0C0013C01063C02063C03063C04069C09")]
     [InlineData("partial-classes","056411C40100070047C6C0C0013C01063C02063C0306CFAE")]
     public Task CompleteAlternativeWireNegative(string name,string hex)
-        => IndustrialBatchRuleAssertions.Negative(new R995_PublicDnp3IntegrityReadRule(),IndustrialBatchOperation.Dnp3IntegrityRead,20000,false,true,IndustrialBatchWireFixtures.Decode(hex));
+    {
+        // Preserve the descriptive theory identity and reject unnamed fixtures.
+        Assert.False(string.IsNullOrWhiteSpace(name));
+        return IndustrialBatchRuleAssertions.Negative(new R995_PublicDnp3IntegrityReadRule(),IndustrialBatchOperation.Dnp3IntegrityRead,20000,false,true,IndustrialBatchWireFixtures.Decode(hex));
+    }
 
     [Theory]
     [InlineData("truncated")]
