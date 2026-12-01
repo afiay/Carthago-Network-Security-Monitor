@@ -2,7 +2,7 @@
 
 ## Scope and current checkpoint
 
-Branch `feature/carthago-reliability-hardening`. This is a retrospective of the December 1 recovery chain, not a reconstruction of every earlier historical commit. See the [development validation ledger](../DEVELOPMENT_VALIDATION_LEDGER.md) and [machine-readable run receipts](regression-recovery-20261201.json). Latest owner-reported cumulative software pass: `6a67c367b982ddcd8417d02c6db1ad559b6d4edf`, 748/748. Latest implementation: `16c728f7808a19946451d7dca4760d1acdabefdf`, M08.2 awaiting 757-test acceptance. Full Windows and CLI gate is OPEN. No authority, confidence floor, rule promotion or exact-ID admission changed by this documentation.
+Branch `feature/carthago-reliability-hardening`. This is a retrospective of the December 1 recovery chain, not a reconstruction of every earlier historical commit. See the [development validation ledger](../DEVELOPMENT_VALIDATION_LEDGER.md) and [machine-readable run receipts](regression-recovery-20261201.json). Latest owner-reported cumulative software pass: `16c728f7808a19946451d7dca4760d1acdabefdf`, 757/757 (M08.2). Full Windows and CLI gate is OPEN. No authority, confidence floor, rule promotion or exact-ID admission changed by this documentation.
 
 ## Implementation and acceptance history
 
@@ -18,7 +18,7 @@ Branch `feature/carthago-reliability-hardening`. This is a retrospective of the 
 | M06.1 | [f16ff06f](https://github.com/afiay/Carthago-Network-Security-Monitor/commit/f16ff06f917126f6abce25b26a14ea338976ba97) | 127/127 tests; 0 failed; owner-reported-pass | `M06.1-enrichment-20261201-142312` |
 | M07 | [36663fe2](https://github.com/afiay/Carthago-Network-Security-Monitor/commit/36663fe21f10ba84ec3622b0330476bce3a25316) | 717/717 tests; 0 failed; owner-reported-pass | `M07-cumulative-20261201-142750` |
 | M08.1 | [6a67c367](https://github.com/afiay/Carthago-Network-Security-Monitor/commit/6a67c367b982ddcd8417d02c6db1ad559b6d4edf) | 748/748 tests; 0 failed; owner-reported-pass | `M08.1-protocol-intelligence-20261201-143327` |
-| M08.2 | [16c728f7](https://github.com/afiay/Carthago-Network-Security-Monitor/commit/16c728f7808a19946451d7dca4760d1acdabefdf) | AUTHORED-UNEXECUTED; expected 757 cumulative | Not yet reported |
+| M08.2 | [16c728f7](https://github.com/afiay/Carthago-Network-Security-Monitor/commit/16c728f7808a19946451d7dca4760d1acdabefdf) | 757/757 tests; 0 failed; owner-reported-pass | `M08.2-radius-20261201-143958` |
 
 The early 39-test run passed but its GUI launch failed. The original host configuration declared only Microsoft.NETCore.App despite installed Desktop assemblies. Isolated Release output correctly declared Microsoft.WindowsDesktop.App and produced a responding window. The readiness hardening at 6fa29987f9e922d744ceab5aa748940bd0bf6014 then passed host preflight, simulation startup and normal exit (0). Original artifact contamination mechanism not independently established. Diagnostic directories: `runtime-20261201-114102`, `wpf-isolation-20261201-114251`. No manual GUI functionality, restart, live capture or incident-linkage acceptance claimed.
 
@@ -42,7 +42,7 @@ Implementation commits `547202a6bbf22f25173b0a4d85e4bef3edd59caa`, `fa4388e368a7
 
 ### M08.2 — RADIUS
 
-16c728f7808a19946451d7dca4760d1acdabefdf: test fixture now varies response endpoints independently rather than moving both sides of a reciprocal tuple; identifier mismatch is isolated from authenticator mutation. Four additional endpoint cases. Production cryptographic verifier unchanged. AUTHORED-UNEXECUTED; exact cumulative target 757. R289 integration and independently established capture provenance not claimed. A projected one historical failure (R118) remains only if M08.2 passes; full regression must confirm. Expected Windows population 14820 (14802 + 14 MQTT/Memcached + 4 RADIUS). CLI count not yet established for this SHA.
+16c728f7808a19946451d7dca4760d1acdabefdf: test fixture now varies response endpoints independently rather than moving both sides of a reciprocal tuple; identifier mismatch is isolated from authenticator mutation. Four additional endpoint cases. Production cryptographic verifier unchanged. Owner cumulative 757/757 PASS; 0 failures/skips, exit 0, 18 warnings; test duration 18.5 s, build and test 102.0 s. Evidence: `M08.2-radius-20261201-143958/m08.2-cumulative.trx` and `integrity.csv` (hash value not supplied; raw files not independently reviewed). R289 integration and independently established capture provenance not claimed. One historical failure (R118) is projected to remain; full regression must confirm. Expected Windows population 14820 (14802 + 14 MQTT/Memcached + 4 RADIUS). CLI count not yet established for this SHA.
 
 ## Evidence policy (effective now)
 
@@ -56,7 +56,7 @@ Implementation commits `547202a6bbf22f25173b0a4d85e4bef3edd59caa`, `fa4388e368a7
 
 ## Next authorized gates
 
-1. M08.2 cumulative 757/757, capture source SHA, TRX and integrity receipt; record any failed attempts.
+1. M08.2 cumulative 757/757 PASS recorded; obtain the actual SHA256 from the external integrity manifest for artifact reconciliation.
 2. M08.3 R118 contradictory authorization regression; review actual source and evidence before edits.
 3. Full Windows and CLI regression using standard worktree layout, verify exact counts and compare old/new failures. Record 18 warning backlog and fixture resolution separately.
 4. Dedicated R536 attribution fault injection, typed outcomes, trusted telemetry and bounded rate evidence; then controlled live capture. Manual GUI, clean restart, incident correlation and independent precision/recall still pending.
