@@ -129,12 +129,32 @@ public sealed class R118AdvancedAccuracyBatchTests
     public async Task Trusted_Default_Pair_Flag_Cannot_Override_Contradictory_Wire_Authorization()
     {
         var record = NetworkBatch116120Context.Basic(NetworkBatch116120Context.Source());
+        // Explicitly simulate capture-owned classification before contradictory
+        // metadata is supplied; the generic replay fixture leaves this flag false.
+        record.HttpBasicDefaultCredentialObserved = true;
         record.HttpRequestHeaders = "Host: " + record.HttpHost
             + "\r\nAuthorization: Basic dXNlcjpwYXNz";
         Assert.True(record.HttpBasicDefaultCredentialObserved);
         Assert.False((await _rule.EvaluateAsync(NetworkBatch116120Context.Context(record))).Matched);
     }
 
+
+    [Theory]
+    [InlineData("Authorization: Bearer synthetic-placeholder")]
+    [InlineData("Authorization: Basic !!!")]
+    [InlineData("Authorization:")]
+    [InlineData("Authorization: [REDACTED]\r\nAuthorization: [REDACTED]")]
+    public async Task Capture_Default_Pair_Flag_Does_Not_Override_Invalid_Or_Ambiguous_Header(string headers)
+    {
+        var record = NetworkBatch116120Context.Basic(NetworkBatch116120Context.Source());
+        record.HttpBasicDefaultCredentialObserved = true;
+        record.HttpRequestHeaders = "Host: " + record.HttpHost + "\r\n" + headers;
+
+        Assert.True(record.HttpBasicDefaultCredentialObserved);
+        var result = await _rule.EvaluateAsync(NetworkBatch116120Context.Context(record));
+        Assert.False(result.Matched);
+        Assert.Empty(result.Events);
+    }
 
     [Theory]
     [InlineData(false)]
