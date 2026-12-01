@@ -15,7 +15,7 @@ public sealed class Ga05JenkinsCrumbPairedReplayTests
     [Fact]
     public async Task Exact_Crumb_Request_And_Lookalike_Have_Paired_Replay_Controls()
     {
-        var directory = Path.Combine(AppContext.BaseDirectory, "..", "..", "..", "..", "Tests", "RuleReplaySamples");
+        var directory = TestRepositoryPaths.Resolve("Tests", "RuleReplaySamples");
         var report = await new TuningBenchmarkRunner().RunAsync(new TuningBenchmarkOptions { ReplayDirectory = directory });
         var positive = Assert.Single(report.SampleResults, sample => sample.Name == "devops-jenkins-crumb");
         var negative = Assert.Single(report.SampleResults, sample => sample.Name == "ga05-r356-jenkins-crumb-lookalike");
