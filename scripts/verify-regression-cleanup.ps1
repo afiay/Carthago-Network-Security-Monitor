@@ -6,12 +6,32 @@ param(
     [Parameter(Mandatory=$true)][string]$BaselineRun,
     [Parameter(Mandatory=$true)][ValidatePattern('^[0-9A-Fa-f]{64}$')][string]$BaselineManifestSHA256,
     [Parameter(Mandatory=$true)][ValidatePattern('^[0-9a-f]{40}$')][string]$ExpectedSource,
-    [Parameter(Mandatory=$true)][ValidatePattern('^[0-9a-f]{40}$')][string]$ExpectedDocumentationHead
+    [Parameter(Mandatory=$true)][ValidatePattern('^[0-9a-f]{40}$')][string]$ExpectedDocumentationHead,
+    [ValidateSet('Cleanup','NpcapDiagnostics')][string]$Profile='Cleanup'
 )
 $ErrorActionPreference = 'Stop'
 Set-StrictMode -Version Latest
 $root = Split-Path -Parent $PSScriptRoot
-$baselineSource = 'aa075946e27c164f3a869638061e43549311ab96'
+# Explicit acceptance profiles; do not infer test populations from a candidate.
+if ($Profile -eq 'Cleanup') {
+    $baselineSource='aa075946e27c164f3a869638061e43549311ab96'
+    $baselineWindows=14824
+    $expectedWindows=14830
+    $expectedNewWindows=6
+    $allowedNewClass='Carthago.Tests.TestRepositoryPathsTests'
+    $reviewedPredecessors=@($baselineSource,'9754073123e5bd6c8ada7af8bca02effc305c533',$ExpectedSource)
+    $requireExternalLayout=$true
+    $runPrefix='M09.3-4-cleanup'
+} else {
+    $baselineSource='c1da921cd38b9f4b1b913c7103f6db94fda67c12'
+    $baselineWindows=14830
+    $expectedWindows=14842
+    $expectedNewWindows=12
+    $allowedNewClass='Carthago.Tests.NpcapParserDiagnosticsTests'
+    $reviewedPredecessors=@($baselineSource,$ExpectedSource)
+    $requireExternalLayout=$false
+    $runPrefix='M10.1-npcap-diagnostics'
+}
 function Git-Checked {
     param([string]$Directory,[string[]]$Arguments)
     $out = @(& git -C $Directory @Arguments)
@@ -226,7 +246,7 @@ $verifiedBaseline=Verify-Manifest $baseline $baselineManifest
 if ((Get-Content -LiteralPath "$baseline\source-sha.txt" -Raw).Trim() -cne $baselineSource) { throw 'Baseline source identity mismatch.' }
 $oldWin=Read-Trx "$baseline\Windows\regression.trx"
 $oldCli=Read-Trx "$baseline\CLI\regression.trx"
-Assert-GreenTrx $oldWin 14824
+Assert-GreenTrx $oldWin $baselineWindows
 Assert-GreenTrx $oldCli 667
 Write-Host "Baseline Windows: $($oldWin.Total), display collisions: $($oldWin.DisplayCollisionGroups), indistinguishable rows: $($oldWin.IndistinguishableRows)"
 Write-Host "Baseline CLI: $($oldCli.Total), display collisions: $($oldCli.DisplayCollisionGroups), indistinguishable rows: $($oldCli.IndistinguishableRows)"
@@ -235,6 +255,7 @@ if (Get-Process -Name Carthago,testhost -ErrorAction SilentlyContinue) { throw '
 if ((Git-Checked $root @('branch','--show-current')) -cne 'feature/carthago-reliability-hardening') { throw 'Unexpected branch.' }
 if ((Git-Checked $root @('rev-parse','HEAD')) -cne $ExpectedDocumentationHead) { throw 'Synchronize to the expected documentation HEAD first.' }
 if (Git-Checked $root @('status','--porcelain')) { throw 'Development checkout is not clean.' }
+Git-Checked $root @('merge-base','--is-ancestor',$baselineSource,$ExpectedSource) | Out-Null
 Git-Checked $root @('merge-base','--is-ancestor',$ExpectedSource,$ExpectedDocumentationHead) | Out-Null
 $changed=@(Git-Checked $root @('diff','--name-only',$ExpectedSource,$ExpectedDocumentationHead))
 if ($changed | Where-Object { $_ -notlike 'docs/*' }) { throw 'Non-documentation differences after tested source.' }
@@ -243,14 +264,13 @@ if (-not (Test-Path -LiteralPath $workspace -PathType Container)) { throw 'Prior
 if ((Get-Item -LiteralPath $workspace).FullName -ieq (Get-Item -LiteralPath $root).FullName) { throw 'Refusing to detach development checkout.' }
 if ((Git-Checked $workspace @('rev-parse','--path-format=absolute','--git-common-dir')) -ine (Git-Checked $root @('rev-parse','--path-format=absolute','--git-common-dir'))) { throw 'Worktree belongs to another repository.' }
 $previous=Git-Checked $workspace @('rev-parse','HEAD')
-$reviewedBlockedSource='9754073123e5bd6c8ada7af8bca02effc305c533'
-if ($previous -cnotin @($baselineSource,$reviewedBlockedSource,$ExpectedSource)) { throw 'Unexpected worktree revision.' }
+if ($previous -cnotin $reviewedPredecessors) { throw 'Unexpected worktree revision.' }
 Git-Checked $workspace @('merge-base','--is-ancestor',$previous,$ExpectedSource) | Out-Null
 $workspaceBranch = Git-Checked $workspace @('rev-parse','--abbrev-ref','HEAD')
 if ($workspaceBranch -cne 'HEAD') { throw 'Qualification worktree must be detached.' }
 if (Git-Checked $workspace @('status','--porcelain')) { throw 'Qualification worktree dirty.' }
 
-$runId='M09.3-4-cleanup-'+(Get-Date -Format 'yyyyMMdd-HHmmss')+'-'+[Guid]::NewGuid().ToString('N').Substring(0,8)
+$runId=$runPrefix+'-'+(Get-Date -Format 'yyyyMMdd-HHmmss')+'-'+[Guid]::NewGuid().ToString('N').Substring(0,8)
 $results=Join-Path $EvidenceRoot $runId
 $artifacts=Join-Path ([IO.Path]::GetTempPath()) ('Carthago-layout-'+[Guid]::NewGuid().ToString('N'))
 New-Item -ItemType Directory -Path $results -ErrorAction Stop | Out-Null
@@ -259,7 +279,10 @@ Set-Content -LiteralPath "$results\source-sha.txt" -Value $ExpectedSource -Encod
 Set-Content -LiteralPath "$results\documentation-head.txt" -Value $ExpectedDocumentationHead -Encoding UTF8
 Set-Content -LiteralPath "$results\documentation-difference.txt" -Value $changed -Encoding UTF8
 Set-Content -LiteralPath "$results\worktree-path.txt" -Value $workspace -Encoding UTF8
-Set-Content -LiteralPath "$results\external-artifacts-path.txt" -Value $artifacts -Encoding UTF8
+Set-Content -LiteralPath "$results\qualification-profile.txt" -Value $Profile -Encoding UTF8
+if ($requireExternalLayout) {
+    Set-Content -LiteralPath "$results\external-artifacts-path.txt" -Value $artifacts -Encoding UTF8
+}
 Set-Content -LiteralPath "$results\baseline-manifest-sha.txt" -Value $BaselineManifestSHA256 -Encoding UTF8
 Set-Content -LiteralPath "$results\baseline-verified-files.txt" -Value $verifiedBaseline -Encoding UTF8
 $fixtureClasses=@(
@@ -272,7 +295,9 @@ $fixtureClasses=@(
     'TuningBenchmarkTests','TestRepositoryPathsTests'
 )
 $filter=($fixtureClasses | ForEach-Object { 'FullyQualifiedName~Carthago.Tests.'+$_ }) -join '|'
-Set-Content -LiteralPath "$results\external-layout-filter.txt" -Value $filter -Encoding UTF8
+if ($requireExternalLayout) {
+    Set-Content -LiteralPath "$results\external-layout-filter.txt" -Value $filter -Encoding UTF8
+}
 $fixtureSet=[Collections.Generic.HashSet[string]]::new([StringComparer]::Ordinal)
 foreach ($name in $fixtureClasses) { $null=$fixtureSet.Add('Carthago.Tests.'+$name) }
 
@@ -282,11 +307,13 @@ try {
     if ((Git-Checked $workspace @('rev-parse','HEAD')) -cne $ExpectedSource) { throw 'Source mismatch.' }
     $info=Invoke-DotnetStep $results 'dotnet-info' @('--info')
     if ($info.ExitCode -ne 0) { throw 'Environment capture failed.' }
-    $windows=Invoke-Suite -Name Windows -Project 'Carthago.Tests\Carthago.Tests.csproj' -Expected 14830
+    $windows=Invoke-Suite -Name Windows -Project 'Carthago.Tests\Carthago.Tests.csproj' -Expected $expectedWindows
     $cli=Invoke-Suite -Name CLI -Project 'Carthago.Cli.Tests\Carthago.Cli.Tests.csproj' -Expected 667
     $windowsIds=$null;$cliIds=$null;$layoutIds=$null;$layout=$null
     if ($windows.Summary.Status -eq 'PASS') {
-        $windowsIds=Compare-Identities $oldWin.Identities $windows.Trx.Identities $windows.Directory 6 'Carthago.Tests.TestRepositoryPathsTests'
+        $windowsIds=Compare-Identities $oldWin.Identities $windows.Trx.Identities $windows.Directory $expectedNewWindows $allowedNewClass
+    }
+    if ($requireExternalLayout -and $windows.Summary.Status -eq 'PASS') {
         $selected=[Collections.Generic.Dictionary[string,string]]::new([StringComparer]::Ordinal)
         foreach ($key in $windows.Trx.Identities.Keys) {
             if ($fixtureSet.Contains($windows.Trx.Identities[$key])) { $selected.Add($key,$windows.Trx.Identities[$key]) }
@@ -297,18 +324,20 @@ try {
         if ($layout.Summary.Status -eq 'PASS') { $layoutIds=Compare-Identities $selected $layout.Trx.Identities $layout.Directory 0 }
     }
     if ($cli.Summary.Status -eq 'PASS') { $cliIds=Compare-Identities $oldCli.Identities $cli.Trx.Identities $cli.Directory 0 }
-    $summary=[PSCustomObject]@{Source=$ExpectedSource;Baseline=$baselineSource;DocumentationHead=$ExpectedDocumentationHead;
+    $summary=[PSCustomObject]@{Source=$ExpectedSource;Baseline=$baselineSource;DocumentationHead=$ExpectedDocumentationHead;Profile=$Profile;ExternalLayoutRequired=$requireExternalLayout;
         Windows=$windows.Summary;CLI=$cli.Summary;ExternalLayout=$(if ($null -ne $layout) {$layout.Summary} else {$null});
         WindowsIdentities=$windowsIds;CliIdentities=$cliIds;ExternalLayoutIdentities=$layoutIds;
         BaselineIdentityDiagnostics=@{WindowsDisplayCollisionGroups=$oldWin.DisplayCollisionGroups;WindowsIndistinguishableRows=$oldWin.IndistinguishableRows;CliDisplayCollisionGroups=$oldCli.DisplayCollisionGroups;CliIndistinguishableRows=$oldCli.IndistinguishableRows};
         IdentityScope='TRX case ID, class, method, display and multiplicity; indistinguishable rows are not individually attested'}
     $summary | ConvertTo-Json -Depth 8 | Set-Content -LiteralPath "$results\summary.json" -Encoding UTF8
     if ((Git-Checked $workspace @('rev-parse','HEAD')) -cne $ExpectedSource -or (Git-Checked $workspace @('status','--porcelain'))) { throw 'Qualification checkout changed.' }
+    $layoutAccepted=(-not $requireExternalLayout) -or
+        ($null -ne $layout -and $layout.Summary.Status -eq 'PASS' -and
+         $null -ne $layoutIds -and $layoutIds.Status -eq 'PASS')
     if ($windows.Summary.Status -eq 'PASS' -and $cli.Summary.Status -eq 'PASS' -and
-        $null -ne $layout -and $layout.Summary.Status -eq 'PASS' -and
+        $layoutAccepted -and
         $null -ne $windowsIds -and $windowsIds.Status -eq 'PASS' -and
-        $null -ne $cliIds -and $cliIds.Status -eq 'PASS' -and
-        $null -ne $layoutIds -and $layoutIds.Status -eq 'PASS') { $gate='PASS' }
+        $null -ne $cliIds -and $cliIds.Status -eq 'PASS') { $gate='PASS' }
 } catch {
     Set-Content -LiteralPath "$results\qualification-error.txt" -Value $_.Exception.Message -Encoding UTF8
     Write-Host $_.Exception.Message -ForegroundColor Red
@@ -325,7 +354,7 @@ $verified=Verify-Manifest $results $manifestPath
 Write-Host "Evidence packaging: PASS; verified files: $verified" -ForegroundColor Green
 Write-Host "Manifest SHA256: $(Get-Sha $manifestPath)"
 Write-Host "Evidence: $results"
-Write-Host "External build artifacts retained: $artifacts"
+if ($requireExternalLayout) { Write-Host "External build artifacts retained: $artifacts" }
 if (Test-Path -LiteralPath "$results\summary.json") { Get-Content -LiteralPath "$results\summary.json" -Raw | Out-Host }
-if ($gate -ne 'PASS') { throw 'M09.3-4 qualification FAILED or BLOCKED. Evidence preserved.' }
-Write-Host 'M09.3-4 CLEANUP QUALIFICATION: PASS' -ForegroundColor Green
+if ($gate -ne 'PASS') { throw "$runPrefix qualification FAILED or BLOCKED. Evidence preserved." }
+Write-Host "$runPrefix QUALIFICATION: PASS" -ForegroundColor Green
