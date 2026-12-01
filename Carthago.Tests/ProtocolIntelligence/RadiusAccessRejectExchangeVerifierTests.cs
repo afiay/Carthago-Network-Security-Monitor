@@ -30,10 +30,13 @@ namespace Carthago.Tests.ProtocolIntelligence
         }
         private static bool Check(byte[] req, byte[] reply, byte[]? secret = null,
             string client = "192.0.2.10", string server = "192.0.2.53",
-            ushort responseDestinationPort = 55000, bool complete = true)
+            ushort responseDestinationPort = 55000, bool complete = true,
+            string? responseSource = null, string? responseDestination = null,
+            ushort responseSourcePort = 1812)
             => RadiusAccessRejectExchangeVerifier.TryVerify(
                 req, client, 55000, server, 1812,
-                reply, server, 1812, client, responseDestinationPort,
+                reply, responseSource ?? server, responseSourcePort,
+                responseDestination ?? client, responseDestinationPort,
                 secret ?? Secret, complete, out _);
 
         [Fact] public void VerifiedPairReportsOnlyTypedReject()
@@ -57,15 +60,33 @@ namespace Carthago.Tests.ProtocolIntelligence
         [Fact] public void BrokenCorrelationFailsClosed()
         {
             var pair = Pair();
-            Assert.False(Check(pair.Request, pair.Response, client: "192.0.2.11"));
+            // Vary one side independently; changing both sides leaves a reciprocal tuple.
+            Assert.False(Check(pair.Request, pair.Response, responseDestination: "192.0.2.11"));
             Assert.False(Check(pair.Request, pair.Response, responseDestinationPort: 55001));
             Assert.False(Check(pair.Request, pair.Response, complete: false));
             var other = Packet(1, 7);
             other[6] ^= 1;
             Assert.False(Check(other, pair.Response));
-            other[1] = 8;
-            Assert.False(Check(other, pair.Response));
+            // Isolate identifier mismatch from the earlier authenticator mutation.
+            var differentIdentifier = (byte[])pair.Request.Clone();
+            differentIdentifier[1] = 8;
+            Assert.False(Check(differentIdentifier, pair.Response));
         }
+        [Theory]
+        [InlineData("192.0.2.54", "192.0.2.10", 1812, 55000)]
+        [InlineData("192.0.2.53", "192.0.2.11", 1812, 55000)]
+        [InlineData("192.0.2.53", "192.0.2.10", 1813, 55000)]
+        [InlineData("192.0.2.53", "192.0.2.10", 1812, 55001)]
+        public void IndependentResponseEndpointMismatchFailsClosed(
+            string source, string destination, int sourcePort, int destinationPort)
+        {
+            var pair = Pair();
+            Assert.False(Check(pair.Request, pair.Response,
+                responseSource: source, responseDestination: destination,
+                responseSourcePort: (ushort)sourcePort,
+                responseDestinationPort: (ushort)destinationPort));
+        }
+
         [Fact] public void NonUnicastSourceAndServerFailClosed()
         {
             var pair = Pair();
