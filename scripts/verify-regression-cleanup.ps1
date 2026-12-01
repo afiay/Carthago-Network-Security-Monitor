@@ -189,6 +189,9 @@ function Invoke-Suite {
         BuildExitCode=$null;TestExitCode=$null;BuildSeconds=$null;TestSeconds=$null;TrxSHA256=$null;DisplayCollisionGroups=$null;SharedIdentityGroups=$null;IndistinguishableRows=$null;Status='FAIL';Reason='Not executed'}
     $trx=$null
     try {
+        # Reject malformed project XML before invoking MSBuild.
+        [xml]$projectXml=Get-Content -LiteralPath (Join-Path $workspace $Project) -Raw
+        if ($projectXml.DocumentElement.LocalName -cne 'Project') { throw 'Invalid MSBuild project document.' }
         $build=Invoke-DotnetStep $directory 'build' (@('build',$Project,'-c','Release','--no-incremental','-warnaserror')+$Extra)
         $summary.BuildExitCode=$build.ExitCode;$summary.BuildSeconds=$build.DurationSeconds
         if ($build.ExitCode -ne 0) { throw 'Clean warning-as-error build failed; tests blocked to avoid stale binaries.' }
@@ -240,7 +243,11 @@ if (-not (Test-Path -LiteralPath $workspace -PathType Container)) { throw 'Prior
 if ((Get-Item -LiteralPath $workspace).FullName -ieq (Get-Item -LiteralPath $root).FullName) { throw 'Refusing to detach development checkout.' }
 if ((Git-Checked $workspace @('rev-parse','--path-format=absolute','--git-common-dir')) -ine (Git-Checked $root @('rev-parse','--path-format=absolute','--git-common-dir'))) { throw 'Worktree belongs to another repository.' }
 $previous=Git-Checked $workspace @('rev-parse','HEAD')
-if ($previous -cne $baselineSource -and $previous -cne $ExpectedSource) { throw 'Unexpected worktree revision.' }
+$reviewedBlockedSource='9754073123e5bd6c8ada7af8bca02effc305c533'
+if ($previous -cnotin @($baselineSource,$reviewedBlockedSource,$ExpectedSource)) { throw 'Unexpected worktree revision.' }
+Git-Checked $workspace @('merge-base','--is-ancestor',$previous,$ExpectedSource) | Out-Null
+$workspaceBranch = Git-Checked $workspace @('rev-parse','--abbrev-ref','HEAD')
+if ($workspaceBranch -cne 'HEAD') { throw 'Qualification worktree must be detached.' }
 if (Git-Checked $workspace @('status','--porcelain')) { throw 'Qualification worktree dirty.' }
 
 $runId='M09.3-4-cleanup-'+(Get-Date -Format 'yyyyMMdd-HHmmss')+'-'+[Guid]::NewGuid().ToString('N').Substring(0,8)
