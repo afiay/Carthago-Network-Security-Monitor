@@ -14,7 +14,13 @@ internal static class PortableFrameHeaders
         int PacketLength, int End, bool Complete);
 
     internal static LinkHeader? ParseLink(ReadOnlySpan<byte> frame, int linkLayerType)
+        => ParseLink(frame, linkLayerType, out _);
+
+    // Rejection reason is meaningful only when no header is returned.
+    internal static LinkHeader? ParseLink(ReadOnlySpan<byte> frame, int linkLayerType,
+        out PortableFrameOutcomeKind rejection)
     {
+        rejection = PortableFrameOutcomeKind.LinkHeaderRejected;
         if (frame.IsEmpty) return null;
         string macDst = string.Empty;
         string macSrc = string.Empty;
@@ -69,6 +75,7 @@ internal static class PortableFrameHeaders
                 break;
 
             default:
+                rejection = PortableFrameOutcomeKind.UnsupportedLinkType;
                 return null;
         }
 
@@ -76,7 +83,11 @@ internal static class PortableFrameHeaders
         int vlanDepth = 0;
         while (etherType == 0x8100 || etherType == 0x88A8)
         {
-            if (++vlanDepth > 8) return null;
+            if (++vlanDepth > 8)
+            {
+                rejection = PortableFrameOutcomeKind.LinkInspectionLimit;
+                return null;
+            }
             if (off + 2 > frame.Length) return null;
             // skip TCI (2) and read next EtherType
             off += 2;
@@ -88,7 +99,12 @@ internal static class PortableFrameHeaders
     }
 
     internal static IpHeader? ParseIp(ReadOnlySpan<byte> frame, LinkHeader link)
+        => ParseIp(frame, link, out _);
+
+    internal static IpHeader? ParseIp(ReadOnlySpan<byte> frame, LinkHeader link,
+        out PortableFrameOutcomeKind rejection)
     {
+        rejection = PortableFrameOutcomeKind.NetworkHeaderRejected;
         int off = link.Offset;
         ushort etherType = link.EtherType;
         if (off < 0 || off > frame.Length) return null;
@@ -99,6 +115,7 @@ internal static class PortableFrameHeaders
         if (!isIPv4 && !isIPv6)
         {
             // Nothing to do for non-IP on fast path. No fallback needed.
+            rejection = PortableFrameOutcomeKind.UnsupportedNetworkProtocol;
             return null;
         }
 
@@ -122,7 +139,11 @@ internal static class PortableFrameHeaders
 
             // No fragment reassembly: do not misinterpret fragment bytes as L4 headers.
             ushort fragmentField = BinaryPrimitives.ReadUInt16BigEndian(frame.Slice(off + 6, 2));
-            if ((fragmentField & 0x3FFF) != 0) return null;
+            if ((fragmentField & 0x3FFF) != 0)
+            {
+                rejection = PortableFrameOutcomeKind.FragmentExcluded;
+                return null;
+            }
 
             byte ttl = frame[off + 8];
             l4Proto = frame[off + 9];
@@ -169,7 +190,11 @@ internal static class PortableFrameHeaders
                     ushort fragOffFlags = BinaryPrimitives.ReadUInt16BigEndian(frame.Slice(cursor + 2, 2));
                     int fragOffset8 = (fragOffFlags >> 3) & 0x1FFF;
                     byte nh = frame[cursor];
-                    if ((fragOffFlags & 0xFFF9) != 0) return null; // no fragment reassembly; permit atomic fragments only
+                    if ((fragOffFlags & 0xFFF9) != 0)
+                    {
+                        rejection = PortableFrameOutcomeKind.FragmentExcluded;
+                        return null; // no fragment reassembly; permit atomic fragments only
+                    }
                     nextHeader = nh;
                     int hdrLen = 8;
                     cursor += hdrLen; remaining -= hdrLen;
@@ -195,7 +220,11 @@ internal static class PortableFrameHeaders
             l4Proto = nextHeader;
             l4Offset = cursor;
             // Do not inspect packets with more extension headers than supported.
-            if (nextHeader is 0 or 43 or 44 or 51 or 60) return null;
+            if (nextHeader is 0 or 43 or 44 or 51 or 60)
+            {
+                rejection = PortableFrameOutcomeKind.NetworkInspectionLimit;
+                return null;
+            }
             ipPayloadLen = Math.Max(0, Math.Min(remaining, ipEnd - cursor));
         }
         return new IpHeader(isIPv4, srcIp, dstIp, ttlStr, ipVersionStr, ipPayloadLen, l4Proto,
