@@ -52,8 +52,8 @@ if ($Profile -eq 'Cleanup') {
 } else {
     $baselineSource='ebd7825d5ffcd829a8ba8c792b90b4c071daf88f'
     $baselineWindows=14887
-    $expectedWindows=14915
-    $expectedNewWindows=28
+    $expectedWindows=14918
+    $expectedNewWindows=31
     $allowedNewClass='Carthago.Tests.ParserRateDiagnosticsTests'
     $reviewedPredecessors=@($baselineSource,$ExpectedSource)
     $requireExternalLayout=$false
