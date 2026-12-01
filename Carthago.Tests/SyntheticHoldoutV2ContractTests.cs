@@ -15,8 +15,7 @@ namespace Carthago.Tests;
 /// </summary>
 public sealed class SyntheticHoldoutV2ContractTests
 {
-    private static string Root => Path.GetFullPath(Path.Combine(
-        AppContext.BaseDirectory, "..", "..", "..", ".."));
+    private static string Root => TestRepositoryPaths.Root;
 
     private static JsonDocument Read(string relative)
         => JsonDocument.Parse(File.ReadAllText(Path.Combine(Root,
