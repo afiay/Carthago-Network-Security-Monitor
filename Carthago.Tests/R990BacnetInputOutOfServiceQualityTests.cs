@@ -40,7 +40,11 @@ public sealed class R990BacnetInputOutOfServiceQualityTests
     [InlineData("wildcard-instance","810A001401040005070F0C003FFFFF19513E113F")]
     [InlineData("priority","810A001601040005070F0C0000000119513E113F4908")]
     public Task CompleteAlternativeWireNegative(string name,string hex)
-        => IndustrialBatchRuleAssertions.Negative(new R990_PublicBacnetInputOutOfServiceRule(),IndustrialBatchOperation.BacnetInputOutOfService,47808,false,false,IndustrialBatchWireFixtures.Decode(hex));
+    {
+        // Preserve the descriptive theory identity and reject unnamed fixtures.
+        Assert.False(string.IsNullOrWhiteSpace(name));
+        return IndustrialBatchRuleAssertions.Negative(new R990_PublicBacnetInputOutOfServiceRule(),IndustrialBatchOperation.BacnetInputOutOfService,47808,false,false,IndustrialBatchWireFixtures.Decode(hex));
+    }
 
     [Theory]
     [InlineData("truncated")]
