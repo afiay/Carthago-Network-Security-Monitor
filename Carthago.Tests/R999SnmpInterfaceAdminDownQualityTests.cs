@@ -35,7 +35,11 @@ public sealed class R999SnmpInterfaceAdminDownQualityTests
     [InlineData("index-overflow","30380201010411505249564154452D434F4D4D554E495459A32002010102010002010030153013060E2B06010201020201078880808000020102")]
     [InlineData("noncanonical-index","30350201010411505249564154452D434F4D4D554E495459A31D02010102010002010030123010060B2B06010201020201078001020102")]
     public Task CompleteAlternativeWireNegative(string name,string hex)
-        => IndustrialBatchRuleAssertions.Negative(new R999_PublicSnmpInterfaceAdminDownRule(),IndustrialBatchOperation.SnmpInterfaceAdminDown,161,false,false,IndustrialBatchWireFixtures.Decode(hex));
+    {
+        // Preserve the descriptive theory identity and reject unnamed fixtures.
+        Assert.False(string.IsNullOrWhiteSpace(name));
+        return IndustrialBatchRuleAssertions.Negative(new R999_PublicSnmpInterfaceAdminDownRule(),IndustrialBatchOperation.SnmpInterfaceAdminDown,161,false,false,IndustrialBatchWireFixtures.Decode(hex));
+    }
 
     [Theory]
     [InlineData("truncated")]
