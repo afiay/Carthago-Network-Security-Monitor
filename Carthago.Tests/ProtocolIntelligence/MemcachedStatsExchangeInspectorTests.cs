@@ -41,6 +41,19 @@ namespace Carthago.Tests.ProtocolIntelligence
                 Request, Encoding.ASCII.GetBytes(response), true, true, true, out _));
         }
 
+        [Theory]
+        [InlineData("STAT pid 123\r\nSTAT uptime 50")]
+        [InlineData("STAT pid 123\r\nEND\r\nEXTRA\r\n")]
+        [InlineData("STAT pid 123\r\nSTAT uptime\r\nEND\r\n")]
+        [InlineData("STAT pid 123\r\nSTAT uptime  50\r\nEND\r\n")]
+        [InlineData("STAT pid 123\r\nSTAT uptime \t50\r\nEND\r\n")]
+        public void InvalidSuffixCannotExposePartialStatCount(string response)
+        {
+            Assert.False(MemcachedStatsExchangeInspector.IsCompleteStatsExchange(
+                Request, Encoding.ASCII.GetBytes(response), true, true, true, out int count));
+            Assert.Equal(0, count);
+        }
+
         [Fact]
         public void DifferentCommandCannotBePresentedAsStats()
         {
