@@ -155,6 +155,9 @@ public sealed class EnrichmentWorkerHealthTests
         var summary = EnrichmentHealthPresentation.WorkerSummary(snapshot);
         Assert.Contains("WARNING: invalid worker counters or duration accounting", summary);
         Assert.Contains("-1", summary);
+        if (waitTotal < 0 || elapsedTotal < 0)
+            Assert.Contains(System.FormattableString.Invariant(
+                $"Raw duration totals (ms): queue wait {waitTotal}; worker elapsed {elapsedTotal}."), summary);
     }
 
     [Fact]
