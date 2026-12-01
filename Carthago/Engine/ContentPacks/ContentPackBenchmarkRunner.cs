@@ -22,9 +22,23 @@ namespace Carthago.Engine.ContentPacks
         };
 
         private readonly ContentPackRegistry _registry;
+        private readonly string? _replayRoot;
 
         public ContentPackBenchmarkRunner(ContentPackRegistry? registry = null)
-            => _registry = registry ?? new ContentPackRegistry();
+            : this(registry, null) { }
+
+        // Explicit fixture root for callers with a known checkout. Preserve the
+        // legacy default and absolute replay-path semantics for existing callers.
+        public ContentPackBenchmarkRunner(ContentPackRegistry? registry, string? replayRoot)
+        {
+            _registry = registry ?? new ContentPackRegistry();
+            if (replayRoot != null)
+            {
+                if (!Path.IsPathFullyQualified(replayRoot) || !Directory.Exists(replayRoot))
+                    throw new ArgumentException("Replay root must be an existing absolute directory.", nameof(replayRoot));
+                _replayRoot = Path.GetFullPath(replayRoot);
+            }
+        }
 
         public ContentPackBenchmarkResultSummary Run(string packId, string outputDirectory = "build-verify")
         {
@@ -133,11 +147,13 @@ namespace Carthago.Engine.ContentPacks
             return summary;
         }
 
-        private static RuleReplaySample LoadReplaySample(string relativePath)
+        private RuleReplaySample LoadReplaySample(string relativePath)
         {
             var path = Path.IsPathRooted(relativePath)
                 ? relativePath
-                : Path.GetFullPath(Path.Combine(AppContext.BaseDirectory, "..", "..", "..", "..", relativePath));
+                : Path.GetFullPath(Path.Combine(_replayRoot ??
+                    Path.GetFullPath(Path.Combine(AppContext.BaseDirectory, "..", "..", "..", "..")),
+                    relativePath));
             using var stream = File.Open(path, FileMode.Open, FileAccess.Read, FileShare.Read);
             return JsonSerializer.Deserialize<RuleReplaySample>(stream, new JsonSerializerOptions { PropertyNameCaseInsensitive = true, Converters = { new JsonStringEnumConverter() } })
                 ?? new RuleReplaySample();
