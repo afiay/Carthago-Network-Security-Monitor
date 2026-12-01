@@ -18,8 +18,7 @@ public sealed class Ga03ExistingRulePairedReplayTests
     [Fact]
     public async Task Existing_Stateful_Rules_Have_Recognized_Positive_And_Explicit_Negative_Replays()
     {
-        var replayDirectory = Path.Combine(
-            AppContext.BaseDirectory, "..", "..", "..", "..", "Tests", "RuleReplaySamples");
+        var replayDirectory = TestRepositoryPaths.Resolve("Tests", "RuleReplaySamples");
         var report = await new TuningBenchmarkRunner().RunAsync(
             new TuningBenchmarkOptions { ReplayDirectory = replayDirectory });
 
