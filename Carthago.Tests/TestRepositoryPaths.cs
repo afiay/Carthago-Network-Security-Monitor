@@ -25,7 +25,7 @@ internal static class TestRepositoryPaths
         var project = Path.GetFullPath(values[0]!);
         var root = Path.GetFullPath(Path.Combine(project, ".."));
         if (!File.Exists(Path.Combine(project, "Carthago.Tests.csproj")) ||
-            !File.Exists(Path.Combine(root, "Carthago.sln")) ||
+            !File.Exists(Path.Combine(root, "Carthago", "Carthago.csproj")) ||
             !Directory.Exists(Path.Combine(root, "Tests", "RuleReplaySamples")))
             throw new DirectoryNotFoundException("The test checkout is unavailable or incomplete. Rebuild from a complete checkout.");
         return root;
