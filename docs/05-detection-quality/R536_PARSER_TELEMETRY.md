@@ -92,3 +92,13 @@ Twenty new Facts cover initial state, half-open boundary, snapshot-driven closur
 
 Acceptance profile ParserObservationWindows requires verified accepted M10.2 manifest and clean detached source, full nonincremental Release warning-as-error Windows 14887 (14867 + 20) and CLI 667, zero failed/skipped, no removed identities, exactly 20 new identities from ParserObservationWindowsTests, no CLI changes, verified external evidence manifest. No external-layout rerun because fixture resolution is unchanged. Current source inspection only; Windows compilation and qualification pending.
 
+
+### M10.3 — accepted standard-layout regression
+
+Owner execution at `ebd7825d5ffcd829a8ba8c792b90b4c071daf88f`, documentation HEAD `4a4fab49efc7d1a8241a62b559e8c17af83d6a8f`: **14887/14887 Windows, 667/667 CLI**, 15554 total cases, zero warnings/errors and zero failed/skipped. Both build/test exits 0. Windows identities missing 0/new 20/unexpected 0; CLI identities missing/new/unexpected 0; zero indistinguishable rows. Evidence `M10.3-parser-observation-windows-20261201-223959-831eefdc`, 37 files verified; manifest SHA256 `51AC6A2DEF1141DD9A3ED3FF132C4FC70B580B45AD852882CA0FF9806A9CFA45`.
+
+- Windows: TRX SHA256 `45959A0532ED8CBA764BA82FE6BEE98591728DD39214D1DD3977E1DA9D62FE0C`; build 99.395 s, test 292.969 s.
+- CLI: TRX SHA256 `990E8C2E4356FA4C9CDE7C75133E9209F80325E663BF3A717B15EE9791627842`; build 7.327 s, test 7.438 s.
+
+External layout not rerun. Raw evidence not independently inspected. Completion-window software acceptance only; no physical deduplication, capture completeness, decoder eligibility, calibration, field accuracy or R536 authority. Prior baseline preserved.
+
