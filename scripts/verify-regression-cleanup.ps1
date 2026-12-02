@@ -7,7 +7,7 @@ param(
     [Parameter(Mandatory=$true)][ValidatePattern('^[0-9A-Fa-f]{64}$')][string]$BaselineManifestSHA256,
     [Parameter(Mandatory=$true)][ValidatePattern('^[0-9a-f]{40}$')][string]$ExpectedSource,
     [Parameter(Mandatory=$true)][ValidatePattern('^[0-9a-f]{40}$')][string]$ExpectedDocumentationHead,
-    [ValidateSet('Cleanup','NpcapDiagnostics','CoreParserAttribution','ParserObservationWindows','ParserRateDiagnostics')][string]$Profile='Cleanup'
+    [ValidateSet('Cleanup','NpcapDiagnostics','CoreParserAttribution','ParserObservationWindows','ParserRateDiagnostics','ParserRateEvaluation')][string]$Profile='Cleanup'
 )
 $ErrorActionPreference = 'Stop'
 Set-StrictMode -Version Latest
@@ -49,7 +49,7 @@ if ($Profile -eq 'Cleanup') {
     $reviewedPredecessors=@($baselineSource,$ExpectedSource)
     $requireExternalLayout=$false
     $runPrefix='M10.3-parser-observation-windows'
-} else {
+} elseif ($Profile -eq 'ParserRateDiagnostics') {
     $baselineSource='ebd7825d5ffcd829a8ba8c792b90b4c071daf88f'
     $baselineWindows=14887
     $expectedWindows=14918
@@ -58,6 +58,15 @@ if ($Profile -eq 'Cleanup') {
     $reviewedPredecessors=@($baselineSource,$ExpectedSource)
     $requireExternalLayout=$false
     $runPrefix='M10.4-parser-rate-diagnostics'
+} else {
+    $baselineSource='de2b985c0d4d11074e2bcf5724eb559466621693'
+    $baselineWindows=14918
+    $expectedWindows=14936
+    $expectedNewWindows=18
+    $allowedNewClass='Carthago.Tests.ParserRateEvaluationTests'
+    $reviewedPredecessors=@($baselineSource,$ExpectedSource)
+    $requireExternalLayout=$false
+    $runPrefix='M10.4b-parser-rate-evaluation'
 }
 function Git-Checked {
     param([string]$Directory,[string[]]$Arguments)
