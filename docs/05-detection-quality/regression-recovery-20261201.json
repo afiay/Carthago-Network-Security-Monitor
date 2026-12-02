@@ -17,7 +17,7 @@
     "milestone": "M10.4",
     "sourceSha": "de2b985c0d4d11074e2bcf5724eb559466621693",
     "parentBaselineDocumentationSha": "95370b1f9bf0141218a6a33e29603ea461f66e49",
-    "status": "authored-unexecuted",
+    "status": "owner-reported-pass",
     "changedFiles": [
       "Carthago.Tests/ParserRateDiagnosticsTests.cs",
       "Carthago/Services/ParserObservationWindows.cs",
@@ -39,7 +39,7 @@
       "comparison": "Wilson score bounds with z=1.959963984540054; current lower strictly exceeds pooled baseline upper; experimental descriptive screen, not a significance test",
       "training": "roll on ordinary comparisons; clear baseline after elevated candidate; clear on gaps, invalid accounting, inadequate population or missing attribution; sticky invalid stream"
     },
-    "limitations": "No new compile or test execution. Thresholds chosen for software experimentation, not calibrated; correlated packets invalidate independence assumptions, traffic composition may confound this broad denominator, baseline can be contaminated and does not attest native coverage. No per-protocol eligibility, field false-positive/recall, performance or R536 activation."
+    "limitations": "Raw evidence not independently inspected. Windows-host CLI only. Experimental core-fault share comparison is not calibrated, protocol-specific or trusted rule evidence; no R536 activation."
   },
   "migration": {
     "status": "owner-reported-pass",
@@ -915,10 +915,85 @@
         "indistinguishableRows": 0,
         "status": "owner-reported-pass"
       }
+    },
+    {
+      "id": "M10.4-Windows",
+      "sourceSha": "de2b985c0d4d11074e2bcf5724eb559466621693",
+      "documentationHeadAtExecution": "d4b0883ca96712275b278e23be8cace6c4f3b349",
+      "scope": "full-unfiltered-windows",
+      "status": "owner-reported-pass",
+      "relativeEvidenceDirectory": "M10.4-parser-rate-diagnostics-20261202-104653-79874fde/Windows",
+      "trx": "regression.trx",
+      "counts": {
+        "total": 14918,
+        "passed": 14918,
+        "failed": 0,
+        "skipped": 0
+      },
+      "exitCode": 0,
+      "buildExitCode": 0,
+      "filters": [],
+      "command": "scripts/verify-regression-cleanup.ps1 -Profile ParserRateDiagnostics; suite commands retained externally",
+      "artifactSha256": "CFD4EDB9196935D1A3C0C6DF5DCD9BCDD8AB3439D36524DC1709991950BDF761",
+      "artifactHashIndependentlyVerified": false,
+      "provenance": "owner-console-transcript",
+      "sourceShaAttested": false,
+      "evidenceAdmitted": false,
+      "durationSeconds": {
+        "build": 97.952,
+        "test": 254.932
+      },
+      "warnings": 0,
+      "identities": {
+        "missing": 0,
+        "new": 31,
+        "unexpectedNew": 0,
+        "displayCollisionGroups": 5,
+        "sharedIdentityGroups": 0,
+        "indistinguishableRows": 0,
+        "status": "owner-reported-pass"
+      }
+    },
+    {
+      "id": "M10.4-CLI",
+      "sourceSha": "de2b985c0d4d11074e2bcf5724eb559466621693",
+      "documentationHeadAtExecution": "d4b0883ca96712275b278e23be8cace6c4f3b349",
+      "scope": "full-unfiltered-cli",
+      "status": "owner-reported-pass",
+      "relativeEvidenceDirectory": "M10.4-parser-rate-diagnostics-20261202-104653-79874fde/CLI",
+      "trx": "regression.trx",
+      "counts": {
+        "total": 667,
+        "passed": 667,
+        "failed": 0,
+        "skipped": 0
+      },
+      "exitCode": 0,
+      "buildExitCode": 0,
+      "filters": [],
+      "command": "scripts/verify-regression-cleanup.ps1 -Profile ParserRateDiagnostics; suite commands retained externally",
+      "artifactSha256": "A2470F1D4C2C01A7EF2EE550B12ACD7592795439EA6D8DC1CD616906C9EC1722",
+      "artifactHashIndependentlyVerified": false,
+      "provenance": "owner-console-transcript",
+      "sourceShaAttested": false,
+      "evidenceAdmitted": false,
+      "durationSeconds": {
+        "build": 4.955,
+        "test": 9.719
+      },
+      "warnings": 0,
+      "identities": {
+        "missing": 0,
+        "new": 0,
+        "unexpectedNew": 0,
+        "displayCollisionGroups": 1,
+        "sharedIdentityGroups": 0,
+        "indistinguishableRows": 0,
+        "status": "owner-reported-pass"
+      }
     }
   ],
   "openGates": [
-    "M10.4 full software regression 14918 Windows and 667 CLI; identity and evidence verification",
     "M10.2 follow-on individual protocol inspector attribution, supported eligibility and decoder-specific fault inventory",
     "M10.4 calibration follow-on: comparable per-protocol populations, representative independent benign/fault traces, correlated-observation handling, holdout metrics and thresholds",
     "M10.5 trusted producer evidence and M10.6 R536 integration",
@@ -957,7 +1032,7 @@
   "nextQualification": {
     "milestone": "M10.4",
     "sourceSha": "de2b985c0d4d11074e2bcf5724eb559466621693",
-    "status": "not-executed",
+    "status": "owner-reported-pass",
     "script": "scripts/verify-regression-cleanup.ps1",
     "profile": "ParserRateDiagnostics",
     "baselineSourceSha": "ebd7825d5ffcd829a8ba8c792b90b4c071daf88f",
@@ -973,24 +1048,24 @@
     "buildPolicy": "nonincremental Release warning-as-error builds; full unfiltered no-build tests after successful build; verify prior manifest, identities and new evidence package"
   },
   "fullRegressionBaseline": {
-    "sourceSha": "ebd7825d5ffcd829a8ba8c792b90b4c071daf88f",
-    "documentationHeadAtExecution": "4a4fab49efc7d1a8241a62b559e8c17af83d6a8f",
-    "windows": 14887,
+    "sourceSha": "de2b985c0d4d11074e2bcf5724eb559466621693",
+    "documentationHeadAtExecution": "d4b0883ca96712275b278e23be8cace6c4f3b349",
+    "windows": 14918,
     "cli": 667,
-    "totalExecutedCasesAcrossSuites": 15554,
+    "totalExecutedCasesAcrossSuites": 15585,
     "failed": 0,
     "skipped": 0,
     "warnings": 0,
     "status": "owner-reported-pass",
-    "relativeEvidenceDirectory": "M10.3-parser-observation-windows-20261201-223959-831eefdc",
+    "relativeEvidenceDirectory": "M10.4-parser-rate-diagnostics-20261202-104653-79874fde",
     "integrityManifest": "integrity.csv",
-    "manifestSha256": "51AC6A2DEF1141DD9A3ED3FF132C4FC70B580B45AD852882CA0FF9806A9CFA45",
+    "manifestSha256": "27C62AB4ED01B9897F47F1DC43F21B312C9B2BA4CE81BCFFA02C8B1F07D44140",
     "verifiedFiles": 37,
     "independentlyVerified": false,
-    "windowsPopulation": "14867 previous identities preserved plus 20 ParserObservationWindowsTests",
+    "windowsPopulation": "14887 previous identities preserved plus 31 ParserRateDiagnosticsTests",
     "cliPopulation": "667 unchanged identities",
     "externalLayout": "Not rerun; historical M09 subset acceptance",
-    "limitations": "Raw evidence not independently inspected. Windows-host CLI only. Completion windows do not attest physical packet identity, native coverage, per-protocol eligibility, calibration or R536 activation."
+    "limitations": "Raw evidence not independently inspected. Windows-host CLI only. Experimental core-fault share comparison is not calibrated, protocol-specific or trusted rule evidence; no R536 activation."
   },
   "qualificationIncidents": [
     {
@@ -1071,23 +1146,23 @@
     }
   ],
   "previousFullRegressionBaseline": {
-    "sourceSha": "8e42400d0668855afd39cd83a6814d4667ad1c9a",
-    "documentationHeadAtExecution": "627427c7a21d33704ae22e1462159fad78ce053d",
-    "windows": 14867,
+    "sourceSha": "ebd7825d5ffcd829a8ba8c792b90b4c071daf88f",
+    "documentationHeadAtExecution": "4a4fab49efc7d1a8241a62b559e8c17af83d6a8f",
+    "windows": 14887,
     "cli": 667,
-    "totalExecutedCasesAcrossSuites": 15534,
+    "totalExecutedCasesAcrossSuites": 15554,
     "failed": 0,
     "skipped": 0,
     "warnings": 0,
     "status": "owner-reported-pass",
-    "relativeEvidenceDirectory": "M10.2-core-parser-attribution-20261201-221756-c8b184f9",
+    "relativeEvidenceDirectory": "M10.3-parser-observation-windows-20261201-223959-831eefdc",
     "integrityManifest": "integrity.csv",
-    "manifestSha256": "93FB76136A8A8753D217F5F7405D31E67BAF4816DCFDAB52F83E657A9FB47E9E",
+    "manifestSha256": "51AC6A2DEF1141DD9A3ED3FF132C4FC70B580B45AD852882CA0FF9806A9CFA45",
     "verifiedFiles": 37,
     "independentlyVerified": false,
-    "windowsPopulation": "14842 previous identities preserved plus 25 PortableFrameOutcomeTests",
+    "windowsPopulation": "14867 previous identities preserved plus 20 ParserObservationWindowsTests",
     "cliPopulation": "667 unchanged identities",
     "externalLayout": "Not rerun; historical M09 subset acceptance",
-    "limitations": "Raw evidence not independently inspected. Windows-host CLI only. Core dispositions are diagnostic, not eligible decoder-specific rate evidence; no live capture, restart, throughput or R536 activation qualified."
+    "limitations": "Raw evidence not independently inspected. Windows-host CLI only. Completion windows do not attest physical packet identity, native coverage, per-protocol eligibility, calibration or R536 activation."
   }
 }
