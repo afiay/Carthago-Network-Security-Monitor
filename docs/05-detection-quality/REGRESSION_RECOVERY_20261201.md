@@ -181,6 +181,15 @@ Integrate on existing window rotation (not a per-packet statistical calculation)
 
 Acceptance profile ParserRateDiagnostics requires verified accepted M10.3 manifest and clean detached source, full nonincremental Release warning-as-error Windows 14918 (14887 + 31) and CLI 667, zero failed/skipped, no removed identities, exactly 31 new identities from ParserRateDiagnosticsTests, no CLI changes, verified external evidence manifest. No external-layout rerun because fixture resolution is unchanged. Current source inspection only; Windows compilation and qualification pending. Follow-on before producer activation: qualify individual decoder eligibility/fault semantics, use independent benign and fault-injected representative traces with correlated-observation safeguards, assess false-positive/recall and calibration, and establish producer/session provenance.
 
+### M10.4 — accepted standard-layout regression — 2026-12-02
+
+Owner execution at `de2b985c0d4d11074e2bcf5724eb559466621693`, documentation HEAD `d4b0883ca96712275b278e23be8cace6c4f3b349`: **14918/14918 Windows, 667/667 CLI**, 15585 total cases, zero warnings/errors and zero failed/skipped. Both build/test exits 0. Windows identities missing 0/new 31/unexpected 0; CLI identities missing/new/unexpected 0; zero indistinguishable rows. Evidence `M10.4-parser-rate-diagnostics-20261202-104653-79874fde`, 37 files verified; manifest SHA256 `27C62AB4ED01B9897F47F1DC43F21B312C9B2BA4CE81BCFFA02C8B1F07D44140`.
+
+- Windows: TRX SHA256 `CFD4EDB9196935D1A3C0C6DF5DCD9BCDD8AB3439D36524DC1709991950BDF761`; build 97.952 s, test 254.932 s.
+- CLI: TRX SHA256 `A2470F1D4C2C01A7EF2EE550B12ACD7592795439EA6D8DC1CD616906C9EC1722`; build 4.955 s, test 9.719 s.
+
+External layout not rerun. Raw evidence not independently inspected. Experimental diagnostic software acceptance only; per-protocol eligibility, representative independent calibration, capture completeness, producer provenance and R536 remain open. Prior baseline preserved.
+
 ## Evidence policy (effective now)
 
 - Repository: implementation design/decisions, milestone acceptance ledger, machine-readable metadata and source references; original captures, TRX, logs, sensitive local paths and credentials remain outside version control.
