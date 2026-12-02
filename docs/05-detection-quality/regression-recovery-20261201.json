@@ -14,32 +14,45 @@
     "total": 795
   },
   "currentImplementation": {
-    "milestone": "M10.4",
-    "sourceSha": "de2b985c0d4d11074e2bcf5724eb559466621693",
-    "parentBaselineDocumentationSha": "95370b1f9bf0141218a6a33e29603ea461f66e49",
-    "status": "owner-reported-pass",
+    "milestone": "M10.4b",
+    "sourceSha": "53e50a171245b765c32daa8408d5ee433ead1794",
+    "parentBaselineDocumentationSha": "0d14d89c8f6e1c3525064d5e483c2e83d5ec671b",
+    "status": "authored-unexecuted",
     "changedFiles": [
-      "Carthago.Tests/ParserRateDiagnosticsTests.cs",
-      "Carthago/Services/ParserObservationWindows.cs",
-      "Carthago/Services/ParserRateDiagnostics.cs",
+      "Carthago.Tests/ParserRateEvaluationTests.cs",
+      "Carthago/Services/ParserRateEvaluation.cs",
       "scripts/verify-regression-cleanup.ps1"
     ],
-    "additionalTestCases": 31,
-    "expectedFullWindowsTests": 14918,
+    "additionalTestCases": 18,
+    "expectedFullWindowsTests": 14936,
     "expectedFullCliTests": 667,
     "designDocument": "docs/05-detection-quality/R536_PARSER_TELEMETRY.md",
-    "scope": "Experimental diagnostic caught-core-fault share comparison, bounded prior-window baseline, accounting validation and gap/invalidation handling; no detector authority.",
-    "ratePolicy": {
-      "numerator": "InternalProcessingException + RecordProducedWithApplicationFault",
-      "denominator": "all completed core-attributed observations, including unsupported traffic and header rejections; require complete core attribution for the interval",
-      "minimumObservationsPerWindow": 100,
-      "priorContiguousWindows": 6,
-      "minimumCandidateFaults": 4,
-      "minimumAbsoluteShareIncrease": 0.02,
-      "comparison": "Wilson score bounds with z=1.959963984540054; current lower strictly exceeds pooled baseline upper; experimental descriptive screen, not a significance test",
-      "training": "roll on ordinary comparisons; clear baseline after elevated candidate; clear on gaps, invalid accounting, inadequate population or missing attribution; sticky invalid stream"
+    "scope": "Internal offline labelled evaluation API for the existing experimental broad caught-core-fault screen; fresh engine per independent group, separate development/holdout counts, explicit abstentions and denominator-safe metrics. No runtime path, diagnostic policy, detector authority or trusted evidence change.",
+    "evaluationPolicy": {
+      "maximumCases": 10000,
+      "windowsPerCase": 7,
+      "historyWindows": 6,
+      "candidatesPerIndependentGroup": 1,
+      "identity": "unique case and independence-group IDs across the entire corpus; case-insensitive comparison",
+      "ordering": "strictly increasing nonnegative interval indices; gaps retained and evaluated as abstention",
+      "groundTruth": "externally assigned expected diagnostic elevation or no elevation; not maliciousness",
+      "metrics": [
+        "TP",
+        "FP",
+        "TN",
+        "FN",
+        "abstained positives",
+        "abstained negatives",
+        "coverage",
+        "precision",
+        "end-to-end sensitivity",
+        "compared sensitivity",
+        "conditional false-positive rate",
+        "negative coverage"
+      ],
+      "tuning": "none; evaluates the fixed M10.4 policy"
     },
-    "limitations": "Raw evidence not independently inspected. Windows-host CLI only. Experimental core-fault share comparison is not calibrated, protocol-specific or trusted rule evidence; no R536 activation."
+    "limitations": "No new compile or test execution. Synthetic fixtures validate evaluator behavior only. No representative labelled corpus collected, no external ingestion/export tool, no provenance authentication, no proof of actual independence from group IDs, no threshold fitting or independent field metrics, no protocol-specific denominator or R536 activation."
   },
   "migration": {
     "status": "owner-reported-pass",
@@ -994,8 +1007,9 @@
     }
   ],
   "openGates": [
+    "M10.4b full software regression 14936 Windows and 667 CLI; identity and evidence verification",
     "M10.2 follow-on individual protocol inspector attribution, supported eligibility and decoder-specific fault inventory",
-    "M10.4 calibration follow-on: comparable per-protocol populations, representative independent benign/fault traces, correlated-observation handling, holdout metrics and thresholds",
+    "M10.4 independent labelled corpus capture, ingestion, representative evaluation, correlated-observation handling and threshold selection before holdout",
     "M10.5 trusted producer evidence and M10.6 R536 integration",
     "M10.7 native capture, restart, incident linkage, throughput and independent accuracy",
     "Repository-wide fixture inventory/full external-layout run if needed",
@@ -1004,44 +1018,46 @@
   "exactIdEvidenceAdmissionChanged": false,
   "authorityChanged": false,
   "previousImplementation": {
-    "milestone": "M10.3",
-    "sourceSha": "ebd7825d5ffcd829a8ba8c792b90b4c071daf88f",
-    "parentBaselineDocumentationSha": "bfbff44c8b776fccb9a2362ba491c86128ea37d5",
-    "status": "owner-reported-pass",
-    "changedFiles": [
-      "Carthago.Tests/ParserObservationWindowsTests.cs",
-      "Carthago/Services/NpcapParserDiagnostics.cs",
-      "Carthago/Services/ParserObservationWindows.cs",
-      "scripts/verify-regression-cleanup.ps1"
-    ],
-    "additionalTestCases": 20,
-    "expectedFullWindowsTests": 14887,
-    "expectedFullCliTests": 667,
-    "designDocument": "docs/05-detection-quality/R536_PARSER_TELEMETRY.md",
-    "scope": "Session-owned bounded monotonic completion-time windows, secondary core and incomplete-IP counts, admission sequence and clock consistency. No detector authority.",
-    "windowPolicy": {
-      "durationSeconds": 300,
-      "alignment": "half-open fixed intervals relative to diagnostic owner creation; TimeProvider.GetTimestamp",
-      "retainedIntervals": 2,
-      "identity": "strict owner-assigned completion admission sequence, not physical packet identity",
-      "gapPolicy": "report skipped intervals; do not construct zero populations for skipped intervals",
-      "invalidAdmission": "sticky invalidation and reject further window admissions until new session; legacy counters continue"
-    },
-    "limitations": "Raw evidence not independently inspected. Windows-host CLI only. Completion windows do not attest physical packet identity, native coverage, per-protocol eligibility, calibration or R536 activation."
-  },
-  "nextQualification": {
     "milestone": "M10.4",
     "sourceSha": "de2b985c0d4d11074e2bcf5724eb559466621693",
+    "parentBaselineDocumentationSha": "95370b1f9bf0141218a6a33e29603ea461f66e49",
     "status": "owner-reported-pass",
+    "changedFiles": [
+      "Carthago.Tests/ParserRateDiagnosticsTests.cs",
+      "Carthago/Services/ParserObservationWindows.cs",
+      "Carthago/Services/ParserRateDiagnostics.cs",
+      "scripts/verify-regression-cleanup.ps1"
+    ],
+    "additionalTestCases": 31,
+    "expectedFullWindowsTests": 14918,
+    "expectedFullCliTests": 667,
+    "designDocument": "docs/05-detection-quality/R536_PARSER_TELEMETRY.md",
+    "scope": "Experimental diagnostic caught-core-fault share comparison, bounded prior-window baseline, accounting validation and gap/invalidation handling; no detector authority.",
+    "ratePolicy": {
+      "numerator": "InternalProcessingException + RecordProducedWithApplicationFault",
+      "denominator": "all completed core-attributed observations, including unsupported traffic and header rejections; require complete core attribution for the interval",
+      "minimumObservationsPerWindow": 100,
+      "priorContiguousWindows": 6,
+      "minimumCandidateFaults": 4,
+      "minimumAbsoluteShareIncrease": 0.02,
+      "comparison": "Wilson score bounds with z=1.959963984540054; current lower strictly exceeds pooled baseline upper; experimental descriptive screen, not a significance test",
+      "training": "roll on ordinary comparisons; clear baseline after elevated candidate; clear on gaps, invalid accounting, inadequate population or missing attribution; sticky invalid stream"
+    },
+    "limitations": "Raw evidence not independently inspected. Windows-host CLI only. Experimental core-fault share comparison is not calibrated, protocol-specific or trusted rule evidence; no R536 activation."
+  },
+  "nextQualification": {
+    "milestone": "M10.4b",
+    "sourceSha": "53e50a171245b765c32daa8408d5ee433ead1794",
+    "status": "not-executed",
     "script": "scripts/verify-regression-cleanup.ps1",
-    "profile": "ParserRateDiagnostics",
-    "baselineSourceSha": "ebd7825d5ffcd829a8ba8c792b90b4c071daf88f",
-    "baselineRun": "M10.3-parser-observation-windows-20261201-223959-831eefdc",
-    "baselineManifestSha256": "51AC6A2DEF1141DD9A3ED3FF132C4FC70B580B45AD852882CA0FF9806A9CFA45",
-    "expectedWindows": 14918,
+    "profile": "ParserRateEvaluation",
+    "baselineSourceSha": "de2b985c0d4d11074e2bcf5724eb559466621693",
+    "baselineRun": "M10.4-parser-rate-diagnostics-20261202-104653-79874fde",
+    "baselineManifestSha256": "27C62AB4ED01B9897F47F1DC43F21B312C9B2BA4CE81BCFFA02C8B1F07D44140",
+    "expectedWindows": 14936,
     "expectedCli": 667,
-    "expectedNewWindowsIdentities": 31,
-    "expectedNewWindowsClass": "Carthago.Tests.ParserRateDiagnosticsTests",
+    "expectedNewWindowsIdentities": 18,
+    "expectedNewWindowsClass": "Carthago.Tests.ParserRateEvaluationTests",
     "expectedRemovedWindowsIdentities": 0,
     "expectedCliIdentityChanges": 0,
     "externalLayoutRequired": false,
