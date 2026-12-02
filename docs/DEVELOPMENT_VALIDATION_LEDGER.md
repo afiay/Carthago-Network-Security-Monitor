@@ -1,3 +1,14 @@
+## 2026-12-02 — M10.4 parser rate diagnostics acceptance
+
+### M10.4 — accepted standard-layout regression — 2026-12-02
+
+Owner execution at `de2b985c0d4d11074e2bcf5724eb559466621693`, documentation HEAD `d4b0883ca96712275b278e23be8cace6c4f3b349`: **14918/14918 Windows, 667/667 CLI**, 15585 total cases, zero warnings/errors and zero failed/skipped. Both build/test exits 0. Windows identities missing 0/new 31/unexpected 0; CLI identities missing/new/unexpected 0; zero indistinguishable rows. Evidence `M10.4-parser-rate-diagnostics-20261202-104653-79874fde`, 37 files verified; manifest SHA256 `27C62AB4ED01B9897F47F1DC43F21B312C9B2BA4CE81BCFFA02C8B1F07D44140`.
+
+- Windows: TRX SHA256 `CFD4EDB9196935D1A3C0C6DF5DCD9BCDD8AB3439D36524DC1709991950BDF761`; build 97.952 s, test 254.932 s.
+- CLI: TRX SHA256 `A2470F1D4C2C01A7EF2EE550B12ACD7592795439EA6D8DC1CD616906C9EC1722`; build 4.955 s, test 9.719 s.
+
+External layout not rerun. Raw evidence not independently inspected. Experimental diagnostic software acceptance only; per-protocol eligibility, representative independent calibration, capture completeness, producer provenance and R536 remain open. Prior baseline preserved.
+
 ## 2026-12-01 — M10.4 experimental parser rate diagnostics implementation
 
 Source `de2b985c0d4d11074e2bcf5724eb559466621693` after accepted M10.3 `ebd7825d5ffcd829a8ba8c792b90b4c071daf88f`. Four source/test/runner files; bounded six-window diagnostic comparison, fully attributed broad core population, caught-fault share, accounting and gap gates, sticky invalidation and experimental Wilson-bound screening. 31 new Facts. AUTHORED-UNEXECUTED: clean warning-as-error full regression 14918 Windows and 667 CLI, exact identity preservation plus 31 new cases, verified external evidence. Parameters are not calibrated and no decoder-specific rate, field accuracy or R536 promotion is claimed. [Parser design](05-detection-quality/R536_PARSER_TELEMETRY.md), [recovery report](05-detection-quality/REGRESSION_RECOVERY_20261201.md), [machine receipts](05-detection-quality/regression-recovery-20261201.json).
