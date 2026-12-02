@@ -14,45 +14,38 @@
     "total": 795
   },
   "currentImplementation": {
-    "milestone": "M10.4b",
-    "sourceSha": "53e50a171245b765c32daa8408d5ee433ead1794",
-    "parentBaselineDocumentationSha": "0d14d89c8f6e1c3525064d5e483c2e83d5ec671b",
+    "milestone": "M10.4c",
+    "sourceSha": "6d5f346444e9f69726e817925ced75ca68a1080a",
+    "parentBaselineDocumentationSha": "4e1b0a07675714b78817b32c94e36b192bd9247d",
     "status": "authored-unexecuted",
     "changedFiles": [
       "Carthago.Tests/ParserRateEvaluationTests.cs",
-      "Carthago/Services/ParserRateEvaluation.cs",
+      "Carthago/Services/ParserRateCorpus.cs",
       "scripts/verify-regression-cleanup.ps1"
     ],
-    "additionalTestCases": 18,
-    "expectedFullWindowsTests": 14936,
+    "additionalTestCases": 22,
+    "cumulativeAdditionalTestCases": 40,
+    "expectedFullWindowsTests": 14958,
     "expectedFullCliTests": 667,
     "designDocument": "docs/05-detection-quality/R536_PARSER_TELEMETRY.md",
-    "scope": "Internal offline labelled evaluation API for the existing experimental broad caught-core-fault screen; fresh engine per independent group, separate development/holdout counts, explicit abstentions and denominator-safe metrics. No runtime path, diagnostic policy, detector authority or trusted evidence change.",
-    "evaluationPolicy": {
+    "scope": "Internal offline bounded strict JSON corpus reader, caller-pinned SHA256 byte verification, declared provenance fields and repeated session/trace rejection, deterministic diagnostic metric receipt. Retains M10.4b evaluator unchanged. No runtime or detection authority change.",
+    "corpusPolicy": {
+      "schema": "carthago.parser-rate-corpus.v1",
+      "policy": "M10.4-core-fault-screen-v1",
+      "maximumBytes": 8388608,
       "maximumCases": 10000,
+      "windowDurationSeconds": 300,
       "windowsPerCase": 7,
-      "historyWindows": 6,
-      "candidatesPerIndependentGroup": 1,
-      "identity": "unique case and independence-group IDs across the entire corpus; case-insensitive comparison",
-      "ordering": "strictly increasing nonnegative interval indices; gaps retained and evaluated as abstention",
-      "groundTruth": "externally assigned expected diagnostic elevation or no elevation; not maliciousness",
-      "metrics": [
-        "TP",
-        "FP",
-        "TN",
-        "FN",
-        "abstained positives",
-        "abstained negatives",
-        "coverage",
-        "precision",
-        "end-to-end sensitivity",
-        "compared sensitivity",
-        "conditional false-positive rate",
-        "negative coverage"
+      "origins": [
+        "Synthetic",
+        "ControlledCapture"
       ],
-      "tuning": "none; evaluates the fixed M10.4 policy"
+      "receiptSchema": "carthago.parser-rate-report.v1",
+      "provenanceVerified": false,
+      "calibrationEstablished": false,
+      "detectionAuthority": false
     },
-    "limitations": "No new compile or test execution. Synthetic fixtures validate evaluator behavior only. No representative labelled corpus collected, no external ingestion/export tool, no provenance authentication, no proof of actual independence from group IDs, no threshold fitting or independent field metrics, no protocol-specific denominator or R536 activation."
+    "limitations": "No new compile or test execution. SHA256 pins supplied corpus bytes only; source revision, configuration, trace and label evidence digests are declared metadata, not independently verified. Repeated declared session/trace/group rejection does not establish independence or exclude derived replays. No external operator executable, live export, independently labelled corpus, field measurements, policy fitting, per-protocol eligibility or R536 activation."
   },
   "migration": {
     "status": "owner-reported-pass",
@@ -1007,9 +1000,9 @@
     }
   ],
   "openGates": [
-    "M10.4b full software regression 14936 Windows and 667 CLI; identity and evidence verification",
+    "M10.4b+c cumulative software regression 14958 Windows and 667 CLI; identity and evidence verification",
     "M10.2 follow-on individual protocol inspector attribution, supported eligibility and decoder-specific fault inventory",
-    "M10.4 independent labelled corpus capture, ingestion, representative evaluation, correlated-observation handling and threshold selection before holdout",
+    "M10.4 operator ingestion/export, independent labelled corpus capture, artifact verification, representative evaluation, correlated-observation handling and threshold selection before holdout",
     "M10.5 trusted producer evidence and M10.6 R536 integration",
     "M10.7 native capture, restart, incident linkage, throughput and independent accuracy",
     "Repository-wide fixture inventory/full external-layout run if needed",
@@ -1046,21 +1039,22 @@
     "limitations": "Raw evidence not independently inspected. Windows-host CLI only. Experimental core-fault share comparison is not calibrated, protocol-specific or trusted rule evidence; no R536 activation."
   },
   "nextQualification": {
-    "milestone": "M10.4b",
-    "sourceSha": "53e50a171245b765c32daa8408d5ee433ead1794",
+    "milestone": "M10.4c",
+    "sourceSha": "6d5f346444e9f69726e817925ced75ca68a1080a",
     "status": "not-executed",
     "script": "scripts/verify-regression-cleanup.ps1",
-    "profile": "ParserRateEvaluation",
+    "profile": "ParserRateCorpus",
     "baselineSourceSha": "de2b985c0d4d11074e2bcf5724eb559466621693",
     "baselineRun": "M10.4-parser-rate-diagnostics-20261202-104653-79874fde",
     "baselineManifestSha256": "27C62AB4ED01B9897F47F1DC43F21B312C9B2BA4CE81BCFFA02C8B1F07D44140",
-    "expectedWindows": 14936,
+    "expectedWindows": 14958,
     "expectedCli": 667,
-    "expectedNewWindowsIdentities": 18,
+    "expectedNewWindowsIdentities": 40,
     "expectedNewWindowsClass": "Carthago.Tests.ParserRateEvaluationTests",
     "expectedRemovedWindowsIdentities": 0,
     "expectedCliIdentityChanges": 0,
     "externalLayoutRequired": false,
+    "includesUnqualifiedPredecessor": "53e50a171245b765c32daa8408d5ee433ead1794",
     "buildPolicy": "nonincremental Release warning-as-error builds; full unfiltered no-build tests after successful build; verify prior manifest, identities and new evidence package"
   },
   "fullRegressionBaseline": {
@@ -1180,5 +1174,69 @@
     "cliPopulation": "667 unchanged identities",
     "externalLayout": "Not rerun; historical M09 subset acceptance",
     "limitations": "Raw evidence not independently inspected. Windows-host CLI only. Completion windows do not attest physical packet identity, native coverage, per-protocol eligibility, calibration or R536 activation."
-  }
+  },
+  "supersededUnqualifiedImplementations": [
+    {
+      "implementation": {
+        "milestone": "M10.4b",
+        "sourceSha": "53e50a171245b765c32daa8408d5ee433ead1794",
+        "parentBaselineDocumentationSha": "0d14d89c8f6e1c3525064d5e483c2e83d5ec671b",
+        "status": "authored-unexecuted",
+        "changedFiles": [
+          "Carthago.Tests/ParserRateEvaluationTests.cs",
+          "Carthago/Services/ParserRateEvaluation.cs",
+          "scripts/verify-regression-cleanup.ps1"
+        ],
+        "additionalTestCases": 18,
+        "expectedFullWindowsTests": 14936,
+        "expectedFullCliTests": 667,
+        "designDocument": "docs/05-detection-quality/R536_PARSER_TELEMETRY.md",
+        "scope": "Internal offline labelled evaluation API for the existing experimental broad caught-core-fault screen; fresh engine per independent group, separate development/holdout counts, explicit abstentions and denominator-safe metrics. No runtime path, diagnostic policy, detector authority or trusted evidence change.",
+        "evaluationPolicy": {
+          "maximumCases": 10000,
+          "windowsPerCase": 7,
+          "historyWindows": 6,
+          "candidatesPerIndependentGroup": 1,
+          "identity": "unique case and independence-group IDs across the entire corpus; case-insensitive comparison",
+          "ordering": "strictly increasing nonnegative interval indices; gaps retained and evaluated as abstention",
+          "groundTruth": "externally assigned expected diagnostic elevation or no elevation; not maliciousness",
+          "metrics": [
+            "TP",
+            "FP",
+            "TN",
+            "FN",
+            "abstained positives",
+            "abstained negatives",
+            "coverage",
+            "precision",
+            "end-to-end sensitivity",
+            "compared sensitivity",
+            "conditional false-positive rate",
+            "negative coverage"
+          ],
+          "tuning": "none; evaluates the fixed M10.4 policy"
+        },
+        "limitations": "No new compile or test execution. Synthetic fixtures validate evaluator behavior only. No representative labelled corpus collected, no external ingestion/export tool, no provenance authentication, no proof of actual independence from group IDs, no threshold fitting or independent field metrics, no protocol-specific denominator or R536 activation."
+      },
+      "qualificationPlan": {
+        "milestone": "M10.4b",
+        "sourceSha": "53e50a171245b765c32daa8408d5ee433ead1794",
+        "status": "not-executed",
+        "script": "scripts/verify-regression-cleanup.ps1",
+        "profile": "ParserRateEvaluation",
+        "baselineSourceSha": "de2b985c0d4d11074e2bcf5724eb559466621693",
+        "baselineRun": "M10.4-parser-rate-diagnostics-20261202-104653-79874fde",
+        "baselineManifestSha256": "27C62AB4ED01B9897F47F1DC43F21B312C9B2BA4CE81BCFFA02C8B1F07D44140",
+        "expectedWindows": 14936,
+        "expectedCli": 667,
+        "expectedNewWindowsIdentities": 18,
+        "expectedNewWindowsClass": "Carthago.Tests.ParserRateEvaluationTests",
+        "expectedRemovedWindowsIdentities": 0,
+        "expectedCliIdentityChanges": 0,
+        "externalLayoutRequired": false,
+        "buildPolicy": "nonincremental Release warning-as-error builds; full unfiltered no-build tests after successful build; verify prior manifest, identities and new evidence package"
+      },
+      "disposition": "included in M10.4c cumulative qualification; no execution receipt received"
+    }
+  ]
 }
