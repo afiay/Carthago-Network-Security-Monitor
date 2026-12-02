@@ -1,3 +1,7 @@
+## 2026-12-02 — M10.4b offline parser evaluation implementation
+
+Source `53e50a171245b765c32daa8408d5ee433ead1794` after accepted M10.4 `de2b985c0d4d11074e2bcf5724eb559466621693`. Three source/test/runner files; independent-group-labelled units, separate development and holdout, confusion counts and explicit abstentions, fresh engine per unit. 18 new Facts. AUTHORED-UNEXECUTED: clean warning-as-error full regression 14936 Windows and 667 CLI, exact identity preservation plus 18 new cases, verified external evidence. Internal evaluation API only; no representative corpus, field calibration, threshold fit, decoder-specific evidence or R536 activation. [Parser design and calibration campaign](05-detection-quality/R536_PARSER_TELEMETRY.md), [recovery report](05-detection-quality/REGRESSION_RECOVERY_20261201.md), [machine receipts](05-detection-quality/regression-recovery-20261201.json).
+
 ## 2026-12-02 — M10.4 parser rate diagnostics acceptance
 
 ### M10.4 — accepted standard-layout regression — 2026-12-02
