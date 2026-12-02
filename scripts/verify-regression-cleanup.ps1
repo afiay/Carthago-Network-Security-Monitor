@@ -7,12 +7,15 @@ param(
     [Parameter(Mandatory=$true)][ValidatePattern('^[0-9A-Fa-f]{64}$')][string]$BaselineManifestSHA256,
     [Parameter(Mandatory=$true)][ValidatePattern('^[0-9a-f]{40}$')][string]$ExpectedSource,
     [Parameter(Mandatory=$true)][ValidatePattern('^[0-9a-f]{40}$')][string]$ExpectedDocumentationHead,
-    [ValidateSet('Cleanup','NpcapDiagnostics','CoreParserAttribution','ParserObservationWindows','ParserRateDiagnostics','ParserRateEvaluation','ParserRateCorpus','ParserSharedContracts')][string]$Profile='Cleanup'
+    [ValidateSet('Cleanup','NpcapDiagnostics','CoreParserAttribution','ParserObservationWindows','ParserRateDiagnostics','ParserRateEvaluation','ParserRateCorpus','ParserSharedContracts','PortableParserEngine')][string]$Profile='Cleanup'
 )
 $ErrorActionPreference = 'Stop'
 Set-StrictMode -Version Latest
 $root = Split-Path -Parent $PSScriptRoot
 # Explicit acceptance profiles; do not infer test populations from a candidate.
+$expectedCli=667
+$expectedNewCli=0
+$allowedNewCliClass=''
 if ($Profile -eq 'Cleanup') {
     $baselineSource='aa075946e27c164f3a869638061e43549311ab96'
     $baselineWindows=14824
@@ -67,6 +70,19 @@ if ($Profile -eq 'Cleanup') {
     $reviewedPredecessors=@($baselineSource,$ExpectedSource)
     $requireExternalLayout=$false
     $runPrefix='M10.4b-parser-rate-evaluation'
+} elseif ($Profile -eq 'PortableParserEngine') {
+    # Preserve the accepted M10.4d.1 population; admit only architecture tests.
+    $baselineSource='2b5231ebd85f147bdac700286c7f964f40a1a22a'
+    $baselineWindows=14958
+    $expectedWindows=14958
+    $expectedNewWindows=0
+    $allowedNewClass=''
+    $expectedCli=670
+    $expectedNewCli=3
+    $allowedNewCliClass='Carthago.Cli.Tests.PortableParserDiagnosticArchitectureTests'
+    $reviewedPredecessors=@($baselineSource,$ExpectedSource)
+    $requireExternalLayout=$false
+    $runPrefix='M10.4d.2-portable-engine-regression'
 } elseif ($Profile -eq 'ParserSharedContracts') {
     # Behavior-preserving shared-contract extraction.
     # Preserve the complete accepted M10.4c test inventory.
@@ -365,7 +381,7 @@ try {
     $info=Invoke-DotnetStep $results 'dotnet-info' @('--info')
     if ($info.ExitCode -ne 0) { throw 'Environment capture failed.' }
     $windows=Invoke-Suite -Name Windows -Project 'Carthago.Tests\Carthago.Tests.csproj' -Expected $expectedWindows
-    $cli=Invoke-Suite -Name CLI -Project 'Carthago.Cli.Tests\Carthago.Cli.Tests.csproj' -Expected 667
+    $cli=Invoke-Suite -Name CLI -Project 'Carthago.Cli.Tests\Carthago.Cli.Tests.csproj' -Expected $expectedCli
     $windowsIds=$null;$cliIds=$null;$layoutIds=$null;$layout=$null
     if ($windows.Summary.Status -eq 'PASS') {
         $windowsIds=Compare-Identities $oldWin.Identities $windows.Trx.Identities $windows.Directory $expectedNewWindows $allowedNewClass
@@ -380,7 +396,7 @@ try {
         $layout=Invoke-Suite -Name ExternalLayout -Project 'Carthago.Tests\Carthago.Tests.csproj' -Expected $selected.Count -Extra @('--artifacts-path',$artifacts) -Filter $filter
         if ($layout.Summary.Status -eq 'PASS') { $layoutIds=Compare-Identities $selected $layout.Trx.Identities $layout.Directory 0 }
     }
-    if ($cli.Summary.Status -eq 'PASS') { $cliIds=Compare-Identities $oldCli.Identities $cli.Trx.Identities $cli.Directory 0 }
+    if ($cli.Summary.Status -eq 'PASS') { $cliIds=Compare-Identities $oldCli.Identities $cli.Trx.Identities $cli.Directory $expectedNewCli $allowedNewCliClass }
     $summary=[PSCustomObject]@{Source=$ExpectedSource;Baseline=$baselineSource;DocumentationHead=$ExpectedDocumentationHead;Profile=$Profile;ExternalLayoutRequired=$requireExternalLayout;
         Windows=$windows.Summary;CLI=$cli.Summary;ExternalLayout=$(if ($null -ne $layout) {$layout.Summary} else {$null});
         WindowsIdentities=$windowsIds;CliIdentities=$cliIds;ExternalLayoutIdentities=$layoutIds;

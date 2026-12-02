@@ -76,6 +76,9 @@
     <Compile Include="../Carthago/Engine/Rules/Abstractions/EvidenceBuilder.cs" Link="Engine/Rules/Abstractions/EvidenceBuilder.cs" />
     <Compile Include="../Carthago/Engine/Rules/Abstractions/RuleIdValidator.cs" Link="Engine/Rules/Abstractions/RuleIdValidator.cs" />
     <Compile Include="../Carthago/Engine/Rules/Expansion/WebSignatureRequestEvidence.cs" Link="Engine/Rules/Expansion/WebSignatureRequestEvidence.cs" />
+    <Compile Include="../Carthago/Services/ParserRateDiagnostics.cs" Link="Services/ParserRateDiagnostics.cs" />
+    <Compile Include="../Carthago/Services/ParserRateEvaluation.cs" Link="Services/ParserRateEvaluation.cs" />
+    <Compile Include="../Carthago/Services/ParserRateCorpus.cs" Link="Services/ParserRateCorpus.cs" />
     <!-- Preserve existing internal access while consumers migrate. -->
     <InternalsVisibleTo Include="Carthago" />
     <InternalsVisibleTo Include="Carthago.Cli" />
