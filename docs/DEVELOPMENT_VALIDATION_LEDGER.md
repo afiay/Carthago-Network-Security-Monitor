@@ -1,3 +1,12 @@
+## 2026-12-02 — M10.4c cumulative software acceptance
+
+Owner-executed ParserRateCorpus qualification at `6d5f346444e9f69726e817925ced75ca68a1080a`, documentation HEAD `b32045f6ea2e5630de80a652fac48a0df433a8a7`, previous baseline `de2b985c0d4d11074e2bcf5724eb559466621693`: **14958/14958 Windows, 667/667 CLI**, 15625 total, zero failed/skipped and zero warnings/errors; both builds and test exits 0. Windows identities missing 0/new 40/unexpected 0; CLI missing/new/unexpected 0; zero indistinguishable rows. Baseline digest and TRX identity self-test PASS. Evidence `M10.4c-parser-rate-corpus-20261202-145231-28036e76`, 37 files owner-verified; manifest SHA256 `03345468FF9F5CEBEE9BC772322F949DF73C559094481A9C11736183A8E19CAC`.
+
+- Windows TRX SHA256 `9E7D9B16697A5F75987C4C5F4C6011D2D7582F5AFE4A1A630C9B189F3D388930`; build 93.007 s, test 238.556 s.
+- CLI TRX SHA256 `E0B6D6396C0575821076650457C36B8C3A03EC758960FF277DE75C3D3A472283`; build 4.516 s, test 5.797 s.
+
+Cumulative M10.4b+c software acceptance supersedes the pending state below; no separate M10.4b execution inferred. External layout not rerun. Raw evidence not independently inspected or admitted. R536 remains fail-closed; operator workflow, authenticated provenance, protocol-specific eligibility and independent calibration remain open.
+
 ## 2026-12-02 — M10.4c hash-pinned corpus interchange
 
 Source `6d5f346444e9f69726e817925ced75ca68a1080a` extends authored M10.4b `53e50a171245b765c32daa8408d5ee433ead1794`; accepted baseline remains `de2b985c0d4d11074e2bcf5724eb559466621693`. Three changed files, 22 additional Facts, 40 cumulative new cases. Bounded strict corpus reader with expected SHA256, declared trace/session identity checks and reproducible non-authoritative evaluation receipt. AUTHORED-UNEXECUTED: clean warning-as-error full regression 14958 Windows and 667 CLI, exact identity preservation plus 40 new cases, verified external evidence. No M10.4b receipt received; do not infer separate qualification. No operator executable, authenticated provenance, independent calibration, protocol-specific denominator or R536 activation. [Parser design and interchange contract](05-detection-quality/R536_PARSER_TELEMETRY.md), [recovery report](05-detection-quality/REGRESSION_RECOVERY_20261201.md), [machine receipts](05-detection-quality/regression-recovery-20261201.json).
