@@ -7,7 +7,7 @@ param(
     [Parameter(Mandatory=$true)][ValidatePattern('^[0-9A-Fa-f]{64}$')][string]$BaselineManifestSHA256,
     [Parameter(Mandatory=$true)][ValidatePattern('^[0-9a-f]{40}$')][string]$ExpectedSource,
     [Parameter(Mandatory=$true)][ValidatePattern('^[0-9a-f]{40}$')][string]$ExpectedDocumentationHead,
-    [ValidateSet('Cleanup','NpcapDiagnostics','CoreParserAttribution','ParserObservationWindows','ParserRateDiagnostics','ParserRateEvaluation','ParserRateCorpus')][string]$Profile='Cleanup'
+    [ValidateSet('Cleanup','NpcapDiagnostics','CoreParserAttribution','ParserObservationWindows','ParserRateDiagnostics','ParserRateEvaluation','ParserRateCorpus','ParserSharedContracts')][string]$Profile='Cleanup'
 )
 $ErrorActionPreference = 'Stop'
 Set-StrictMode -Version Latest
@@ -67,6 +67,17 @@ if ($Profile -eq 'Cleanup') {
     $reviewedPredecessors=@($baselineSource,$ExpectedSource)
     $requireExternalLayout=$false
     $runPrefix='M10.4b-parser-rate-evaluation'
+} elseif ($Profile -eq 'ParserSharedContracts') {
+    # Behavior-preserving shared-contract extraction.
+    # Preserve the complete accepted M10.4c test inventory.
+    $baselineSource='6d5f346444e9f69726e817925ced75ca68a1080a'
+    $baselineWindows=14958
+    $expectedWindows=14958
+    $expectedNewWindows=0
+    $allowedNewClass=''
+    $reviewedPredecessors=@($baselineSource,$ExpectedSource)
+    $requireExternalLayout=$false
+    $runPrefix='M10.4d.1-shared-contract-regression'
 } else {
     # M10.4b remains unqualified; qualify both additions against M10.4.
     $baselineSource='de2b985c0d4d11074e2bcf5724eb559466621693'
