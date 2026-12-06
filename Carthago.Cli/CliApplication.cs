@@ -54,6 +54,7 @@ public static class CliApplication
           carthago session inspect <file.csa> [--json]
           carthago pcap inspect <file.pcap|file.pcapng> [--limit N] [--json]
           carthago pcap detect <file.pcap|file.pcapng> --rules R586[,R...] [--limit N] [--json]
+          carthago parser evaluate --corpus PATH --sha256 HASH --output PATH [--json]
           carthago alerts list <file.csa|--live> [--severity LEVEL] [--source-ip IP] [--offset N] [--limit N] [--json]
           carthago alerts show <file.csa|--live> <event-id> [--json]
           carthago alerts list --live [--date YYYY-MM-DD | --since 1h] [--json]
@@ -91,6 +92,18 @@ public static class CliApplication
         try
         {
             token.ThrowIfCancellationRequested();
+            if (command is ["parser", ..])
+            {
+                if (!ParserEvaluateCommand.TryParse(command, out var parserOptions))
+                    return await FailAsync(error, json, UsageError, "invalid_usage",
+                        "Expected parser evaluate --corpus PATH --sha256 HASH --output PATH [--json].");
+                ParserEvaluateCommand.Evaluate(parserOptions!, token);
+                await WriteAsync(output, json, new { schemaVersion = SchemaVersion,
+                    reportWritten = true, provenanceVerified = false,
+                    calibrationEstablished = false, detectionAuthority = false },
+                    "Parser evaluation report written. Provenance, calibration and detection authority not established.");
+                return Success;
+            }
             if (command is ["alerts", "tail", ..])
                 return await TailAsync(command, output, error, json, token, investigationQuery);
             if (command.Length > 0 && (command[0] is "alerts" or "incidents" or "events" or "hosts"))
@@ -224,6 +237,7 @@ public static class CliApplication
                     var capabilities = new[]
                     {
                         new Capability("session.inspect", "available", "Read-only CSA v1 integrity and category summary."),
+                        new Capability("parser.evaluate", "available", "Offline hash-pinned parser corpus evaluation; no provenance, calibration or detection authority."),
                         new Capability("live.status", "unavailable", "Windows opt-in local query; use engine status to check connectivity."),
                         new Capability("live.events", "unavailable", "No live event transport."),
                         new Capability("live.rules", "unavailable", "Windows opt-in catalog query; use rules summary to check connectivity."),

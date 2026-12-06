@@ -15,6 +15,7 @@ public sealed class CliApplicationTests
         var result = await Run("--help");
         Assert.Equal(0, result.Code);
         Assert.Contains("session inspect", result.Out);
+        Assert.Contains("parser evaluate --corpus PATH --sha256 HASH --output PATH", result.Out);
         Assert.Empty(result.Error);
     }
 
@@ -45,7 +46,7 @@ public sealed class CliApplicationTests
         using var doc = JsonDocument.Parse(result.Out);
         Assert.Equal(0, result.Code);
         var capabilities = doc.RootElement.GetProperty("capabilities").EnumerateArray().ToArray();
-        Assert.Equal(new[] { "capture.discovery", "monitor.journal", "monitor.portable-control", "monitor.run", "pcap.detect", "pcap.inspect", "rules.capabilities", "session.inspect" },
+        Assert.Equal(new[] { "capture.discovery", "monitor.journal", "monitor.portable-control", "monitor.run", "parser.evaluate", "pcap.detect", "pcap.inspect", "rules.capabilities", "session.inspect" },
             capabilities.Where(c => c.GetProperty("state").GetString() == "available")
                 .Select(c => c.GetProperty("name").GetString()).OrderBy(n => n, StringComparer.Ordinal).ToArray());
         Assert.Equal("unavailable", capabilities.Single(c => c.GetProperty("name").GetString() == "capture")

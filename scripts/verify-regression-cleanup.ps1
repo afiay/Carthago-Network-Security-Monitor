@@ -7,12 +7,14 @@ param(
     [Parameter(Mandatory=$true)][ValidatePattern('^[0-9A-Fa-f]{64}$')][string]$BaselineManifestSHA256,
     [Parameter(Mandatory=$true)][ValidatePattern('^[0-9a-f]{40}$')][string]$ExpectedSource,
     [Parameter(Mandatory=$true)][ValidatePattern('^[0-9a-f]{40}$')][string]$ExpectedDocumentationHead,
-    [ValidateSet('Cleanup','NpcapDiagnostics','CoreParserAttribution','ParserObservationWindows','ParserRateDiagnostics','ParserRateEvaluation','ParserRateCorpus','ParserSharedContracts','PortableParserEngine')][string]$Profile='Cleanup'
+    [string]$QualificationWorkspace,
+    [ValidateSet('Cleanup','NpcapDiagnostics','CoreParserAttribution','ParserObservationWindows','ParserRateDiagnostics','ParserRateEvaluation','ParserRateCorpus','ParserSharedContracts','PortableParserEngine','ParserCliEvaluation')][string]$Profile='Cleanup'
 )
 $ErrorActionPreference = 'Stop'
 Set-StrictMode -Version Latest
 $root = Split-Path -Parent $PSScriptRoot
 # Explicit acceptance profiles; do not infer test populations from a candidate.
+$baselineCli=667
 $expectedCli=667
 $expectedNewCli=0
 $allowedNewCliClass=''
@@ -70,6 +72,20 @@ if ($Profile -eq 'Cleanup') {
     $reviewedPredecessors=@($baselineSource,$ExpectedSource)
     $requireExternalLayout=$false
     $runPrefix='M10.4b-parser-rate-evaluation'
+} elseif ($Profile -eq 'ParserCliEvaluation') {
+    # Preserve the accepted M10.4d.2 identities; admit only CLI evaluation tests.
+    $baselineSource='a9a582f27772d2539380f005c7f131955d79ed3d'
+    $baselineWindows=14958
+    $expectedWindows=14958
+    $expectedNewWindows=0
+    $allowedNewClass=''
+    $baselineCli=670
+    $expectedCli=680
+    $expectedNewCli=10
+    $allowedNewCliClass='Carthago.Cli.Tests.ParserEvaluateCommandTests'
+    $reviewedPredecessors=@($baselineSource,$ExpectedSource)
+    $requireExternalLayout=$false
+    $runPrefix='M10.4d.3-parser-cli-regression'
 } elseif ($Profile -eq 'PortableParserEngine') {
     # Preserve the accepted M10.4d.1 population; admit only architecture tests.
     $baselineSource='2b5231ebd85f147bdac700286c7f964f40a1a22a'
@@ -320,7 +336,7 @@ if ((Get-Content -LiteralPath "$baseline\source-sha.txt" -Raw).Trim() -cne $base
 $oldWin=Read-Trx "$baseline\Windows\regression.trx"
 $oldCli=Read-Trx "$baseline\CLI\regression.trx"
 Assert-GreenTrx $oldWin $baselineWindows
-Assert-GreenTrx $oldCli 667
+Assert-GreenTrx $oldCli $baselineCli
 Write-Host "Baseline Windows: $($oldWin.Total), display collisions: $($oldWin.DisplayCollisionGroups), indistinguishable rows: $($oldWin.IndistinguishableRows)"
 Write-Host "Baseline CLI: $($oldCli.Total), display collisions: $($oldCli.DisplayCollisionGroups), indistinguishable rows: $($oldCli.IndistinguishableRows)"
 
@@ -332,7 +348,12 @@ Git-Checked $root @('merge-base','--is-ancestor',$baselineSource,$ExpectedSource
 Git-Checked $root @('merge-base','--is-ancestor',$ExpectedSource,$ExpectedDocumentationHead) | Out-Null
 $changed=@(Git-Checked $root @('diff','--name-only',$ExpectedSource,$ExpectedDocumentationHead))
 if ($changed | Where-Object { $_ -notlike 'docs/*' }) { throw 'Non-documentation differences after tested source.' }
-$workspace=(Get-Content -LiteralPath "$baseline\worktree-path.txt" -Raw).Trim()
+$historicalWorkspace=(Get-Content -LiteralPath "$baseline\worktree-path.txt" -Raw).Trim()
+$workspace=$historicalWorkspace
+if (-not [string]::IsNullOrWhiteSpace($QualificationWorkspace)) {
+    $workspace=(Resolve-Path -LiteralPath $QualificationWorkspace -ErrorAction Stop).ProviderPath
+    if ([IO.Path]::GetPathRoot($workspace) -ine 'G:\') { throw 'Explicit qualification workspace must reside on G:.' }
+}
 if (-not (Test-Path -LiteralPath $workspace -PathType Container)) { throw 'Prior qualification worktree missing.' }
 if ((Get-Item -LiteralPath $workspace).FullName -ieq (Get-Item -LiteralPath $root).FullName) { throw 'Refusing to detach development checkout.' }
 if ((Git-Checked $workspace @('rev-parse','--path-format=absolute','--git-common-dir')) -ine (Git-Checked $root @('rev-parse','--path-format=absolute','--git-common-dir'))) { throw 'Worktree belongs to another repository.' }
