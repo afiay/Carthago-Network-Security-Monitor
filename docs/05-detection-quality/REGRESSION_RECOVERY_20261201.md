@@ -234,3 +234,14 @@ Cumulative qualification profile ParserRateCorpus requires verified M10.4 baseli
 4. Dedicated R536 attribution fault injection, typed outcomes, trusted telemetry and bounded rate evidence; then controlled live capture. Manual GUI, clean restart, incident correlation and independent precision/recall still pending.
 
 Documentation-only publication does not re-execute any source or test, certify runtime, or authorize production changes.
+
+## M10.4d.3 - Software qualification closure (2026-12-06)
+
+Owner Windows-native execution at `bae295b5ae3ccce4fbc4001cd2148c83eb72bed2`:
+14958/14958 Windows and 680/680 CLI, zero failures/skips/warnings/errors;
+runner exit 0, exact identities preserved, ten intended new CLI identities.
+Independent local evidence audit: PASS (37 historical + 37 candidate payloads).
+New detached qualification worktree on G:; historical evidence unchanged.
+The canonical [M10.4d.3 closure](../02-architecture/M10.4d.3-OperationalParserCli.md)
+records all evidence pins. This is a new historical entry, not a rewrite of
+previous recovery incidents or acceptance records. No live authority claim.

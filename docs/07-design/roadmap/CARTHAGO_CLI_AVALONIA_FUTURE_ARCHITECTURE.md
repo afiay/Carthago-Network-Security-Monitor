@@ -95,3 +95,12 @@ command execution, testing, or claims of cross-platform runtime support.
   potential future command parsing; not an installed dependency or current CLI.
 - [Microsoft C# naming conventions](https://learn.microsoft.com/en-us/dotnet/csharp/fundamentals/coding-style/identifier-names) —
   preserve existing public contracts and compatible naming.
+
+## M10.4d.3 - Software qualification closure (2026-12-06)
+
+M10.4d.3 offline parser CLI software qualification is complete on Windows;
+15638/15638 cumulative tests passed with no historical identity removed.
+This dated update supersedes earlier pending status for that command only.
+Portable Core reuse is verified in the Windows-native CLI run; Linux execution,
+Avalonia UI integration, production calibration and detection authority remain
+separate gates. See [qualification record](../../02-architecture/M10.4d.3-OperationalParserCli.md).

@@ -407,3 +407,14 @@ pipeline with no measured degradation, not losslessness/accuracy.
 Journal not exercised if no persisted event; external sink delivery
 not assessed. Samples are non-atomic across counters. Tests authored,
 Windows/runtime verification pending.
+
+## M10.4d.3 - Software qualification closure (2026-12-06)
+
+M10.4d.3 operational `parser evaluate` command: software qualification complete
+on Windows (680/680 CLI, 14958/14958 Windows, ten new CLI cases).
+The documented fixed-order command publishes canonical, non-authoritative
+receipts from explicitly supplied, digest-pinned corpora. The independent audit
+passed. This dated entry supersedes earlier pending implementation-status
+statements for M10.4d.3 only. Operational evidence qualification and Linux
+runtime portability remain open; no additional CLI or UI milestone is claimed.
+See [qualification record](../../02-architecture/M10.4d.3-OperationalParserCli.md).

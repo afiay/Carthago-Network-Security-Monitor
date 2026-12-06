@@ -3896,3 +3896,17 @@ Executed: live branch/source/test/ledger inspection and GitHub source publicatio
 and
 `dotnet test .\Carthago.Tests\Carthago.Tests.csproj -c Release --filter "FullyQualifiedName~EnrichmentHealthPresentationTests"`.
 Then inspect page-local layout at widths below 680, exactly 680, 1024–1099, 1100–1439, and 1440+ DIPs, including scrolling, DataGrid access, keyboard navigation, and screen-reader names. Preserve the current observational-only evidence boundary.
+
+## M10.4d.3 - Software qualification closure (2026-12-06)
+
+M10.4d.3: software qualification accepted for the Windows-native offline parser
+CLI scope. Tested source `bae295b5ae3ccce4fbc4001cd2148c83eb72bed2`;
+14958/14958 Windows + 680/680 CLI = 15638/15638, zero removed identities,
+10 admitted CLI cases, zero build warnings/errors, failures/skips, exit 0.
+Candidate manifest `B26E7DFB936641D88F8D9F81B49616CDD60CC92DE372366436EEAE746BBC84B2`.
+Independent local audit receipt SHA256
+`7A47B7BF097BD709D2D3CD033C00E16B034838053ECECF8FC9D3DC01BACCC50B`.
+External worktree recovery preserved the historical evidence; 37+37 payloads
+verified. See [canonical closure](02-architecture/M10.4d.3-OperationalParserCli.md)
+for evidence paths, scope and limitations. No Linux, field effectiveness,
+calibration, provenance authenticity or live detection authority claim.
