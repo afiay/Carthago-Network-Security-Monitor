@@ -8,7 +8,7 @@ param(
     [Parameter(Mandatory=$true)][ValidatePattern('^[0-9a-f]{40}$')][string]$ExpectedSource,
     [Parameter(Mandatory=$true)][ValidatePattern('^[0-9a-f]{40}$')][string]$ExpectedDocumentationHead,
     [string]$QualificationWorkspace,
-    [ValidateSet('Cleanup','NpcapDiagnostics','CoreParserAttribution','ParserObservationWindows','ParserRateDiagnostics','ParserRateEvaluation','ParserRateCorpus','ParserSharedContracts','PortableParserEngine','ParserCliEvaluation')][string]$Profile='Cleanup'
+    [ValidateSet('Cleanup','NpcapDiagnostics','CoreParserAttribution','ParserObservationWindows','ParserRateDiagnostics','ParserRateEvaluation','ParserRateCorpus','ParserSharedContracts','PortableParserEngine','ParserCliEvaluation','ParserCorpusByteAdmission')][string]$Profile='Cleanup'
 )
 $ErrorActionPreference = 'Stop'
 Set-StrictMode -Version Latest
@@ -72,6 +72,20 @@ if ($Profile -eq 'Cleanup') {
     $reviewedPredecessors=@($baselineSource,$ExpectedSource)
     $requireExternalLayout=$false
     $runPrefix='M10.4b-parser-rate-evaluation'
+} elseif ($Profile -eq 'ParserCorpusByteAdmission') {
+    # C1.2 frozen test inventory; retain every M10.4d.3 case.
+    $baselineSource='bae295b5ae3ccce4fbc4001cd2148c83eb72bed2'
+    $baselineWindows=14958
+    $expectedWindows=14958
+    $expectedNewWindows=0
+    $allowedNewClass=''
+    $baselineCli=680
+    $expectedCli=698
+    $expectedNewCli=18
+    $allowedNewCliClass='Carthago.Cli.Tests.ParserCorpusByteAdmissionTests'
+    $reviewedPredecessors=@($baselineSource,$ExpectedSource)
+    $requireExternalLayout=$false
+    $runPrefix='M10.4d.4-C2-byte-admission-regression'
 } elseif ($Profile -eq 'ParserCliEvaluation') {
     # Preserve the accepted M10.4d.2 identities; admit only CLI evaluation tests.
     $baselineSource='a9a582f27772d2539380f005c7f131955d79ed3d'

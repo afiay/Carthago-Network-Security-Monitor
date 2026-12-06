@@ -1,0 +1,178 @@
+{
+  "status": "ProposedC1_1",
+  "baseline": {
+    "windows": 14958,
+    "cli": 680,
+    "total": 15638
+  },
+  "profileProposed": "ParserCorpusByteAdmission",
+  "suite": "CLI",
+  "class": "Carthago.Cli.Tests.ParserCorpusByteAdmissionTests",
+  "newFacts": [
+    {
+      "method": "PinnedManifestBindsExactCorpusBytes",
+      "requirements": [
+        "ADM-01"
+      ]
+    },
+    {
+      "method": "MissingOrWrongManifestPinRejects",
+      "requirements": [
+        "ADM-02"
+      ]
+    },
+    {
+      "method": "CaseMappingsMustBeExactAndUnique",
+      "requirements": [
+        "ADM-03"
+      ]
+    },
+    {
+      "method": "StrictJsonRejectsAmbiguousOrUnknownFields",
+      "requirements": [
+        "ADM-04"
+      ]
+    },
+    {
+      "method": "ResourceLimitsRejectWithoutUnboundedReads",
+      "requirements": [
+        "ADM-05"
+      ]
+    },
+    {
+      "method": "UnsafePathsAndReparsePointsReject",
+      "requirements": [
+        "ADM-06"
+      ]
+    },
+    {
+      "method": "ArtifactRoleLengthDigestAndCoverageMustMatch",
+      "requirements": [
+        "ADM-07"
+      ]
+    },
+    {
+      "method": "SourceRevisionMustBeExternallyAllowedAndMatchCorpus",
+      "requirements": [
+        "ADM-08"
+      ]
+    },
+    {
+      "method": "MutationOrReopenCannotPromoteByteReceiptToEvaluation",
+      "requirements": [
+        "ADM-09"
+      ]
+    },
+    {
+      "method": "DuplicateDeclaredLineageAndCrossPartitionGroupReject",
+      "requirements": [
+        "ADM-10"
+      ]
+    },
+    {
+      "method": "SharedConfigurationAndLabelEvidenceAreAllowed",
+      "requirements": [
+        "ADM-11"
+      ]
+    },
+    {
+      "method": "DeclaredLabelsCannotGrantReview",
+      "requirements": [
+        "ADM-12",
+        "ADM-13"
+      ]
+    },
+    {
+      "method": "SyntheticWitnessCannotGrantAuthority",
+      "requirements": [
+        "ADM-17"
+      ]
+    },
+    {
+      "method": "PrivatePayloadAndPathsAreNotLogged",
+      "requirements": [
+        "ADM-19"
+      ]
+    },
+    {
+      "method": "MissingEvidenceIsBlockedNotQualified",
+      "requirements": [
+        "ADM-20"
+      ]
+    },
+    {
+      "method": "ExistingEvaluatorContractRemainsUnchanged",
+      "requirements": [
+        "ADM-16"
+      ]
+    },
+    {
+      "method": "CancellationAndFailurePublishNoSuccessReceipt",
+      "requirements": [
+        "ADM-18"
+      ]
+    },
+    {
+      "method": "ReceiptIsExclusiveAndNonAuthoritative",
+      "requirements": [
+        "ADM-18"
+      ]
+    }
+  ],
+  "expectedC2": {
+    "windows": 14958,
+    "cli": 698,
+    "total": 15656,
+    "removed": 0,
+    "newCli": 18
+  },
+  "laterWitnesses": [
+    {
+      "phase": "D1",
+      "method": "SevenClosedWindowsBindToOriginalCompletionStream",
+      "requirements": [
+        "ADM-15",
+        "ADM-08",
+        "ADM-10"
+      ]
+    },
+    {
+      "phase": "D1",
+      "method": "MissingRotationAndInvalidClockRemainExplicit",
+      "requirements": [
+        "ADM-15"
+      ]
+    },
+    {
+      "phase": "D2",
+      "method": "IndependentReviewTrustRejectsUnknownOrRevokedReviewer",
+      "requirements": [
+        "ADM-12",
+        "ADM-13"
+      ]
+    },
+    {
+      "phase": "D2",
+      "method": "FrozenPartitionAndPolicyRejectMutation",
+      "requirements": [
+        "ADM-14"
+      ]
+    },
+    {
+      "phase": "D2",
+      "method": "SharedOriginalLineageCannotCrossPartitions",
+      "requirements": [
+        "ADM-10"
+      ]
+    },
+    {
+      "phase": "E",
+      "method": "LegacyHoldoutBlobsAndRegressionIdentitiesRemainUnchanged",
+      "requirements": [
+        "ADM-21",
+        "ADM-22"
+      ]
+    }
+  ],
+  "laterWitnessesAreNotIncludedInC2Count": true
+}
