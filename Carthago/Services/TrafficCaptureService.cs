@@ -49,6 +49,15 @@ namespace Carthago.Services
         private ILiveDevice? _device;
         private CaptureInterfaceContext? _pcapInterfaceContext;
         private NpcapParserDiagnostics? _npcapParserDiagnostics;
+        private NpcapCallbackSession? _npcapCallbacks;
+        private PacketArrivalEventHandler? _npcapPacketHandler;
+        // On unconfirmed drain, keep the old source and token alive and never reuse it.
+        private (ILiveDevice Device, CancellationTokenSource? Run)? _quarantinedNpcap;
+        private NpcapCallbackSnapshot? _lastNpcapCallbackStop;
+        internal NpcapCallbackSnapshot? LastNpcapCallbackStop
+        {
+            get { lock (_lifecycleLock) return _lastNpcapCallbackStop; }
+        }
         private ICaptureSource? _captureSource;
         private CancellationTokenSource? _runCts;
         private DnsConnectionEnrichment? _dnsConnections;
@@ -230,6 +239,10 @@ namespace Carthago.Services
             _uiChannel.Writer.TryComplete();
             _enrichmentChannel.Writer.TryComplete();
 
+            // A quarantined native callback may still use shared service resources.
+            // Retain them until process exit rather than disposing under the callback.
+            if (_quarantinedNpcap is not null) return;
+
             // Dispose shared resources only after workers have released them.
             // Do not synchronously wait for the UI reader: it may be awaiting
             // Dispatcher.InvokeAsync on the very thread calling Dispose().
@@ -263,10 +276,12 @@ namespace Carthago.Services
 
         private bool StopCurrentCaptureCore()
         {
-            if (_captureCleanupFailed) return false;
+            if (_captureCleanupFailed || _quarantinedNpcap is not null) return false;
             bool cleanupOk = true;
             CancellationTokenSource? run;
             ILiveDevice? device;
+            NpcapCallbackSession? callbacks;
+            PacketArrivalEventHandler? packetHandler;
             ICaptureSource? source;
             Channel<TrafficRecord>? etwChannel;
             ObservedAssetRegistry? finalAssets;
@@ -281,6 +296,11 @@ namespace Carthago.Services
                 _tlsConnections = null;
                 _activeLanHost = null;
                 device = _device;
+                callbacks = _npcapCallbacks;
+                packetHandler = _npcapPacketHandler;
+                callbacks?.CloseAdmission();
+                _npcapCallbacks = null;
+                _npcapPacketHandler = null;
                 _device = null;
                 _pcapInterfaceContext = null;
                 _npcapParserDiagnostics = null;
@@ -292,11 +312,34 @@ namespace Carthago.Services
 
             try { run?.Cancel(); } catch (Exception ex) { cleanupOk = false; Log(ex); }
 
+            bool retainRun = false;
             if (device != null)
             {
-                try { device.OnPacketArrival -= OnPacketArrival; } catch (Exception ex) { cleanupOk = false; Log(ex); }
-                try { if (device.Started) device.StopCapture(); } catch (Exception ex) { cleanupOk = false; Log(ex); }
-                try { device.Close(); } catch (Exception ex) { cleanupOk = false; Log(ex); }
+                // Admission closed under lifecycle lock; wait outside that lock.
+                // A headless subscriber may reenter stop, so the drain is bounded.
+                // Do not call native stop/close while an admitted callback may
+                // still own a packet span or be waiting on the transition gate.
+                bool drained = false;
+                if (callbacks is not null && packetHandler is not null)
+                {
+                    try { drained = callbacks.WaitForDrain(NpcapCallbackSession.DrainBudget); }
+                    catch (Exception ex) { Log(ex); }
+                }
+                if (!drained)
+                {
+                    cleanupOk = false;
+                    retainRun = true;
+                    _quarantinedNpcap = (device, run);
+                    // Keep the closed subscription attached; callbacks are rejected.
+                }
+                else
+                {
+                    try { device.OnPacketArrival -= packetHandler!; } catch (Exception ex) { cleanupOk = false; Log(ex); }
+                    try { if (device.Started) device.StopCapture(); } catch (Exception ex) { cleanupOk = false; Log(ex); }
+                    try { device.Close(); } catch (Exception ex) { cleanupOk = false; Log(ex); }
+                }
+                callbacks?.ReportNativeCleanup(cleanupOk);
+                lock (_lifecycleLock) _lastNpcapCallbackStop = callbacks?.Snapshot();
             }
 
             if (source != null)
@@ -307,8 +350,9 @@ namespace Carthago.Services
             }
 
             etwChannel?.Writer.TryComplete();
-            run?.Dispose();
-            // Native sources have stopped before another process may reserve capture.
+            if (!retainRun) run?.Dispose();
+            // Preserve the legacy cleanup-result reservation policy. A successful
+            // cleanup return is not independently proven native-source termination.
             var reservation = _captureReservation;
             _captureReservation = null;
             if (cleanupOk) reservation?.Dispose();
@@ -581,15 +625,20 @@ namespace Carthago.Services
         {
             if (device == null) throw new ArgumentNullException(nameof(device));
             var interfaceContext = CaptureInterfaceEnrichment.Resolve(device.Name, device.Description);
+            PacketArrivalEventHandler handler;
             lock (_lifecycleLock)
             {
+                var callbacks = new NpcapCallbackSession(_observedAssets.SessionId);
+                handler = (sender, packet) => OnPacketArrival(callbacks, sender, packet);
                 _device = device;
                 _pcapInterfaceContext = interfaceContext;
                 _npcapParserDiagnostics = new NpcapParserDiagnostics(_observedAssets.SessionId);
+                _npcapCallbacks = callbacks;
+                _npcapPacketHandler = handler;
             }
 
             // The shared stop path owns cleanup even on partial startup.
-            device.OnPacketArrival += OnPacketArrival;
+            device.OnPacketArrival += handler;
             device.Open();
 
             if (!string.IsNullOrWhiteSpace(captureFilter))
@@ -623,7 +672,7 @@ namespace Carthago.Services
         }
 
         // ---- Capture pipelines ----------------------------------------
-        private void OnPacketArrival(object sender, PacketCapture packet)
+        private void OnPacketArrival(NpcapCallbackSession callbacks, object sender, PacketCapture packet)
         {
             CancellationToken token;
             CaptureInterfaceContext? interfaceContext;
@@ -634,7 +683,9 @@ namespace Carthago.Services
                     _device is null || _npcapParserDiagnostics is null)
                     return;
                 if (sender is ILiveDevice senderDevice && !ReferenceEquals(senderDevice, _device))
-                    return; // ignore a late callback from a previous capture device
+                    return;
+                if (!callbacks.TryEnterCurrent(_npcapCallbacks))
+                    return; // old subscription, including reuse of the same device object
                 token = _runCts.Token;
                 interfaceContext = _pcapInterfaceContext;
                 // A late completion retains its original diagnostics owner.
@@ -642,33 +693,37 @@ namespace Carthago.Services
                 diagnostics = _npcapParserDiagnostics;
             }
 
-            Interlocked.Increment(ref _packetsCaptured);
-            Interlocked.Exchange(ref _lastCapturedTicks, DateTime.UtcNow.Ticks);
-            // Exactly one coarse outcome for each completed adapter observation.
-            // Only exceptions retain the historical lifetime parse-error count.
-            var outcome = _packetHandler.ObservePacket(packet);
-            diagnostics.RecordObservation(outcome);
-            if (outcome.Error is { } error)
-            {
-                Interlocked.Increment(ref _packetsParseErrors);
-                Log(error);
-                return;
-            }
-
-            var record = outcome.Record;
-            if (record is null) return;
-            Interlocked.Increment(ref _packetsParsedOk);
             try
             {
-                CaptureInterfaceEnrichment.Apply(record, interfaceContext ?? CaptureInterfaceContext.UnknownNpcap);
-                PublishRecord(record, token);
+                Interlocked.Increment(ref _packetsCaptured);
+                Interlocked.Exchange(ref _lastCapturedTicks, DateTime.UtcNow.Ticks);
+                // Exactly one coarse outcome for each completed adapter observation.
+                // Only exceptions retain the historical lifetime parse-error count.
+                var outcome = _packetHandler.ObservePacket(packet);
+                diagnostics.RecordObservation(outcome);
+                if (outcome.Error is { } error)
+                {
+                    Interlocked.Increment(ref _packetsParseErrors);
+                    Log(error);
+                    return;
+                }
+
+                var record = outcome.Record;
+                if (record is null) return;
+                Interlocked.Increment(ref _packetsParsedOk);
+                try
+                {
+                    CaptureInterfaceEnrichment.Apply(record, interfaceContext ?? CaptureInterfaceContext.UnknownNpcap);
+                    PublishRecord(record, token);
+                }
+                catch (Exception ex)
+                {
+                    Interlocked.Increment(ref _npcapPostParseErrors);
+                    diagnostics.RecordPostParseException();
+                    Log(ex);
+                }
             }
-            catch (Exception ex)
-            {
-                Interlocked.Increment(ref _npcapPostParseErrors);
-                diagnostics.RecordPostParseException();
-                Log(ex);
-            }
+            finally { callbacks.Release(); }
         }
 
         private async Task EtwReaderLoop(ChannelReader<TrafficRecord> reader, CancellationToken token)

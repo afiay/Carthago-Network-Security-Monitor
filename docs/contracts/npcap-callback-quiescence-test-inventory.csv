@@ -1,0 +1,23 @@
+Requirement,Class,Method,Scope,Expected
+C2-R01: Session identity,Carthago.Tests.NpcapCallbackSessionTests,EmptyIdentityRejected,Synthetic Windows,Passed
+C2-R02: Active versus quiescent,Carthago.Tests.NpcapCallbackSessionTests,ActiveEmptyIsNotQuiescent,Synthetic Windows,Passed
+C2-R03: Idempotent close; admission closed,Carthago.Tests.NpcapCallbackSessionTests,ClosureIsIdempotentAndRejectsLateAdmission,Synthetic Windows,Passed
+C2-R04: Subscription identity isolation,Carthago.Tests.NpcapCallbackSessionTests,PriorSubscriptionCannotEnterReplacementEvenWithSameSessionIdentity,Synthetic Windows,Passed
+C2-R05: Exact in-flight accounting,Carthago.Tests.NpcapCallbackSessionTests,InFlightCountsRemainDistinctAfterClosure,Synthetic Windows,Passed
+C2-R06: Exception release,Carthago.Tests.NpcapCallbackSessionTests,ExceptionPathReleasesInFinally,Synthetic Windows,Passed
+C2-R07: Bounded timeout; sticky invalidation,Carthago.Tests.NpcapCallbackSessionTests,DrainTimeoutIsStickyEvenAfterLateRelease,Synthetic Windows,Passed
+C2-R08: Invalid transition,Carthago.Tests.NpcapCallbackSessionTests,DrainBeforeClosureFailsClosed,Synthetic Windows,Passed
+C2-R09: Wait budget bounds,Carthago.Tests.NpcapCallbackSessionTests,DrainBudgetRejectsUnboundedAndNegativeWaits,Synthetic Windows,Passed
+C2-R10: Unbalanced release,Carthago.Tests.NpcapCallbackSessionTests,UnbalancedReleaseInvalidatesWithoutNegativeCount,Synthetic Windows,Passed
+C2-R11: Native success is unverified,Carthago.Tests.NpcapCallbackSessionTests,SuccessfulNativeCleanupDoesNotEstablishTermination,Synthetic Windows,Passed
+C2-R12: Cleanup failure sticky,Carthago.Tests.NpcapCallbackSessionTests,CleanupFailureCannotBeClearedBySuccessfulReport,Synthetic Windows,Passed
+C2-R13: Premature native report rejected,Carthago.Tests.NpcapCallbackSessionTests,PrematureNativeCleanupReportFailsClosed,Synthetic Windows,Passed
+C2-R14: No production proof minting,Carthago.Tests.NpcapCallbackSessionTests,ProductionGateCannotMintSyntheticTermination,Synthetic Windows,Passed
+C2-R15: Producer completion required,Carthago.Tests.NpcapCallbackSessionTests,QuiescenceWithoutProducerCompletionIsInsufficient,Synthetic Windows,Passed
+C2-R16: Faulted source rejection,Carthago.Tests.NpcapCallbackSessionTests,FaultedSyntheticProducerCannotAuthorizeFinalization,Synthetic Windows,Passed
+C2-R17: Controlled producer join; canonical integration; no finalization,Carthago.Tests.NpcapCallbackSessionTests,JoinedSyntheticProducerAndCanonicalOwnerEstablishEligibilityOnly,Synthetic Windows,Passed
+C2-R18: Contradictory late callback,Carthago.Tests.NpcapCallbackSessionTests,LateArrivalAfterSyntheticProofRevokesEligibility,Synthetic Windows,Passed
+C2-R19: Concurrent accounting and closed admission,Carthago.Tests.NpcapCallbackSessionTests,ConcurrentAdmissionAndClosureReconcileExactly,Synthetic Windows,Passed
+C2-R20: Counter exhaustion without wrap,Carthago.Tests.NpcapCallbackSessionTests,CounterExhaustionFailsWithoutWrap,Synthetic Windows,Passed
+C2-R21: Cancelled producer rejection,Carthago.Tests.NpcapCallbackSessionTests,CancelledSyntheticProducerCannotAuthorizeFinalization,Synthetic Windows,Passed
+C2-R22: Concurrent drain waiters,Carthago.Tests.NpcapCallbackSessionTests,ConcurrentDrainWaitersShareOneClosedBoundary,Synthetic Windows,Passed
