@@ -1,0 +1,16 @@
+id,fully_qualified_test,oracle
+D1C1-01,Carthago.Cli.Tests.ParserProvenancePersistenceTests.DeterministicEncoding,Equal bytes for independent equal synthetic states
+D1C1-02,Carthago.Cli.Tests.ParserProvenancePersistenceTests.SchemaAndAuthority,"Schema, state and explicit false authority"
+D1C1-03,Carthago.Cli.Tests.ParserProvenancePersistenceTests.GapsAndPartialWindowPreserved,"Gap count, single closed interval, active partial interval, operation count"
+D1C1-04,Carthago.Cli.Tests.ParserProvenancePersistenceTests.RejectRecordingSnapshot,Recording state rejected
+D1C1-05,Carthago.Cli.Tests.ParserProvenancePersistenceTests.RejectInvalidatedSnapshot,Invalidated state rejected
+D1C1-06,Carthago.Cli.Tests.ParserProvenancePersistenceTests.RejectAlteredSequence,Altered sequence rejected
+D1C1-07,Carthago.Cli.Tests.ParserProvenancePersistenceTests.RejectAlteredGapCount,Altered skipped count rejected
+D1C1-08,Carthago.Cli.Tests.ParserProvenancePersistenceTests.RejectMissingOperations,Missing operation stream rejected
+D1C1-09,Carthago.Cli.Tests.ParserProvenancePersistenceTests.RejectFalseQuiescence,Unequal callback counts rejected
+D1C1-10,Carthago.Cli.Tests.ParserProvenancePersistenceTests.WrittenReceiptMatchesBytes,Receipt hash/length equals file; exact canonical bytes; no temporary remainder
+D1C1-11,Carthago.Cli.Tests.ParserProvenancePersistenceTests.ExistingDestinationNeverOverwritten,Preexisting destination bytes preserved; failure receipt
+D1C1-12,Carthago.Cli.Tests.ParserProvenancePersistenceTests.MissingDirectoryFailsWithoutCreatingIt,Missing parent remains absent; failure receipt
+D1C1-13,Carthago.Cli.Tests.ParserProvenancePersistenceTests.InvalidEvidenceNeverWrites,No file or digest and instance spent
+D1C1-14,Carthago.Cli.Tests.ParserProvenancePersistenceTests.OneShotAdmissionAndStickyFailure,Second and later submissions refused; no replacement
+D1C1-15,Carthago.Cli.Tests.ParserProvenancePersistenceTests.RelativeDestinationRejected,Relative destination rejected before submission

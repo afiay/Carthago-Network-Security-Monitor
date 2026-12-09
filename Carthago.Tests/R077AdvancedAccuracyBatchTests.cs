@@ -41,7 +41,7 @@ public sealed class R077AdvancedAccuracyBatchTests
     {
         using var cancel=new CancellationTokenSource();cancel.Cancel();
         await Assert.ThrowsAnyAsync<OperationCanceledException>(async()=>await _rule.EvaluateAsync(NetworkBatch076080Context.Event(1,"DCE/RPC","SVCCTL",135),cancel.Token));
-        var future=NetworkBatch076080Context.Event(1500,"DCE/RPC","SVCCTL",135);
+        var future=NetworkBatch076080Context.Event(checked((int)Math.Ceiling((DateTime.UtcNow.AddMinutes(5) - NetworkBatch076080Context.Origin).TotalSeconds)),"DCE/RPC","SVCCTL",135);
         Assert.False((await _rule.EvaluateAsync(future)).Matched);
         Assert.False(await Seen(2));
         var hit=await _rule.EvaluateAsync(NetworkBatch076080Context.Event(3,"DCE/RPC","SVCCTL",135,info:"session-token-77"));
