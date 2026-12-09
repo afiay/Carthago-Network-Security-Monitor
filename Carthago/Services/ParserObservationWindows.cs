@@ -19,6 +19,9 @@ public sealed record ParserObservationWindowSnapshot(Guid SessionId, TimeSpan Du
 // Constant storage: active counters plus one immutable closed interval.
 // Sequence identity refers to completion admission, not physical packets.
 // No packet bytes, record references, exception text or per-packet history.
+internal readonly record struct ParserSyntheticProvenanceOptions(string ConfigurationSha256,
+    int MaxOperations, int MaxClosedWindows);
+
 internal sealed class ParserObservationWindows
 {
     private readonly Guid _session;
@@ -26,6 +29,8 @@ internal sealed class ParserObservationWindows
     private readonly TimeSpan _duration;
     private readonly decimal _intervalTicks;
     private readonly long _origin;
+    private readonly long _frequency;
+    private readonly ParserCompletionProvenance? _syntheticProvenance;
     private long _lastTimestamp, _index, _lastSequence, _skipped, _rejected;
     private long _total, _withoutCore, _incomplete;
     private bool _consistent = true;
@@ -35,6 +40,10 @@ internal sealed class ParserObservationWindows
     private readonly ParserRateDiagnostics _rate = new();
 
     internal ParserObservationWindows(Guid session, TimeSpan duration, TimeProvider clock)
+        : this(session, duration, clock, null) { }
+
+    internal ParserObservationWindows(Guid session, TimeSpan duration, TimeProvider clock,
+        ParserSyntheticProvenanceOptions? synthetic)
     {
         if (session == Guid.Empty) throw new ArgumentException("Session required.", nameof(session));
         if (duration < TimeSpan.FromSeconds(1) || duration > TimeSpan.FromHours(1))
@@ -43,9 +52,48 @@ internal sealed class ParserObservationWindows
         if (_clock.TimestampFrequency <= 0) throw new ArgumentException("Invalid clock frequency.", nameof(clock));
         _session = session;
         _duration = duration;
-        _intervalTicks = (decimal)duration.Ticks / TimeSpan.TicksPerSecond * _clock.TimestampFrequency;
+        _frequency = _clock.TimestampFrequency;
+        _intervalTicks = (decimal)duration.Ticks / TimeSpan.TicksPerSecond * _frequency;
         _origin = _lastTimestamp = _clock.GetTimestamp();
+        if (synthetic is { } options)
+        {
+            var config = new ParserProvenanceConfig(session, _origin, _frequency, duration.Ticks,
+                options.ConfigurationSha256, options.MaxOperations, options.MaxClosedWindows);
+            if (!ParserCompletionProvenance.TryCreate(config, out var value, out _))
+                throw new ArgumentException("Invalid synthetic provenance configuration.", nameof(synthetic));
+            _syntheticProvenance = value;
+        }
     }
+
+    // Called only under the existing single-owner serialization boundary.
+    // Compare the standalone exact arithmetic to the actual canonical index before admission.
+    private bool SyntheticIndexMatches()
+    {
+        Int128 index = ((Int128)_lastTimestamp - _origin) * TimeSpan.TicksPerSecond /
+            ((Int128)_duration.Ticks * _frequency);
+        return index == _index;
+    }
+
+    private void RejectSynthetic()
+        => _syntheticProvenance?.Invalidate(ParserProvenanceReason.ExplicitFailure);
+
+    private void MirrorSyntheticCompletion(long sequence, NpcapParseOutcomeKind adapter,
+        PortableFrameOutcomeKind? core, bool incompleteIp)
+    {
+        if (_syntheticProvenance is not { } provenance) return;
+        if (!SyntheticIndexMatches()) { RejectSynthetic(); return; }
+        provenance.Record(new(_session, sequence, _lastTimestamp, adapter, core, incompleteIp));
+    }
+
+    private void MirrorSyntheticAdvance()
+    {
+        if (_syntheticProvenance is not { } provenance) return;
+        if (!SyntheticIndexMatches()) { RejectSynthetic(); return; }
+        provenance.Advance(_session, _lastTimestamp);
+    }
+
+    // Pure inspection: no additional time sample, rotation, or successful finalization.
+    internal ParserProvenanceSnapshot? ReadSyntheticProvenance() => _syntheticProvenance?.Snapshot();
 
     private bool Advance()
     {
@@ -97,6 +145,7 @@ internal sealed class ParserObservationWindows
             // stream after rejected admission or a clock regression.
             _consistent = false;
             if (_rejected < long.MaxValue) _rejected++;
+            RejectSynthetic();
             return false;
         }
 
@@ -106,6 +155,7 @@ internal sealed class ParserObservationWindows
         if (core is { } kind) _core[(int)kind]++;
         else _withoutCore++;
         if (incompleteIp) _incomplete++;
+        MirrorSyntheticCompletion(sequence, adapter, core, incompleteIp);
         return true;
     }
 
@@ -127,7 +177,8 @@ internal sealed class ParserObservationWindows
 
     internal ParserObservationWindowSnapshot Snapshot()
     {
-        Advance();
+        if (Advance()) MirrorSyntheticAdvance();
+        else RejectSynthetic();
         if (!_consistent) _rate.Invalidate();
         return new(_session, _duration, CopyInterval(false), _latestClosed,
             _lastSequence, _skipped, _rejected, _consistent)

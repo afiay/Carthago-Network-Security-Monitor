@@ -112,11 +112,29 @@ namespace Carthago.Services
         private readonly Dictionary<PortableFrameOutcomeKind, long> _core = new();
 
         internal NpcapParserDiagnostics(Guid sessionId, TimeProvider? clock = null)
+            : this(sessionId, clock, null) { }
+
+        private NpcapParserDiagnostics(Guid sessionId, TimeProvider? clock,
+            ParserSyntheticProvenanceOptions? synthetic)
         {
             if (sessionId == Guid.Empty)
                 throw new ArgumentException("Capture session identity is required.", nameof(sessionId));
             _sessionId = sessionId;
-            _windows = new ParserObservationWindows(sessionId, TimeSpan.FromMinutes(5), clock ?? TimeProvider.System);
+            _windows = new ParserObservationWindows(sessionId, TimeSpan.FromMinutes(5), clock ?? TimeProvider.System, synthetic);
+        }
+
+        // Synthetic fixture entry only. Production constructors remain disabled by default;
+        // no capture-service configuration, stop, reconfiguration or writer is wired here.
+        internal static NpcapParserDiagnostics CreateSyntheticProvenance(Guid sessionId, TimeProvider clock,
+            ParserSyntheticProvenanceOptions options)
+        {
+            ArgumentNullException.ThrowIfNull(clock);
+            return new(sessionId, clock, options);
+        }
+
+        internal ParserProvenanceSnapshot? ReadSyntheticProvenance()
+        {
+            lock (_gate) return _windows.ReadSyntheticProvenance();
         }
 
         internal void Record(NpcapParseOutcomeKind kind)
