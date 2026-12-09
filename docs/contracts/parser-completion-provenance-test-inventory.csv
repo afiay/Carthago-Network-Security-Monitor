@@ -1,0 +1,31 @@
+id,native_method,platform,fixture,expected,status
+D1-T01,Carthago.Cli.Tests.ParserCompletionProvenanceTests.CreateValid,CLI net8.0 on Windows,Valid explicit configuration,Recording; empty prefix and index zero,NOT RUN / PROPOSED
+D1-T02,Carthago.Cli.Tests.ParserCompletionProvenanceTests.RejectEmptySession,CLI net8.0 on Windows,Empty Guid,InvalidSession; null state,NOT RUN / PROPOSED
+D1-T03,Carthago.Cli.Tests.ParserCompletionProvenanceTests.RejectInvalidFrequency,CLI net8.0 on Windows,Zero and negative frequency,InvalidFrequency; null state,NOT RUN / PROPOSED
+D1-T04,Carthago.Cli.Tests.ParserCompletionProvenanceTests.RejectInvalidDuration,CLI net8.0 on Windows,Below 1s and above 1h,InvalidDuration; null state,NOT RUN / PROPOSED
+D1-T05,Carthago.Cli.Tests.ParserCompletionProvenanceTests.RejectInvalidBinding,CLI net8.0 on Windows,"Null, wrong length, lowercase, zero, nonhex",InvalidConfigurationBinding; null state,NOT RUN / PROPOSED
+D1-T06,Carthago.Cli.Tests.ParserCompletionProvenanceTests.RejectInvalidCapacity,CLI net8.0 on Windows,Zero and above both caps,InvalidCapacity; null state,NOT RUN / PROPOSED
+D1-T07,Carthago.Cli.Tests.ParserCompletionProvenanceTests.AdmitFirstCompletion,CLI net8.0 on Windows,Sequence 1 at origin,Exactly one operation and count,NOT RUN / PROPOSED
+D1-T08,Carthago.Cli.Tests.ParserCompletionProvenanceTests.AdmitConsecutiveCompletions,CLI net8.0 on Windows,"Sequences 1..3, including equal timestamps",Ordered exact counters,NOT RUN / PROPOSED
+D1-T09,Carthago.Cli.Tests.ParserCompletionProvenanceTests.RejectDuplicateSequence,CLI net8.0 on Windows,Repeat sequence 1,SequenceMismatch; no double count,NOT RUN / PROPOSED
+D1-T10,Carthago.Cli.Tests.ParserCompletionProvenanceTests.RejectSequenceGap,CLI net8.0 on Windows,First sequence 2,SequenceMismatch; prefix unchanged,NOT RUN / PROPOSED
+D1-T11,Carthago.Cli.Tests.ParserCompletionProvenanceTests.RejectSequenceRegression,CLI net8.0 on Windows,"Accept 1,2 then 1",SequenceMismatch; prefix unchanged,NOT RUN / PROPOSED
+D1-T12,Carthago.Cli.Tests.ParserCompletionProvenanceTests.AdvanceWithoutCompletion,CLI net8.0 on Windows,Advance to next boundary with no completion,Closed prior; no sequence increment; snapshot pure,NOT RUN / PROPOSED
+D1-T13,Carthago.Cli.Tests.ParserCompletionProvenanceTests.RejectWrongSession,CLI net8.0 on Windows,Wrong session on Record and Advance in fresh fixtures,SessionMismatch; prefix unchanged,NOT RUN / PROPOSED
+D1-T14,Carthago.Cli.Tests.ParserCompletionProvenanceTests.OriginBoundary,CLI net8.0 on Windows,Timestamp at origin,Index zero,NOT RUN / PROPOSED
+D1-T15,Carthago.Cli.Tests.ParserCompletionProvenanceTests.BeforeBoundary,CLI net8.0 on Windows,Timestamp one tick before boundary,Index zero; no closure,NOT RUN / PROPOSED
+D1-T16,Carthago.Cli.Tests.ParserCompletionProvenanceTests.ExactBoundary,CLI net8.0 on Windows,Record at exact boundary,Prior closed once; record in next,NOT RUN / PROPOSED
+D1-T17,Carthago.Cli.Tests.ParserCompletionProvenanceTests.RejectClockRegression,CLI net8.0 on Windows,"Record and Advance timestamp below last, independent fixtures",TimestampRegression; sticky,NOT RUN / PROPOSED
+D1-T18,Carthago.Cli.Tests.ParserCompletionProvenanceTests.ExtremeClockArithmetic,CLI net8.0 on Windows,long.MinValue origin and long.MaxValue timestamp; valid and overflow configurations,Exact index or IntervalOverflow; no wrap,NOT RUN / PROPOSED
+D1-T19,Carthago.Cli.Tests.ParserCompletionProvenanceTests.PreserveClosedWindows,CLI net8.0 on Windows,Advance across consecutive intervals; retain earlier snapshot,Closed windows ordered and immutable,NOT RUN / PROPOSED
+D1-T20,Carthago.Cli.Tests.ParserCompletionProvenanceTests.DistinguishSkippedWindows,CLI net8.0 on Windows,Advance from index 0 to 4,"One closure, three skipped, no fabricated windows",NOT RUN / PROPOSED
+D1-T21,Carthago.Cli.Tests.ParserCompletionProvenanceTests.ObserveEmptyWindow,CLI net8.0 on Windows,Advance at boundary with no observations,One genuinely observed zero interval,NOT RUN / PROPOSED
+D1-T22,Carthago.Cli.Tests.ParserCompletionProvenanceTests.AcceptCanonicalDispositions,CLI net8.0 on Windows,Valid mappings for every canonical enum and null core,Exact adapter/core/without-core counts,NOT RUN / PROPOSED
+D1-T23,Carthago.Cli.Tests.ParserCompletionProvenanceTests.RejectInvalidDisposition,CLI net8.0 on Windows,Undefined enums and invalid mapping in independent fixtures,InvalidDisposition; no accepted record,NOT RUN / PROPOSED
+D1-T24,Carthago.Cli.Tests.ParserCompletionProvenanceTests.RejectIncompleteIpMismatch,CLI net8.0 on Windows,Invalid incomplete flag; valid produced case,InvalidDisposition or exact incomplete count,NOT RUN / PROPOSED
+D1-T25,Carthago.Cli.Tests.ParserCompletionProvenanceTests.AcceptExactCapacity,CLI net8.0 on Windows,Fill operation and window cap independently,Last allowed operation accepted,NOT RUN / PROPOSED
+D1-T26,Carthago.Cli.Tests.ParserCompletionProvenanceTests.RejectExceededCapacity,CLI net8.0 on Windows,Exceed operation/window cap on separate fixtures,"Correct reason, no partial rotation",NOT RUN / PROPOSED
+D1-T27,Carthago.Cli.Tests.ParserCompletionProvenanceTests.FinishValidSyntheticSession,CLI net8.0 on Windows,Equal and later final timestamps; equal callback counts,Completed; partial current remains open,NOT RUN / PROPOSED
+D1-T28,Carthago.Cli.Tests.ParserCompletionProvenanceTests.InvalidateIncompleteOrFailedSession,CLI net8.0 on Windows,"Mismatched/negative counts, final sequence, reconfigured, writer failure, explicit failure",Sticky mapped reason; no successful finalization,NOT RUN / PROPOSED
+D1-T29,Carthago.Cli.Tests.ParserCompletionProvenanceTests.RejectPostTerminalMutation,CLI net8.0 on Windows,Completed and Invalidated; all mutation methods,Terminal; immutable snapshots,NOT RUN / PROPOSED
+D1-T30,Carthago.Cli.Tests.ParserCompletionProvenanceTests.ReplayDeterministically,CLI net8.0 on Windows,Two equal configurations and ordered inputs,Structural equality of all snapshot fields and counts,NOT RUN / PROPOSED
