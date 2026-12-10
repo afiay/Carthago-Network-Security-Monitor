@@ -95,6 +95,30 @@ internal sealed class ParserObservationWindows
     // Pure inspection: no additional time sample, rotation, or successful finalization.
     internal ParserProvenanceSnapshot? ReadSyntheticProvenance() => _syntheticProvenance?.Snapshot();
 
+    // Diagnostics owns this call and its existing observation clock. No extra
+    // sequence or independent timestamp is accepted from a persistence caller.
+    internal ParserProvenanceSnapshot? FinishSynthetic(NpcapCallbackSnapshot callbacks)
+    {
+        if (_syntheticProvenance is not { } provenance) return null;
+        if (!callbacks.FinalizationEligible || callbacks.SessionId != _session ||
+            callbacks.Admitted < _lastSequence || !AdvanceForSyntheticFinish() || !SyntheticIndexMatches())
+        {
+            RejectSynthetic();
+            return null;
+        }
+        if (provenance.Finish(new(_session, _lastTimestamp, _lastSequence,
+            callbacks.Admitted, callbacks.Released)) != ParserProvenanceReason.None)
+            return null;
+        return provenance.Snapshot();
+    }
+
+    private bool AdvanceForSyntheticFinish()
+    {
+        try { return Advance(); }
+        catch (Exception ex) when (ex is InvalidOperationException or ArgumentException or OverflowException or NotSupportedException)
+        { return false; }
+    }
+
     private bool Advance()
     {
         if (!_consistent) return false;

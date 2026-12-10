@@ -2,6 +2,8 @@
 using System;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
+using System.IO;
+using System.Threading.Tasks;
 using Carthago.Models;
 using PacketDotNet;
 
@@ -107,6 +109,9 @@ namespace Carthago.Services
         private readonly object _gate = new();
         private readonly Guid _sessionId;
         private readonly ParserObservationWindows _windows;
+        private NpcapCallbackSession? _syntheticWriterCallbacks;
+        private string? _syntheticWriterDestination;
+        private bool _syntheticWriterAttempted;
         private long _windowSequence;
         private long _parsed, _missing, _noRecord, _acquisition, _processor, _postParse, _incompleteIp;
         private readonly Dictionary<PortableFrameOutcomeKind, long> _core = new();
@@ -130,6 +135,55 @@ namespace Carthago.Services
         {
             ArgumentNullException.ThrowIfNull(clock);
             return new(sessionId, clock, options);
+        }
+
+        // Controlled synthetic producer only. Production constructors and the
+        // capture service have no writer binding. Claim before the first callback.
+        internal static NpcapParserDiagnostics CreateSyntheticPersistence(Guid sessionId, TimeProvider clock,
+            ParserSyntheticProvenanceOptions options, NpcapCallbackSession callbacks, string destination)
+        {
+            ArgumentNullException.ThrowIfNull(callbacks);
+            ArgumentNullException.ThrowIfNull(clock);
+            if (string.IsNullOrWhiteSpace(destination) || !Path.IsPathFullyQualified(destination))
+                throw new ArgumentException("An absolute local destination is required.", nameof(destination));
+            var owner = new NpcapParserDiagnostics(sessionId, clock, options);
+            if (!callbacks.TryClaimSyntheticWriter(sessionId))
+                throw new InvalidOperationException("Synthetic callback ownership unavailable.");
+            owner._syntheticWriterCallbacks = callbacks;
+            owner._syntheticWriterDestination = destination;
+            return owner;
+        }
+
+        // Null means disabled or already attempted. A rejected first attempt is
+        // terminal. Only the detached completed snapshot crosses the I/O boundary.
+        internal Task<ParserProvenanceWriteReceipt>? TryPersistSynthetic()
+        {
+            ParserProvenanceSnapshot? snapshot;
+            string destination;
+            lock (_gate)
+            {
+                if (_syntheticWriterCallbacks is null || _syntheticWriterAttempted) return null;
+                _syntheticWriterAttempted = true;
+                destination = _syntheticWriterDestination!;
+                // Callback gate never invokes diagnostics while holding its lock.
+                snapshot = _windows.FinishSynthetic(_syntheticWriterCallbacks.Snapshot());
+            }
+            if (snapshot is null)
+                return Task.FromResult(new ParserProvenanceWriteReceipt(ParserProvenanceWriteStatus.InvalidEvidence, 0, null));
+            return PersistDetached(snapshot, destination);
+        }
+
+        private static async Task<ParserProvenanceWriteReceipt> PersistDetached(ParserProvenanceSnapshot snapshot, string destination)
+        {
+            try
+            {
+                var writer = new ParserProvenancePersistence();
+                return await writer.TryStart(snapshot, destination)!.ConfigureAwait(false);
+            }
+            catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or ArgumentException or InvalidOperationException or NotSupportedException)
+            {
+                return new(ParserProvenanceWriteStatus.WriterFailure, 0, null);
+            }
         }
 
         internal ParserProvenanceSnapshot? ReadSyntheticProvenance()

@@ -25,6 +25,7 @@ internal sealed class NpcapCallbackSession
     private readonly Guid _sessionId;
     private readonly Task? _syntheticProducer;
     private bool _closed;
+    private bool _writerClaimed;
     private long _admitted, _released;
     private NpcapSourceTermination _termination;
     private NpcapCallbackFailure _failure;
@@ -38,6 +39,19 @@ internal sealed class NpcapCallbackSession
     }
     internal static NpcapCallbackSession CreateSynthetic(Guid sessionId, Task producer)
         => new(sessionId, producer ?? throw new ArgumentNullException(nameof(producer)));
+
+    // A synthetic callback gate can bind at most one diagnostics/writer owner.
+    // This is object ownership, not a process-wide GUID registry.
+    internal bool TryClaimSyntheticWriter(Guid sessionId)
+    {
+        lock (_gate)
+        {
+            if (_syntheticProducer is null || sessionId != _sessionId || _closed || _writerClaimed || _admitted != 0)
+                return false;
+            _writerClaimed = true;
+            return true;
+        }
+    }
 
     private void Fail(NpcapCallbackFailure reason)
     {
