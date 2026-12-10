@@ -1,0 +1,20 @@
+Requirement,Class,Method,Scope,Expected
+C3-R01: Nonempty session,Carthago.Tests.NpcapFilterGenerationTests,EmptySessionRejected,Synthetic Windows,Passed
+C3-R02: Explicit acknowledgement requires expression,Carthago.Tests.NpcapFilterGenerationTests,AcknowledgementRequiresExplicitExpression,Synthetic Windows,Passed
+C3-R03: Normalize outer whitespace only,Carthago.Tests.NpcapFilterGenerationTests,NormalizationPreservesInternalBytesAndCase,Synthetic Windows,Passed
+C3-R04: Ordinal acknowledgement equality,Carthago.Tests.NpcapFilterGenerationTests,AcknowledgedExpressionMatchesOrdinally,Synthetic Windows,Passed
+C3-R05: Unknown acknowledgement fails closed,Carthago.Tests.NpcapFilterGenerationTests,UnacknowledgedRequestCannotEstablishEquality,Synthetic Windows,Passed
+C3-R06: No setter does not prove no filter,Carthago.Tests.NpcapFilterGenerationTests,NoSetterDoesNotProveUnfilteredCapture,Synthetic Windows,Passed
+C3-R07: Idle staging only,Carthago.Tests.NpcapFilterGenerationTests,IdleStagesDefaultWithoutCreatingGeneration,Synthetic Windows,Passed
+C3-R08: Changed request does not mutate active configuration,Carthago.Tests.NpcapFilterGenerationTests,ActiveDifferentRequestStagesWithoutGenerationMutation,Synthetic Windows,Passed
+C3-R09: Same acknowledged request no-op,Carthago.Tests.NpcapFilterGenerationTests,ActiveAcknowledgedSameRequestIsNoOp,Synthetic Windows,Passed
+C3-R10: Unknown active configuration cannot claim equality,Carthago.Tests.NpcapFilterGenerationTests,ActiveUnknownConfigurationCannotClaimNoOp,Synthetic Windows,Passed
+C3-R11: Clear requires restart,Carthago.Tests.NpcapFilterGenerationTests,ClearingActiveFilterRequiresExplicitRestart,Synthetic Windows,Passed
+C3-R12: Host-scoped composed expression comparison,Carthago.Tests.NpcapFilterGenerationTests,HostScopeUsesComposedExpressionRatherThanRawDefault,Synthetic Windows,Passed
+C3-R13: Preference staging preserves active configuration,Carthago.Tests.NpcapFilterGenerationTests,PreferenceChangeDoesNotMutateActiveGeneration,Synthetic Windows,Passed
+C3-R14: ETW does not claim BPF application,Carthago.Tests.NpcapFilterGenerationTests,EtwStagesButNeverClaimsBpfApplied,Synthetic Windows,Passed
+C3-R15: Cleanup failure blocks transition,Carthago.Tests.NpcapFilterGenerationTests,FailedCleanupDoesNotPermitConfigurationTransition,Synthetic Windows,Passed
+C3-R16: Closed callback gate cannot acknowledge current generation,Carthago.Tests.NpcapFilterGenerationTests,ClosedAdmissionCannotClaimAcknowledgedNoOp,Synthetic Windows,Passed
+C3-R17: Mismatched session cannot acknowledge current generation,Carthago.Tests.NpcapFilterGenerationTests,MismatchedGenerationIdentityCannotClaimAcknowledgedNoOp,Synthetic Windows,Passed
+C3-R18: Managed stop clears configuration and closes admission,Carthago.Tests.NpcapFilterGenerationTests,ManagedStopClearsConfigurationAndClosesAdmission,Synthetic Windows,Passed
+C3-R19: Headless change explicitly reports restart,Carthago.Tests.NpcapFilterGenerationTests,HeadlessActiveChangeIsExplicitlyReported,Synthetic Windows,Passed

@@ -50,6 +50,11 @@ namespace Carthago.Services
         private CaptureInterfaceContext? _pcapInterfaceContext;
         private NpcapParserDiagnostics? _npcapParserDiagnostics;
         private NpcapCallbackSession? _npcapCallbacks;
+        private NpcapFilterGeneration? _npcapFilterGeneration;
+        internal NpcapFilterGeneration? ActiveNpcapFilterGeneration
+        {
+            get { lock (_lifecycleLock) return _npcapFilterGeneration; }
+        }
         private PacketArrivalEventHandler? _npcapPacketHandler;
         // On unconfirmed drain, keep the old source and token alive and never reuse it.
         private (ILiveDevice Device, CancellationTokenSource? Run)? _quarantinedNpcap;
@@ -304,6 +309,7 @@ namespace Carthago.Services
                 _device = null;
                 _pcapInterfaceContext = null;
                 _npcapParserDiagnostics = null;
+                _npcapFilterGeneration = null;
                 source = _captureSource;
                 _captureSource = null;
                 etwChannel = _etwChannel;
@@ -626,13 +632,16 @@ namespace Carthago.Services
             if (device == null) throw new ArgumentNullException(nameof(device));
             var interfaceContext = CaptureInterfaceEnrichment.Resolve(device.Name, device.Description);
             PacketArrivalEventHandler handler;
+            Guid sessionId;
             lock (_lifecycleLock)
             {
-                var callbacks = new NpcapCallbackSession(_observedAssets.SessionId);
+                sessionId = _observedAssets.SessionId;
+                var callbacks = new NpcapCallbackSession(sessionId);
                 handler = (sender, packet) => OnPacketArrival(callbacks, sender, packet);
                 _device = device;
                 _pcapInterfaceContext = interfaceContext;
-                _npcapParserDiagnostics = new NpcapParserDiagnostics(_observedAssets.SessionId);
+                _npcapParserDiagnostics = new NpcapParserDiagnostics(sessionId);
+                _npcapFilterGeneration = null;
                 _npcapCallbacks = callbacks;
                 _npcapPacketHandler = handler;
             }
@@ -641,13 +650,19 @@ namespace Carthago.Services
             device.OnPacketArrival += handler;
             device.Open();
 
-            if (!string.IsNullOrWhiteSpace(captureFilter))
+            var requested = NpcapFilterGeneration.Normalize(captureFilter);
+            bool acknowledged = false;
+            if (requested is not null)
             {
-                try { device.Filter = captureFilter; }
+                try { device.Filter = requested; acknowledged = true; }
                 catch (Exception ex) when (!requireFilter)
-                { Console.Error.WriteLine($"Failed to set capture filter '{captureFilter}': {ex.Message}"); }
+                { Console.Error.WriteLine($"Failed to set capture filter '{requested}': {ex.Message}"); }
             }
 
+            // Admit callbacks only after configuration setup has returned. This
+            // managed boundary does not authenticate a native producer generation.
+            lock (_lifecycleLock)
+                _npcapFilterGeneration = new NpcapFilterGeneration(sessionId, requested, acknowledged);
             device.StartCapture();
         }
 
@@ -680,7 +695,7 @@ namespace Carthago.Services
             lock (_lifecycleLock)
             {
                 if (_runCts is null || _runCts.IsCancellationRequested || _disposed != 0 ||
-                    _device is null || _npcapParserDiagnostics is null)
+                    _device is null || _npcapParserDiagnostics is null || _npcapFilterGeneration is null)
                     return;
                 if (sender is ILiveDevice senderDevice && !ReferenceEquals(senderDevice, _device))
                     return;
@@ -1372,45 +1387,60 @@ namespace Carthago.Services
         // ---- helpers ---------------------------------------------------
         public void ApplyFilter(string? bpf)
         {
+            string? message;
+            try
+            {
+                message = StageFilterChange(bpf) switch
+                {
+                    NpcapFilterChangeDisposition.RestartRequired =>
+                        "Filter staged for the next capture. The current capture and its filter are unchanged. Stop capture explicitly before starting with the new filter; live filter changes are unavailable.",
+                    NpcapFilterChangeDisposition.UnsupportedEtw =>
+                        "BPF capture filters are available only with Npcap, not ETW.",
+                    NpcapFilterChangeDisposition.CleanupBlocked =>
+                        "Filter staged, but capture cleanup is not confirmed. Restart the process before capturing again.",
+                    _ => null
+                };
+            }
+            catch (Exception ex)
+            {
+                Log(ex);
+                message = $"Failed to stage capture filter: {ex.Message}";
+            }
+            // Do not display a modal dialog while holding a transition lock.
+            if (message is null) return;
+            if (_headless) throw new InvalidOperationException(message);
+            MessageBox.Show(message, "Capture filter", MessageBoxButton.OK, MessageBoxImage.Information);
+        }
+
+        // Deliberately never calls a native API. Stop/start remains an explicit
+        // operator action through the existing callback drain and reservation path.
+        internal NpcapFilterChangeDisposition StageFilterChange(string? bpf)
+        {
             lock (_captureTransitionGate)
             {
-                SetDefaultFilter(bpf);
-
-                if (_captureSource != null && _device == null)
+                _currentFilter = NpcapFilterGeneration.Normalize(bpf);
+                if (_captureCleanupFailed || _quarantinedNpcap is not null)
+                    return NpcapFilterChangeDisposition.CleanupBlocked;
+                lock (_lifecycleLock)
                 {
-                    MessageBox.Show("BPF capture filters are available only with Npcap, not ETW.",
-                        "Capture filter", MessageBoxButton.OK, MessageBoxImage.Information);
-                    return;
-                }
-
-                var device = _device;
-                if (device == null) return;
-
-                try
-                {
-                    bool running = device.Started;
-                    if (running)
-                    {
-                        device.StopCapture();
-                        device.Close();
-                        device.Open();
-                    }
-                    device.Filter = LanCaptureDiscovery.ComposeFilter(_currentFilter, _activeLanHost);
-                    if (running)
-                        device.StartCapture();
-                }
-                catch (Exception ex)
-                {
-                    Log(ex);
-                    MessageBox.Show($"Failed to apply capture filter: {ex.Message}",
-                        "Capture filter", MessageBoxButton.OK, MessageBoxImage.Error);
+                    if (_device is null && _npcapCallbacks is null)
+                        return _captureSource is null ? NpcapFilterChangeDisposition.StagedForNextStart
+                            : NpcapFilterChangeDisposition.UnsupportedEtw;
+                    var requested = LanCaptureDiscovery.ComposeFilter(_currentFilter, _activeLanHost);
+                    var callbacks = _npcapCallbacks?.Snapshot();
+                    return callbacks is { AdmissionClosed: false } gate &&
+                        _npcapFilterGeneration is { } generation && generation.SessionId == gate.SessionId &&
+                        generation.IsAcknowledgedMatch(requested)
+                        ? NpcapFilterChangeDisposition.AlreadyAcknowledged
+                        : NpcapFilterChangeDisposition.RestartRequired;
                 }
             }
         }
 
         public void SetDefaultFilter(string? bpf)
         {
-            _currentFilter = string.IsNullOrWhiteSpace(bpf) ? null : bpf.Trim();
+            lock (_captureTransitionGate)
+                _currentFilter = NpcapFilterGeneration.Normalize(bpf);
         }
 
         private static bool IsEnrichablePublicIp(string ip)
