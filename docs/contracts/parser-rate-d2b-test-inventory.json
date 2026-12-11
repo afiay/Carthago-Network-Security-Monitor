@@ -1,0 +1,137 @@
+{
+  "schema": "carthago.d2b.synthetic-test-inventory.v1",
+  "status": "AUTHORED_UNEXECUTED",
+  "historical_cli": 760,
+  "new_cli": 18,
+  "expected_cli": 778,
+  "historical_windows_retained": 15092,
+  "expected_combined_inventory": 15870,
+  "tests": [
+    {
+      "id": "D2B-01",
+      "class": "Carthago.Cli.Tests.ParserCorpusGovernanceContinuityTests",
+      "method": "PinnedHistoryAndExactLineageRemainSynthetic",
+      "display": "Carthago.Cli.Tests.ParserCorpusGovernanceContinuityTests.PinnedHistoryAndExactLineageRemainSynthetic",
+      "multiplicity": 1
+    },
+    {
+      "id": "D2B-02",
+      "class": "Carthago.Cli.Tests.ParserCorpusGovernanceContinuityTests",
+      "method": "RealByteVerifierAndD2AFeedContinuity",
+      "display": "Carthago.Cli.Tests.ParserCorpusGovernanceContinuityTests.RealByteVerifierAndD2AFeedContinuity",
+      "multiplicity": 1
+    },
+    {
+      "id": "D2B-03",
+      "class": "Carthago.Cli.Tests.ParserCorpusGovernanceContinuityTests",
+      "method": "IndependentHistoryAndHeadPinsRejectTruncationOrRollback",
+      "display": "Carthago.Cli.Tests.ParserCorpusGovernanceContinuityTests.IndependentHistoryAndHeadPinsRejectTruncationOrRollback",
+      "multiplicity": 1
+    },
+    {
+      "id": "D2B-04",
+      "class": "Carthago.Cli.Tests.ParserCorpusGovernanceContinuityTests",
+      "method": "SnapshotBytesCannotChangeUnderRetainedPins",
+      "display": "Carthago.Cli.Tests.ParserCorpusGovernanceContinuityTests.SnapshotBytesCannotChangeUnderRetainedPins",
+      "multiplicity": 1
+    },
+    {
+      "id": "D2B-05",
+      "class": "Carthago.Cli.Tests.ParserCorpusGovernanceContinuityTests",
+      "method": "TrustHistoryMustBeChronologicalAndSameCampaign",
+      "display": "Carthago.Cli.Tests.ParserCorpusGovernanceContinuityTests.TrustHistoryMustBeChronologicalAndSameCampaign",
+      "multiplicity": 1
+    },
+    {
+      "id": "D2B-06",
+      "class": "Carthago.Cli.Tests.ParserCorpusGovernanceContinuityTests",
+      "method": "RevocationIsStickyAcrossSnapshots",
+      "display": "Carthago.Cli.Tests.ParserCorpusGovernanceContinuityTests.RevocationIsStickyAcrossSnapshots",
+      "multiplicity": 1
+    },
+    {
+      "id": "D2B-07",
+      "class": "Carthago.Cli.Tests.ParserCorpusGovernanceContinuityTests",
+      "method": "ReviewerTombstonesCannotBeDroppedOrRenamed",
+      "display": "Carthago.Cli.Tests.ParserCorpusGovernanceContinuityTests.ReviewerTombstonesCannotBeDroppedOrRenamed",
+      "multiplicity": 1
+    },
+    {
+      "id": "D2B-08",
+      "class": "Carthago.Cli.Tests.ParserCorpusGovernanceContinuityTests",
+      "method": "SameKeyWindowCannotBeExtended",
+      "display": "Carthago.Cli.Tests.ParserCorpusGovernanceContinuityTests.SameKeyWindowCannotBeExtended",
+      "multiplicity": 1
+    },
+    {
+      "id": "D2B-09",
+      "class": "Carthago.Cli.Tests.ParserCorpusGovernanceContinuityTests",
+      "method": "ExpiredKeyCanRotateWithoutOverlap",
+      "display": "Carthago.Cli.Tests.ParserCorpusGovernanceContinuityTests.ExpiredKeyCanRotateWithoutOverlap",
+      "multiplicity": 1
+    },
+    {
+      "id": "D2B-10",
+      "class": "Carthago.Cli.Tests.ParserCorpusGovernanceContinuityTests",
+      "method": "RetiredKeyCannotReturnAfterRotation",
+      "display": "Carthago.Cli.Tests.ParserCorpusGovernanceContinuityTests.RetiredKeyCannotReturnAfterRotation",
+      "multiplicity": 1
+    },
+    {
+      "id": "D2B-11",
+      "class": "Carthago.Cli.Tests.ParserCorpusGovernanceContinuityTests",
+      "method": "NewReviewerActivationCannotBeBackdated",
+      "display": "Carthago.Cli.Tests.ParserCorpusGovernanceContinuityTests.NewReviewerActivationCannotBeBackdated",
+      "multiplicity": 1
+    },
+    {
+      "id": "D2B-12",
+      "class": "Carthago.Cli.Tests.ParserCorpusGovernanceContinuityTests",
+      "method": "LineageAndRegistryPinsAreIndependentAndExact",
+      "display": "Carthago.Cli.Tests.ParserCorpusGovernanceContinuityTests.LineageAndRegistryPinsAreIndependentAndExact",
+      "multiplicity": 1
+    },
+    {
+      "id": "D2B-13",
+      "class": "Carthago.Cli.Tests.ParserCorpusGovernanceContinuityTests",
+      "method": "RelatedRootOrArtifactCannotCrossIndependentCases",
+      "display": "Carthago.Cli.Tests.ParserCorpusGovernanceContinuityTests.RelatedRootOrArtifactCannotCrossIndependentCases",
+      "multiplicity": 1
+    },
+    {
+      "id": "D2B-14",
+      "class": "Carthago.Cli.Tests.ParserCorpusGovernanceContinuityTests",
+      "method": "RetainedDatasetRootsAndArtifactsCannotBeReused",
+      "display": "Carthago.Cli.Tests.ParserCorpusGovernanceContinuityTests.RetainedDatasetRootsAndArtifactsCannotBeReused",
+      "multiplicity": 1
+    },
+    {
+      "id": "D2B-15",
+      "class": "Carthago.Cli.Tests.ParserCorpusGovernanceContinuityTests",
+      "method": "LineageBindsArtifactRolesAndCaseMetadata",
+      "display": "Carthago.Cli.Tests.ParserCorpusGovernanceContinuityTests.LineageBindsArtifactRolesAndCaseMetadata",
+      "multiplicity": 1
+    },
+    {
+      "id": "D2B-16",
+      "class": "Carthago.Cli.Tests.ParserCorpusGovernanceContinuityTests",
+      "method": "EveryCaseRequiresExactlyOneLineageBinding",
+      "display": "Carthago.Cli.Tests.ParserCorpusGovernanceContinuityTests.EveryCaseRequiresExactlyOneLineageBinding",
+      "multiplicity": 1
+    },
+    {
+      "id": "D2B-17",
+      "class": "Carthago.Cli.Tests.ParserCorpusGovernanceContinuityTests",
+      "method": "ExistingGovernanceRejectionAndOperationalBlockArePreserved",
+      "display": "Carthago.Cli.Tests.ParserCorpusGovernanceContinuityTests.ExistingGovernanceRejectionAndOperationalBlockArePreserved",
+      "multiplicity": 1
+    },
+    {
+      "id": "D2B-18",
+      "class": "Carthago.Cli.Tests.ParserCorpusGovernanceContinuityTests",
+      "method": "BoundsAndCancellationPreventSuccessfulContinuity",
+      "display": "Carthago.Cli.Tests.ParserCorpusGovernanceContinuityTests.BoundsAndCancellationPreventSuccessfulContinuity",
+      "multiplicity": 1
+    }
+  ]
+}
