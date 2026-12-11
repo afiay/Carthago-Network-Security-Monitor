@@ -1,0 +1,205 @@
+{
+  "schema": "carthago.d2c.independent-evidence-acceptance.v1",
+  "date": "2026-12-11",
+  "disposition": "D2C_SYNTHETIC_CLI_EVIDENCE_INDEPENDENT_ACCEPTED",
+  "archive": "M10.4d.4-D2C-HF1-20261211T125733322427Z.zip",
+  "archive_bytes": 265433,
+  "archive_sha256": "5BAA389796EED41C651E1164E0751482EB450C76E9D08DA2095583D80B2057FD",
+  "manifest_payloads_verified": 18,
+  "candidate_package_sha256": "DA6799E9AEB63BA8B793D4FAAB3E0E3A733119E1199E6C48DB49C8E9E8B688A0",
+  "recovery_package_sha256": "B2021163A34F535AA03997046E82C245BD2CD588FA219ACC850DB183CCFEB5CF",
+  "incident_report_sha256": "B64982DF337D09628DE1238049F8821DB457D0BBBAA2F6C4728092C9CF0B7821",
+  "candidate_payloads_exact": 4,
+  "source_payloads": [
+    {
+      "path": "Carthago.Cli/ParserCorpusAdmissionLedger.cs",
+      "bytes": 13652,
+      "sha256": "C8D4A0ED438F5B8234088A766A70750477D9CE0066B610BC4F7D7D02AF2AD0ED",
+      "lines": 176
+    },
+    {
+      "path": "Carthago.Cli.Tests/ParserCorpusAdmissionLedgerTests.cs",
+      "bytes": 21254,
+      "sha256": "870BA8C4A2C7CCC9515C4DBCD38DF085ED4CE1072B8780497CBB61DFDD89EE36",
+      "lines": 298
+    },
+    {
+      "path": "docs/02-architecture/M10.4d.4-D2C-SyntheticAdmissionLedger.md",
+      "bytes": 9452,
+      "sha256": "080AF1D05E65BEE79D7684160CAACF2DB1393D34497DFE09F0E81AC36192206C",
+      "lines": 74
+    },
+    {
+      "path": "docs/contracts/parser-rate-d2c-test-inventory.json",
+      "bytes": 5482,
+      "sha256": "C6C4EFFF79BAC708255E22EAD2DBED071F38F401B58DE4A49E152121F6BA0DAA",
+      "lines": 137
+    }
+  ],
+  "baseline_commit": "eedb2c5416e743df77067e6ff0c3aea83221771c",
+  "baseline_tree": "8c778f1374bddff4cb3d20129690fa491224d8ea",
+  "candidate_tree_owner_observed": "72fc117244ef11737404c156dd1807844df02059",
+  "predecessor_cli_archive": "M10.4d.4-D2B-20261211T113754418548Z.zip",
+  "predecessor_cli_archive_sha256": "57BF78AFE78B7E24F2E5B9ED19C6825296AAE93E3234EF91574E8E2F5CEAF31E",
+  "predecessor_manifest_payloads": 17,
+  "predecessor_cli_trx_sha256": "1E443C3EBBAFCC192CC9D6C0FBE1EB82527BA93BC1E6C9193578DEE5764E04C6",
+  "candidate_trx_sha256": "AF05EA7D27F587F7F70496D64B0A1D99A5E3B37342CD8EC0F96A526F6A1A794E",
+  "cli": {
+    "passed": 796,
+    "failed": 0,
+    "skipped": 0,
+    "retained": 778,
+    "new": 18,
+    "distinct_identity_rows": 795,
+    "unique_execution_ids": 796,
+    "definition_fallbacks": 0,
+    "removed": 0,
+    "unexpected": 0
+  },
+  "new_test_inventory": [
+    {
+      "id": "D2C-01",
+      "class": "Carthago.Cli.Tests.ParserCorpusAdmissionLedgerTests",
+      "method": "FirstCommitAndPinnedRecovery",
+      "display": "Carthago.Cli.Tests.ParserCorpusAdmissionLedgerTests.FirstCommitAndPinnedRecovery",
+      "multiplicity": 1
+    },
+    {
+      "id": "D2C-02",
+      "class": "Carthago.Cli.Tests.ParserCorpusAdmissionLedgerTests",
+      "method": "RealByteAdmissionAndGovernanceCommit",
+      "display": "Carthago.Cli.Tests.ParserCorpusAdmissionLedgerTests.RealByteAdmissionAndGovernanceCommit",
+      "multiplicity": 1
+    },
+    {
+      "id": "D2C-03",
+      "class": "Carthago.Cli.Tests.ParserCorpusAdmissionLedgerTests",
+      "method": "ChangedCorpusCannotBeCommitted",
+      "display": "Carthago.Cli.Tests.ParserCorpusAdmissionLedgerTests.ChangedCorpusCannotBeCommitted",
+      "multiplicity": 1
+    },
+    {
+      "id": "D2C-04",
+      "class": "Carthago.Cli.Tests.ParserCorpusAdmissionLedgerTests",
+      "method": "MissingByteAdmissionCannotCommit",
+      "display": "Carthago.Cli.Tests.ParserCorpusAdmissionLedgerTests.MissingByteAdmissionCannotCommit",
+      "multiplicity": 1
+    },
+    {
+      "id": "D2C-05",
+      "class": "Carthago.Cli.Tests.ParserCorpusAdmissionLedgerTests",
+      "method": "InvalidIndependentRegistryPinCannotCommit",
+      "display": "Carthago.Cli.Tests.ParserCorpusAdmissionLedgerTests.InvalidIndependentRegistryPinCannotCommit",
+      "multiplicity": 1
+    },
+    {
+      "id": "D2C-06",
+      "class": "Carthago.Cli.Tests.ParserCorpusAdmissionLedgerTests",
+      "method": "InvalidLineagePinCannotCommit",
+      "display": "Carthago.Cli.Tests.ParserCorpusAdmissionLedgerTests.InvalidLineagePinCannotCommit",
+      "multiplicity": 1
+    },
+    {
+      "id": "D2C-07",
+      "class": "Carthago.Cli.Tests.ParserCorpusAdmissionLedgerTests",
+      "method": "StaleExpectedHeadCannotOverwrite",
+      "display": "Carthago.Cli.Tests.ParserCorpusAdmissionLedgerTests.StaleExpectedHeadCannotOverwrite",
+      "multiplicity": 1
+    },
+    {
+      "id": "D2C-08",
+      "class": "Carthago.Cli.Tests.ParserCorpusAdmissionLedgerTests",
+      "method": "MissingHeadPinIsBlocked",
+      "display": "Carthago.Cli.Tests.ParserCorpusAdmissionLedgerTests.MissingHeadPinIsBlocked",
+      "multiplicity": 1
+    },
+    {
+      "id": "D2C-09",
+      "class": "Carthago.Cli.Tests.ParserCorpusAdmissionLedgerTests",
+      "method": "SecondDistinctDatasetAppendsWithoutChangingPredecessor",
+      "display": "Carthago.Cli.Tests.ParserCorpusAdmissionLedgerTests.SecondDistinctDatasetAppendsWithoutChangingPredecessor",
+      "multiplicity": 1
+    },
+    {
+      "id": "D2C-10",
+      "class": "Carthago.Cli.Tests.ParserCorpusAdmissionLedgerTests",
+      "method": "ReplayedLineageCannotAppend",
+      "display": "Carthago.Cli.Tests.ParserCorpusAdmissionLedgerTests.ReplayedLineageCannotAppend",
+      "multiplicity": 1
+    },
+    {
+      "id": "D2C-11",
+      "class": "Carthago.Cli.Tests.ParserCorpusAdmissionLedgerTests",
+      "method": "RegistryCannotBeResetAfterCommit",
+      "display": "Carthago.Cli.Tests.ParserCorpusAdmissionLedgerTests.RegistryCannotBeResetAfterCommit",
+      "multiplicity": 1
+    },
+    {
+      "id": "D2C-12",
+      "class": "Carthago.Cli.Tests.ParserCorpusAdmissionLedgerTests",
+      "method": "TrustHistoryCannotBeTruncatedAfterCommit",
+      "display": "Carthago.Cli.Tests.ParserCorpusAdmissionLedgerTests.TrustHistoryCannotBeTruncatedAfterCommit",
+      "multiplicity": 1
+    },
+    {
+      "id": "D2C-13",
+      "class": "Carthago.Cli.Tests.ParserCorpusAdmissionLedgerTests",
+      "method": "InterruptedPendingFileIsNotAdoptedOrDeleted",
+      "display": "Carthago.Cli.Tests.ParserCorpusAdmissionLedgerTests.InterruptedPendingFileIsNotAdoptedOrDeleted",
+      "multiplicity": 1
+    },
+    {
+      "id": "D2C-14",
+      "class": "Carthago.Cli.Tests.ParserCorpusAdmissionLedgerTests",
+      "method": "MissingCommittedEntryCannotRollBackPinnedHead",
+      "display": "Carthago.Cli.Tests.ParserCorpusAdmissionLedgerTests.MissingCommittedEntryCannotRollBackPinnedHead",
+      "multiplicity": 1
+    },
+    {
+      "id": "D2C-15",
+      "class": "Carthago.Cli.Tests.ParserCorpusAdmissionLedgerTests",
+      "method": "CorruptedEntryCannotRecover",
+      "display": "Carthago.Cli.Tests.ParserCorpusAdmissionLedgerTests.CorruptedEntryCannotRecover",
+      "multiplicity": 1
+    },
+    {
+      "id": "D2C-16",
+      "class": "Carthago.Cli.Tests.ParserCorpusAdmissionLedgerTests",
+      "method": "GapAndUnexpectedFileAreRejected",
+      "display": "Carthago.Cli.Tests.ParserCorpusAdmissionLedgerTests.GapAndUnexpectedFileAreRejected",
+      "multiplicity": 1
+    },
+    {
+      "id": "D2C-17",
+      "class": "Carthago.Cli.Tests.ParserCorpusAdmissionLedgerTests",
+      "method": "CompetingWriterCannotCommit",
+      "display": "Carthago.Cli.Tests.ParserCorpusAdmissionLedgerTests.CompetingWriterCannotCommit",
+      "multiplicity": 1
+    },
+    {
+      "id": "D2C-18",
+      "class": "Carthago.Cli.Tests.ParserCorpusAdmissionLedgerTests",
+      "method": "CancelledAndOversizedInputCannotCommit",
+      "display": "Carthago.Cli.Tests.ParserCorpusAdmissionLedgerTests.CancelledAndOversizedInputCannotCommit",
+      "multiplicity": 1
+    }
+  ],
+  "historical_windows_retained": 15092,
+  "combined_inventory": 15888,
+  "binary_pin_records_equal": 92,
+  "command_receipts_successful": 4,
+  "build_log_seconds": 55.57,
+  "test_log_duration_seconds": 4,
+  "sdk": "9.0.321",
+  "storage": "C_LOCAL_PENDING_PERMANENT_STORAGE_ADMISSION",
+  "limits": [
+    "Raw TRX and records verified; complete tree and binaries not independently reconstructed.",
+    "Original G: failed workspace is not independently inspected; incident report retained exactly.",
+    "C: recovery archive is interim evidence; no G: transfer or repair.",
+    "Synthetic governance only; full NQ2, actual reviewer authority, operational provenance, calibration and detection authority remain open.",
+    "No power-loss durability or distributed writer qualification."
+  ],
+  "full_nq2_accepted": false,
+  "operational_authority": false,
+  "publication_performed": false
+}
