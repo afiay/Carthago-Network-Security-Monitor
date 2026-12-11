@@ -1,0 +1,622 @@
+{
+  "schema": "carthago.e-independent-preservation-acceptance.v1",
+  "disposition": "E_BOUNDED_PRESERVATION_INDEPENDENT_ACCEPTED",
+  "host_archive": "M10.4d.4-E-Preservation-20261211T144259325937Z.zip",
+  "host_archive_sha256": "6607500A31ED447B35ED45F2ED048742860603D9434FE3866A036841B7CC6317",
+  "host_archive_members_verified": 3,
+  "host_receipt_sha256": "1BB22B8407D470ECFEFC616396E8467BF76A4F1D4E55508994F631A4A0CBE787",
+  "audit_input_sha256": "A17912681311649E4F62C9FBDE61E7E070EC7DDF93E607ADC58BDE8DB0D649F3",
+  "audit_runner_sha256": "AB9CEC4499DB8175585EBCDA87DAF88724E1B7BCBA958527A46D36DC58C22B7B",
+  "host_source_observation": {
+    "baseline": "0076c0038edba4292a9e663311ce45d811018462",
+    "baseline_tree": "f06c1373b276293f5fb6a606cd6f47802d246c1f",
+    "anchor": "e7b6d947345189094c054a64ec38890878dd0a0c",
+    "protected_blobs": {
+      "Carthago/Services/ParserRateCorpus.cs": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "0263a7bacce968b5686df73380bf386b8e798e99"
+      },
+      "Carthago/Services/ParserRateEvaluation.cs": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "c1dfd71781a9fe131d1ed95b611b5e81fab22946"
+      },
+      "Tests/RuleReplayHoldout/benign/holdout-r102-acme-long-txt-verification.json": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "ffcb51d7b4eb75bfe16a015e9b77e56cdeca9747"
+      },
+      "Tests/RuleReplayHoldout/benign/holdout-r102-office-dns-mixed-a-aaaa.json": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "cf93797bea6b881bff4c6fa7e2fc38703b9c0988"
+      },
+      "Tests/RuleReplayHoldout/benign/holdout-r118-camera-nondefault-basic.json": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "f72836971898e2264600c3da98e2afe4d04576c4"
+      },
+      "Tests/RuleReplayHoldout/benign/holdout-r118-nvr-mismatched-host-with-auth.json": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "3093e132f202def0535eb1cf407bc7ead5349ffd"
+      },
+      "Tests/RuleReplayHoldout/benign/holdout-r163-ec2-cloud-init-maintenance.json": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "bda3db3c92f6974c5f52b8f9eb89888aec520a50"
+      },
+      "Tests/RuleReplayHoldout/benign/holdout-r163-gcp-identity-email-lookup.json": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "9bb44da0a4d3350480379c3ca75e05c973fd6d78"
+      },
+      "Tests/RuleReplayHoldout/malicious/holdout-r102-multistage-encoded-txt.json": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "4997b6cf9b9b52b89155af1c5d0a86ff9f16ddc1"
+      },
+      "Tests/RuleReplayHoldout/malicious/holdout-r102-second-client-encoded-txt.json": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "07aef90e024e12bd404fbaeb0fbef7d2e3b33bcb"
+      },
+      "Tests/RuleReplayHoldout/malicious/holdout-r118-embedded-camera-default-root.json": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "54d4604c480205ae3161f365cf09b77881631997"
+      },
+      "Tests/RuleReplayHoldout/malicious/holdout-r118-router-default-guest.json": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "f7d569cf9fcdcadaf1bfc451f5f35ddaa54405f6"
+      },
+      "Tests/RuleReplayHoldout/malicious/holdout-r163-gcp-unapproved-head-token.json": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "d668d6af55dea5668b1c91451627421dca44c2da"
+      },
+      "Tests/RuleReplayHoldout/malicious/holdout-r163-userhome-guest-agent-spoof.json": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "c9a962677cac93119cf73480df7eaf6c2b54515b"
+      },
+      "docs/05-detection-quality/holdout/HOLDOUT_V2_PROTOCOL.md": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "1ad99b90463c9a4119171dd6f57fe6e882bc794d"
+      },
+      "docs/holdout-evaluation-manifest.json": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "a710671ad9dc8a748c8064e388635ca7cbf99f9f"
+      },
+      "docs/holdout-evaluation-v2-manifest.json": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "5ba2fec4be7bd7220cebb9d874aadaf9311ceff7"
+      },
+      "scripts/HoldoutV2CandidatePublisher.psm1": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "344a207f16e09790157628ce580cc4044593df99"
+      },
+      "scripts/HoldoutV2Provenance.psm1": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "b30abb5ff63e21ff79263366be5aebe2e4df7f60"
+      },
+      "scripts/HoldoutV2WireReplayBridge.psm1": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "7cf84da3d5d9f53caf21ae508e1e103ee85b53f1"
+      },
+      "scripts/inspect-holdout-v2-readiness.ps1": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "3305562a9985377bdbd9e1e2edb96df9dd5bd1d6"
+      },
+      "scripts/verify-all-rule-batches.ps1": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "64717fe65c404e18ec868a5087dd49092c4e3181"
+      }
+    },
+    "holdout_directory_entries": 12,
+    "v1_fixtures": 12,
+    "v2_reused": 8,
+    "v2_pending": 4,
+    "v2_pending_paths_absent": 8,
+    "v2_approval_state": "PENDING_EXTERNAL_CAPTURE_AND_REVIEW",
+    "v1_historical_result": "FAILED: 4/6 recognized; two R102 cases omitted transport attribution"
+  },
+  "archives": {
+    "R1": {
+      "sha256": "9BFA63F422072BC95055EA88F3B7A6D9E43E89A86D8E1CFA96BA9192EDA88B51",
+      "manifest_payloads": 18,
+      "reports": {
+        "CLI/regression.trx": {
+          "total": 743,
+          "definition_fallbacks": 0,
+          "failed": 0,
+          "skipped": 0,
+          "distinct": 742,
+          "sha256": "326D1A35EA6176F2FD927C90B25738FB523415B6808F11691E93F91046609E56"
+        },
+        "Windows/regression.trx": {
+          "total": 15086,
+          "definition_fallbacks": 0,
+          "failed": 0,
+          "skipped": 0,
+          "distinct": 15078,
+          "sha256": "1FC630EA47CB0296EE6DD95AA11AC7A3251C3D4311CA76DD14D9A7F10889F431"
+        }
+      }
+    },
+    "R2": {
+      "sha256": "15F2F1966BD3D50C32EF2C1ACDE2E8504BC17FB1AE037536C6E2C6A96C5669C4",
+      "manifest_payloads": 10,
+      "reports": {
+        "Windows/regression.trx": {
+          "total": 15092,
+          "definition_fallbacks": 0,
+          "failed": 0,
+          "skipped": 0,
+          "distinct": 15084,
+          "sha256": "1BA50C9A5CC7E343306A1057817F0555E599A8367C4B89B6053E1BE62356956D"
+        }
+      }
+    },
+    "D2A": {
+      "sha256": "7B4FA40A71865EA74112F9E47D70DC446E3E9FF4C6F2534600F1D341A6BCF089",
+      "manifest_payloads": 17,
+      "reports": {
+        "regression.trx": {
+          "total": 760,
+          "definition_fallbacks": 0,
+          "failed": 0,
+          "skipped": 0,
+          "distinct": 759,
+          "sha256": "16DF78ACC475D6062A18266835CE247F4C377CCD3FB59C76FC792FA6DB5FF86D"
+        }
+      }
+    },
+    "D2B": {
+      "sha256": "57BF78AFE78B7E24F2E5B9ED19C6825296AAE93E3234EF91574E8E2F5CEAF31E",
+      "manifest_payloads": 17,
+      "reports": {
+        "regression.trx": {
+          "total": 778,
+          "definition_fallbacks": 0,
+          "failed": 0,
+          "skipped": 0,
+          "distinct": 777,
+          "sha256": "1E443C3EBBAFCC192CC9D6C0FBE1EB82527BA93BC1E6C9193578DEE5764E04C6"
+        }
+      }
+    },
+    "D2C": {
+      "sha256": "5BAA389796EED41C651E1164E0751482EB450C76E9D08DA2095583D80B2057FD",
+      "manifest_payloads": 18,
+      "reports": {
+        "regression.trx": {
+          "total": 796,
+          "definition_fallbacks": 0,
+          "failed": 0,
+          "skipped": 0,
+          "distinct": 795,
+          "sha256": "AF05EA7D27F587F7F70496D64B0A1D99A5E3B37342CD8EC0F96A526F6A1A794E"
+        }
+      }
+    }
+  },
+  "transitions": [
+    {
+      "from": "R1",
+      "to": "R2",
+      "retained": 15086,
+      "added": 6,
+      "removed": 0,
+      "added_identities": [
+        {
+          "class": "Carthago.Tests.DesktopShutdownGateTests",
+          "method": "DispatcherRunsWhileCompletionIsPending",
+          "display": "Carthago.Tests.DesktopShutdownGateTests.DispatcherRunsWhileCompletionIsPending",
+          "multiplicity": 1
+        },
+        {
+          "class": "Carthago.Tests.DesktopShutdownGateTests",
+          "method": "FaultRequiresExplicitUnconfirmedExit",
+          "display": "Carthago.Tests.DesktopShutdownGateTests.FaultRequiresExplicitUnconfirmedExit",
+          "multiplicity": 1
+        },
+        {
+          "class": "Carthago.Tests.DesktopShutdownGateTests",
+          "method": "ForcedCloseCannotBePromotedByLateCompletion",
+          "display": "Carthago.Tests.DesktopShutdownGateTests.ForcedCloseCannotBePromotedByLateCompletion",
+          "multiplicity": 1
+        },
+        {
+          "class": "Carthago.Tests.DesktopShutdownGateTests",
+          "method": "RepeatedCloseDoesNotAdmitSecondCleanup",
+          "display": "Carthago.Tests.DesktopShutdownGateTests.RepeatedCloseDoesNotAdmitSecondCleanup",
+          "multiplicity": 1
+        },
+        {
+          "class": "Carthago.Tests.DesktopShutdownGateTests",
+          "method": "SynchronousInitiationFailureIsUnconfirmed",
+          "display": "Carthago.Tests.DesktopShutdownGateTests.SynchronousInitiationFailureIsUnconfirmed",
+          "multiplicity": 1
+        },
+        {
+          "class": "Carthago.Tests.DesktopShutdownGateTests",
+          "method": "TimeoutDoesNotCancelOrPromoteLateCompletion",
+          "display": "Carthago.Tests.DesktopShutdownGateTests.TimeoutDoesNotCancelOrPromoteLateCompletion",
+          "multiplicity": 1
+        }
+      ]
+    },
+    {
+      "from": "R1",
+      "to": "D2A",
+      "retained": 743,
+      "added": 17,
+      "removed": 0,
+      "added_identities": [
+        {
+          "class": "Carthago.Cli.Tests.ParserCorpusReviewGovernanceTests",
+          "method": "AmbiguousKeysAndJsonAreRejected",
+          "display": "Carthago.Cli.Tests.ParserCorpusReviewGovernanceTests.AmbiguousKeysAndJsonAreRejected",
+          "multiplicity": 1
+        },
+        {
+          "class": "Carthago.Cli.Tests.ParserCorpusReviewGovernanceTests",
+          "method": "ChangedBytesCannotReusePins",
+          "display": "Carthago.Cli.Tests.ParserCorpusReviewGovernanceTests.ChangedBytesCannotReusePins",
+          "multiplicity": 1
+        },
+        {
+          "class": "Carthago.Cli.Tests.ParserCorpusReviewGovernanceTests",
+          "method": "ExistingByteAdmissionFeedsGovernance",
+          "display": "Carthago.Cli.Tests.ParserCorpusReviewGovernanceTests.ExistingByteAdmissionFeedsGovernance",
+          "multiplicity": 1
+        },
+        {
+          "class": "Carthago.Cli.Tests.ParserCorpusReviewGovernanceTests",
+          "method": "FreezeAndReviewsRequireExactCaseCoverage",
+          "display": "Carthago.Cli.Tests.ParserCorpusReviewGovernanceTests.FreezeAndReviewsRequireExactCaseCoverage",
+          "multiplicity": 1
+        },
+        {
+          "class": "Carthago.Cli.Tests.ParserCorpusReviewGovernanceTests",
+          "method": "FreezeBindsExactLabelAndPartition",
+          "display": "Carthago.Cli.Tests.ParserCorpusReviewGovernanceTests.FreezeBindsExactLabelAndPartition",
+          "multiplicity": 1
+        },
+        {
+          "class": "Carthago.Cli.Tests.ParserCorpusReviewGovernanceTests",
+          "method": "IndependentFreezeRejectsRelatedCasesAcrossPartitions",
+          "display": "Carthago.Cli.Tests.ParserCorpusReviewGovernanceTests.IndependentFreezeRejectsRelatedCasesAcrossPartitions",
+          "multiplicity": 1
+        },
+        {
+          "class": "Carthago.Cli.Tests.ParserCorpusReviewGovernanceTests",
+          "method": "IndependentPinsAreMandatory",
+          "display": "Carthago.Cli.Tests.ParserCorpusReviewGovernanceTests.IndependentPinsAreMandatory",
+          "multiplicity": 1
+        },
+        {
+          "class": "Carthago.Cli.Tests.ParserCorpusReviewGovernanceTests",
+          "method": "MissingByteAdmissionCannotProceed",
+          "display": "Carthago.Cli.Tests.ParserCorpusReviewGovernanceTests.MissingByteAdmissionCannotProceed",
+          "multiplicity": 1
+        },
+        {
+          "class": "Carthago.Cli.Tests.ParserCorpusReviewGovernanceTests",
+          "method": "MissingRightsOrConflictedReviewStaysBlocked",
+          "display": "Carthago.Cli.Tests.ParserCorpusReviewGovernanceTests.MissingRightsOrConflictedReviewStaysBlocked",
+          "multiplicity": 1
+        },
+        {
+          "class": "Carthago.Cli.Tests.ParserCorpusReviewGovernanceTests",
+          "method": "OperationalOriginCannotPassSyntheticGovernance",
+          "display": "Carthago.Cli.Tests.ParserCorpusReviewGovernanceTests.OperationalOriginCannotPassSyntheticGovernance",
+          "multiplicity": 1
+        },
+        {
+          "class": "Carthago.Cli.Tests.ParserCorpusReviewGovernanceTests",
+          "method": "ResourceCeilingAndCancellationAreFailClosed",
+          "display": "Carthago.Cli.Tests.ParserCorpusReviewGovernanceTests.ResourceCeilingAndCancellationAreFailClosed",
+          "multiplicity": 1
+        },
+        {
+          "class": "Carthago.Cli.Tests.ParserCorpusReviewGovernanceTests",
+          "method": "ReviewMustPrecedeFreeze",
+          "display": "Carthago.Cli.Tests.ParserCorpusReviewGovernanceTests.ReviewMustPrecedeFreeze",
+          "multiplicity": 1
+        },
+        {
+          "class": "Carthago.Cli.Tests.ParserCorpusReviewGovernanceTests",
+          "method": "ReviewerMustBeKnownAndDifferentFromCollector",
+          "display": "Carthago.Cli.Tests.ParserCorpusReviewGovernanceTests.ReviewerMustBeKnownAndDifferentFromCollector",
+          "multiplicity": 1
+        },
+        {
+          "class": "Carthago.Cli.Tests.ParserCorpusReviewGovernanceTests",
+          "method": "RevokedReviewerIsBlockedEvenWithValidSignature",
+          "display": "Carthago.Cli.Tests.ParserCorpusReviewGovernanceTests.RevokedReviewerIsBlockedEvenWithValidSignature",
+          "multiplicity": 1
+        },
+        {
+          "class": "Carthago.Cli.Tests.ParserCorpusReviewGovernanceTests",
+          "method": "SignatureAndLabelEvidenceAreBound",
+          "display": "Carthago.Cli.Tests.ParserCorpusReviewGovernanceTests.SignatureAndLabelEvidenceAreBound",
+          "multiplicity": 1
+        },
+        {
+          "class": "Carthago.Cli.Tests.ParserCorpusReviewGovernanceTests",
+          "method": "StaleTrustAndExpiredReviewerAreBlocked",
+          "display": "Carthago.Cli.Tests.ParserCorpusReviewGovernanceTests.StaleTrustAndExpiredReviewerAreBlocked",
+          "multiplicity": 1
+        },
+        {
+          "class": "Carthago.Cli.Tests.ParserCorpusReviewGovernanceTests",
+          "method": "SyntheticReviewAndFreezeRemainNonAuthoritative",
+          "display": "Carthago.Cli.Tests.ParserCorpusReviewGovernanceTests.SyntheticReviewAndFreezeRemainNonAuthoritative",
+          "multiplicity": 1
+        }
+      ]
+    },
+    {
+      "from": "D2A",
+      "to": "D2B",
+      "retained": 760,
+      "added": 18,
+      "removed": 0,
+      "added_identities": [
+        {
+          "class": "Carthago.Cli.Tests.ParserCorpusGovernanceContinuityTests",
+          "method": "BoundsAndCancellationPreventSuccessfulContinuity",
+          "display": "Carthago.Cli.Tests.ParserCorpusGovernanceContinuityTests.BoundsAndCancellationPreventSuccessfulContinuity",
+          "multiplicity": 1
+        },
+        {
+          "class": "Carthago.Cli.Tests.ParserCorpusGovernanceContinuityTests",
+          "method": "EveryCaseRequiresExactlyOneLineageBinding",
+          "display": "Carthago.Cli.Tests.ParserCorpusGovernanceContinuityTests.EveryCaseRequiresExactlyOneLineageBinding",
+          "multiplicity": 1
+        },
+        {
+          "class": "Carthago.Cli.Tests.ParserCorpusGovernanceContinuityTests",
+          "method": "ExistingGovernanceRejectionAndOperationalBlockArePreserved",
+          "display": "Carthago.Cli.Tests.ParserCorpusGovernanceContinuityTests.ExistingGovernanceRejectionAndOperationalBlockArePreserved",
+          "multiplicity": 1
+        },
+        {
+          "class": "Carthago.Cli.Tests.ParserCorpusGovernanceContinuityTests",
+          "method": "ExpiredKeyCanRotateWithoutOverlap",
+          "display": "Carthago.Cli.Tests.ParserCorpusGovernanceContinuityTests.ExpiredKeyCanRotateWithoutOverlap",
+          "multiplicity": 1
+        },
+        {
+          "class": "Carthago.Cli.Tests.ParserCorpusGovernanceContinuityTests",
+          "method": "IndependentHistoryAndHeadPinsRejectTruncationOrRollback",
+          "display": "Carthago.Cli.Tests.ParserCorpusGovernanceContinuityTests.IndependentHistoryAndHeadPinsRejectTruncationOrRollback",
+          "multiplicity": 1
+        },
+        {
+          "class": "Carthago.Cli.Tests.ParserCorpusGovernanceContinuityTests",
+          "method": "LineageAndRegistryPinsAreIndependentAndExact",
+          "display": "Carthago.Cli.Tests.ParserCorpusGovernanceContinuityTests.LineageAndRegistryPinsAreIndependentAndExact",
+          "multiplicity": 1
+        },
+        {
+          "class": "Carthago.Cli.Tests.ParserCorpusGovernanceContinuityTests",
+          "method": "LineageBindsArtifactRolesAndCaseMetadata",
+          "display": "Carthago.Cli.Tests.ParserCorpusGovernanceContinuityTests.LineageBindsArtifactRolesAndCaseMetadata",
+          "multiplicity": 1
+        },
+        {
+          "class": "Carthago.Cli.Tests.ParserCorpusGovernanceContinuityTests",
+          "method": "NewReviewerActivationCannotBeBackdated",
+          "display": "Carthago.Cli.Tests.ParserCorpusGovernanceContinuityTests.NewReviewerActivationCannotBeBackdated",
+          "multiplicity": 1
+        },
+        {
+          "class": "Carthago.Cli.Tests.ParserCorpusGovernanceContinuityTests",
+          "method": "PinnedHistoryAndExactLineageRemainSynthetic",
+          "display": "Carthago.Cli.Tests.ParserCorpusGovernanceContinuityTests.PinnedHistoryAndExactLineageRemainSynthetic",
+          "multiplicity": 1
+        },
+        {
+          "class": "Carthago.Cli.Tests.ParserCorpusGovernanceContinuityTests",
+          "method": "RealByteVerifierAndD2AFeedContinuity",
+          "display": "Carthago.Cli.Tests.ParserCorpusGovernanceContinuityTests.RealByteVerifierAndD2AFeedContinuity",
+          "multiplicity": 1
+        },
+        {
+          "class": "Carthago.Cli.Tests.ParserCorpusGovernanceContinuityTests",
+          "method": "RelatedRootOrArtifactCannotCrossIndependentCases",
+          "display": "Carthago.Cli.Tests.ParserCorpusGovernanceContinuityTests.RelatedRootOrArtifactCannotCrossIndependentCases",
+          "multiplicity": 1
+        },
+        {
+          "class": "Carthago.Cli.Tests.ParserCorpusGovernanceContinuityTests",
+          "method": "RetainedDatasetRootsAndArtifactsCannotBeReused",
+          "display": "Carthago.Cli.Tests.ParserCorpusGovernanceContinuityTests.RetainedDatasetRootsAndArtifactsCannotBeReused",
+          "multiplicity": 1
+        },
+        {
+          "class": "Carthago.Cli.Tests.ParserCorpusGovernanceContinuityTests",
+          "method": "RetiredKeyCannotReturnAfterRotation",
+          "display": "Carthago.Cli.Tests.ParserCorpusGovernanceContinuityTests.RetiredKeyCannotReturnAfterRotation",
+          "multiplicity": 1
+        },
+        {
+          "class": "Carthago.Cli.Tests.ParserCorpusGovernanceContinuityTests",
+          "method": "ReviewerTombstonesCannotBeDroppedOrRenamed",
+          "display": "Carthago.Cli.Tests.ParserCorpusGovernanceContinuityTests.ReviewerTombstonesCannotBeDroppedOrRenamed",
+          "multiplicity": 1
+        },
+        {
+          "class": "Carthago.Cli.Tests.ParserCorpusGovernanceContinuityTests",
+          "method": "RevocationIsStickyAcrossSnapshots",
+          "display": "Carthago.Cli.Tests.ParserCorpusGovernanceContinuityTests.RevocationIsStickyAcrossSnapshots",
+          "multiplicity": 1
+        },
+        {
+          "class": "Carthago.Cli.Tests.ParserCorpusGovernanceContinuityTests",
+          "method": "SameKeyWindowCannotBeExtended",
+          "display": "Carthago.Cli.Tests.ParserCorpusGovernanceContinuityTests.SameKeyWindowCannotBeExtended",
+          "multiplicity": 1
+        },
+        {
+          "class": "Carthago.Cli.Tests.ParserCorpusGovernanceContinuityTests",
+          "method": "SnapshotBytesCannotChangeUnderRetainedPins",
+          "display": "Carthago.Cli.Tests.ParserCorpusGovernanceContinuityTests.SnapshotBytesCannotChangeUnderRetainedPins",
+          "multiplicity": 1
+        },
+        {
+          "class": "Carthago.Cli.Tests.ParserCorpusGovernanceContinuityTests",
+          "method": "TrustHistoryMustBeChronologicalAndSameCampaign",
+          "display": "Carthago.Cli.Tests.ParserCorpusGovernanceContinuityTests.TrustHistoryMustBeChronologicalAndSameCampaign",
+          "multiplicity": 1
+        }
+      ]
+    },
+    {
+      "from": "D2B",
+      "to": "D2C",
+      "retained": 778,
+      "added": 18,
+      "removed": 0,
+      "added_identities": [
+        {
+          "class": "Carthago.Cli.Tests.ParserCorpusAdmissionLedgerTests",
+          "method": "CancelledAndOversizedInputCannotCommit",
+          "display": "Carthago.Cli.Tests.ParserCorpusAdmissionLedgerTests.CancelledAndOversizedInputCannotCommit",
+          "multiplicity": 1
+        },
+        {
+          "class": "Carthago.Cli.Tests.ParserCorpusAdmissionLedgerTests",
+          "method": "ChangedCorpusCannotBeCommitted",
+          "display": "Carthago.Cli.Tests.ParserCorpusAdmissionLedgerTests.ChangedCorpusCannotBeCommitted",
+          "multiplicity": 1
+        },
+        {
+          "class": "Carthago.Cli.Tests.ParserCorpusAdmissionLedgerTests",
+          "method": "CompetingWriterCannotCommit",
+          "display": "Carthago.Cli.Tests.ParserCorpusAdmissionLedgerTests.CompetingWriterCannotCommit",
+          "multiplicity": 1
+        },
+        {
+          "class": "Carthago.Cli.Tests.ParserCorpusAdmissionLedgerTests",
+          "method": "CorruptedEntryCannotRecover",
+          "display": "Carthago.Cli.Tests.ParserCorpusAdmissionLedgerTests.CorruptedEntryCannotRecover",
+          "multiplicity": 1
+        },
+        {
+          "class": "Carthago.Cli.Tests.ParserCorpusAdmissionLedgerTests",
+          "method": "FirstCommitAndPinnedRecovery",
+          "display": "Carthago.Cli.Tests.ParserCorpusAdmissionLedgerTests.FirstCommitAndPinnedRecovery",
+          "multiplicity": 1
+        },
+        {
+          "class": "Carthago.Cli.Tests.ParserCorpusAdmissionLedgerTests",
+          "method": "GapAndUnexpectedFileAreRejected",
+          "display": "Carthago.Cli.Tests.ParserCorpusAdmissionLedgerTests.GapAndUnexpectedFileAreRejected",
+          "multiplicity": 1
+        },
+        {
+          "class": "Carthago.Cli.Tests.ParserCorpusAdmissionLedgerTests",
+          "method": "InterruptedPendingFileIsNotAdoptedOrDeleted",
+          "display": "Carthago.Cli.Tests.ParserCorpusAdmissionLedgerTests.InterruptedPendingFileIsNotAdoptedOrDeleted",
+          "multiplicity": 1
+        },
+        {
+          "class": "Carthago.Cli.Tests.ParserCorpusAdmissionLedgerTests",
+          "method": "InvalidIndependentRegistryPinCannotCommit",
+          "display": "Carthago.Cli.Tests.ParserCorpusAdmissionLedgerTests.InvalidIndependentRegistryPinCannotCommit",
+          "multiplicity": 1
+        },
+        {
+          "class": "Carthago.Cli.Tests.ParserCorpusAdmissionLedgerTests",
+          "method": "InvalidLineagePinCannotCommit",
+          "display": "Carthago.Cli.Tests.ParserCorpusAdmissionLedgerTests.InvalidLineagePinCannotCommit",
+          "multiplicity": 1
+        },
+        {
+          "class": "Carthago.Cli.Tests.ParserCorpusAdmissionLedgerTests",
+          "method": "MissingByteAdmissionCannotCommit",
+          "display": "Carthago.Cli.Tests.ParserCorpusAdmissionLedgerTests.MissingByteAdmissionCannotCommit",
+          "multiplicity": 1
+        },
+        {
+          "class": "Carthago.Cli.Tests.ParserCorpusAdmissionLedgerTests",
+          "method": "MissingCommittedEntryCannotRollBackPinnedHead",
+          "display": "Carthago.Cli.Tests.ParserCorpusAdmissionLedgerTests.MissingCommittedEntryCannotRollBackPinnedHead",
+          "multiplicity": 1
+        },
+        {
+          "class": "Carthago.Cli.Tests.ParserCorpusAdmissionLedgerTests",
+          "method": "MissingHeadPinIsBlocked",
+          "display": "Carthago.Cli.Tests.ParserCorpusAdmissionLedgerTests.MissingHeadPinIsBlocked",
+          "multiplicity": 1
+        },
+        {
+          "class": "Carthago.Cli.Tests.ParserCorpusAdmissionLedgerTests",
+          "method": "RealByteAdmissionAndGovernanceCommit",
+          "display": "Carthago.Cli.Tests.ParserCorpusAdmissionLedgerTests.RealByteAdmissionAndGovernanceCommit",
+          "multiplicity": 1
+        },
+        {
+          "class": "Carthago.Cli.Tests.ParserCorpusAdmissionLedgerTests",
+          "method": "RegistryCannotBeResetAfterCommit",
+          "display": "Carthago.Cli.Tests.ParserCorpusAdmissionLedgerTests.RegistryCannotBeResetAfterCommit",
+          "multiplicity": 1
+        },
+        {
+          "class": "Carthago.Cli.Tests.ParserCorpusAdmissionLedgerTests",
+          "method": "ReplayedLineageCannotAppend",
+          "display": "Carthago.Cli.Tests.ParserCorpusAdmissionLedgerTests.ReplayedLineageCannotAppend",
+          "multiplicity": 1
+        },
+        {
+          "class": "Carthago.Cli.Tests.ParserCorpusAdmissionLedgerTests",
+          "method": "SecondDistinctDatasetAppendsWithoutChangingPredecessor",
+          "display": "Carthago.Cli.Tests.ParserCorpusAdmissionLedgerTests.SecondDistinctDatasetAppendsWithoutChangingPredecessor",
+          "multiplicity": 1
+        },
+        {
+          "class": "Carthago.Cli.Tests.ParserCorpusAdmissionLedgerTests",
+          "method": "StaleExpectedHeadCannotOverwrite",
+          "display": "Carthago.Cli.Tests.ParserCorpusAdmissionLedgerTests.StaleExpectedHeadCannotOverwrite",
+          "multiplicity": 1
+        },
+        {
+          "class": "Carthago.Cli.Tests.ParserCorpusAdmissionLedgerTests",
+          "method": "TrustHistoryCannotBeTruncatedAfterCommit",
+          "display": "Carthago.Cli.Tests.ParserCorpusAdmissionLedgerTests.TrustHistoryCannotBeTruncatedAfterCommit",
+          "multiplicity": 1
+        }
+      ]
+    }
+  ],
+  "raw_execution_records_recounted": 33255,
+  "historical_manifest_payloads_verified": 80,
+  "combined_inventory": 15888,
+  "new_product_tests": 0,
+  "production_source_delta": 0,
+  "original_C4_raw_rechecked": false,
+  "full_nq2_accepted": false,
+  "operational_authority": false,
+  "permanent_G_transfer": false,
+  "publication_performed": false,
+  "limitations": [
+    "Host Git tree and absent paths verified by host receipt, pins cross-checked against original audit inputs and preceding GitHub blob audit; not a new local Git checkout here.",
+    "Only six supplied raw reports; no fresh C4 raw baseline reconciliation.",
+    "No product execution, operational holdout scoring, external approval, or guest qualification.",
+    "G: transfer suspended."
+  ]
+}

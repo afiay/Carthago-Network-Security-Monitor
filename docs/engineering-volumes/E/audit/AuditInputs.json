@@ -1,0 +1,119 @@
+{
+  "schema": "carthago.e-preservation-inputs.v1",
+  "baseline": "0076c0038edba4292a9e663311ce45d811018462",
+  "anchor": "e7b6d947345189094c054a64ec38890878dd0a0c",
+  "pins": {
+    "docs/holdout-evaluation-manifest.json": "a710671ad9dc8a748c8064e388635ca7cbf99f9f",
+    "docs/holdout-evaluation-v2-manifest.json": "5ba2fec4be7bd7220cebb9d874aadaf9311ceff7",
+    "Carthago/Services/ParserRateCorpus.cs": "0263a7bacce968b5686df73380bf386b8e798e99",
+    "Carthago/Services/ParserRateEvaluation.cs": "c1dfd71781a9fe131d1ed95b611b5e81fab22946",
+    "scripts/HoldoutV2Provenance.psm1": "b30abb5ff63e21ff79263366be5aebe2e4df7f60",
+    "scripts/HoldoutV2CandidatePublisher.psm1": "344a207f16e09790157628ce580cc4044593df99",
+    "scripts/HoldoutV2WireReplayBridge.psm1": "7cf84da3d5d9f53caf21ae508e1e103ee85b53f1",
+    "scripts/inspect-holdout-v2-readiness.ps1": "3305562a9985377bdbd9e1e2edb96df9dd5bd1d6",
+    "scripts/verify-all-rule-batches.ps1": "64717fe65c404e18ec868a5087dd49092c4e3181",
+    "docs/05-detection-quality/holdout/HOLDOUT_V2_PROTOCOL.md": "1ad99b90463c9a4119171dd6f57fe6e882bc794d"
+  },
+  "samples": {
+    "Tests/RuleReplayHoldout/benign/holdout-r102-acme-long-txt-verification.json": "ffcb51d7b4eb75bfe16a015e9b77e56cdeca9747",
+    "Tests/RuleReplayHoldout/benign/holdout-r102-office-dns-mixed-a-aaaa.json": "cf93797bea6b881bff4c6fa7e2fc38703b9c0988",
+    "Tests/RuleReplayHoldout/benign/holdout-r118-camera-nondefault-basic.json": "f72836971898e2264600c3da98e2afe4d04576c4",
+    "Tests/RuleReplayHoldout/benign/holdout-r118-nvr-mismatched-host-with-auth.json": "3093e132f202def0535eb1cf407bc7ead5349ffd",
+    "Tests/RuleReplayHoldout/benign/holdout-r163-ec2-cloud-init-maintenance.json": "bda3db3c92f6974c5f52b8f9eb89888aec520a50",
+    "Tests/RuleReplayHoldout/benign/holdout-r163-gcp-identity-email-lookup.json": "9bb44da0a4d3350480379c3ca75e05c973fd6d78",
+    "Tests/RuleReplayHoldout/malicious/holdout-r102-multistage-encoded-txt.json": "4997b6cf9b9b52b89155af1c5d0a86ff9f16ddc1",
+    "Tests/RuleReplayHoldout/malicious/holdout-r102-second-client-encoded-txt.json": "07aef90e024e12bd404fbaeb0fbef7d2e3b33bcb",
+    "Tests/RuleReplayHoldout/malicious/holdout-r118-embedded-camera-default-root.json": "54d4604c480205ae3161f365cf09b77881631997",
+    "Tests/RuleReplayHoldout/malicious/holdout-r118-router-default-guest.json": "f7d569cf9fcdcadaf1bfc451f5f35ddaa54405f6",
+    "Tests/RuleReplayHoldout/malicious/holdout-r163-gcp-unapproved-head-token.json": "d668d6af55dea5668b1c91451627421dca44c2da",
+    "Tests/RuleReplayHoldout/malicious/holdout-r163-userhome-guest-agent-spoof.json": "c9a962677cac93119cf73480df7eaf6c2b54515b"
+  },
+  "archives": {
+    "R1": {
+      "archive": "M10.4d.4-D1C5-CleanupSuccessor-R1-20261210T221820802886Z-Regression-20261210T223953743709Z.zip",
+      "sha256": "9BFA63F422072BC95055EA88F3B7A6D9E43E89A86D8E1CFA96BA9192EDA88B51",
+      "manifest_count": 18,
+      "reports": {
+        "CLI/regression.trx": {
+          "total": 743,
+          "definition_fallbacks": 0,
+          "failed": 0,
+          "skipped": 0,
+          "distinct": 742,
+          "sha256": "326D1A35EA6176F2FD927C90B25738FB523415B6808F11691E93F91046609E56"
+        },
+        "Windows/regression.trx": {
+          "total": 15086,
+          "definition_fallbacks": 0,
+          "failed": 0,
+          "skipped": 0,
+          "distinct": 15078,
+          "sha256": "1FC630EA47CB0296EE6DD95AA11AC7A3251C3D4311CA76DD14D9A7F10889F431"
+        }
+      }
+    },
+    "R2": {
+      "archive": "M10.4d.4-D1C5-DesktopShutdown-R2-20261210T231243869741Z-FinalManaged-20261210T232711528992Z.zip",
+      "sha256": "15F2F1966BD3D50C32EF2C1ACDE2E8504BC17FB1AE037536C6E2C6A96C5669C4",
+      "manifest_count": 10,
+      "reports": {
+        "Windows/regression.trx": {
+          "total": 15092,
+          "definition_fallbacks": 0,
+          "failed": 0,
+          "skipped": 0,
+          "distinct": 15084,
+          "sha256": "1BA50C9A5CC7E343306A1057817F0555E599A8367C4B89B6053E1BE62356956D"
+        }
+      }
+    },
+    "D2A": {
+      "archive": "M10.4d.4-D2A-20261211T110228686379Z.zip",
+      "sha256": "7B4FA40A71865EA74112F9E47D70DC446E3E9FF4C6F2534600F1D341A6BCF089",
+      "manifest_count": 17,
+      "reports": {
+        "regression.trx": {
+          "total": 760,
+          "definition_fallbacks": 0,
+          "failed": 0,
+          "skipped": 0,
+          "distinct": 759,
+          "sha256": "16DF78ACC475D6062A18266835CE247F4C377CCD3FB59C76FC792FA6DB5FF86D"
+        }
+      }
+    },
+    "D2B": {
+      "archive": "M10.4d.4-D2B-20261211T113754418548Z.zip",
+      "sha256": "57BF78AFE78B7E24F2E5B9ED19C6825296AAE93E3234EF91574E8E2F5CEAF31E",
+      "manifest_count": 17,
+      "reports": {
+        "regression.trx": {
+          "total": 778,
+          "definition_fallbacks": 0,
+          "failed": 0,
+          "skipped": 0,
+          "distinct": 777,
+          "sha256": "1E443C3EBBAFCC192CC9D6C0FBE1EB82527BA93BC1E6C9193578DEE5764E04C6"
+        }
+      }
+    },
+    "D2C": {
+      "archive": "M10.4d.4-D2C-HF1-20261211T125733322427Z.zip",
+      "sha256": "5BAA389796EED41C651E1164E0751482EB450C76E9D08DA2095583D80B2057FD",
+      "manifest_count": 18,
+      "reports": {
+        "regression.trx": {
+          "total": 796,
+          "definition_fallbacks": 0,
+          "failed": 0,
+          "skipped": 0,
+          "distinct": 795,
+          "sha256": "AF05EA7D27F587F7F70496D64B0A1D99A5E3B37342CD8EC0F96A526F6A1A794E"
+        }
+      }
+    }
+  },
+  "disposition": "STATIC_AND_RETAINED_EVIDENCE_REVIEW_ONLY",
+  "historical_C4_raw_rechecked": false,
+  "operational_authority": false
+}
