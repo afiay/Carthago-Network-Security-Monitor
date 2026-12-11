@@ -1,0 +1,112 @@
+{
+  "schema": "carthago.nq2.desktop-fresh-build.independent-review.v1",
+  "date": "2026-12-11",
+  "disposition": "INDEPENDENT_ACCEPTED_FRESH_BINARY_MANAGED_DESKTOP_WITNESSES_FULL_NQ2_OPEN",
+  "predecessor": "ea75ae8895a4b2d6ec659b5945f5c730ab2af59a",
+  "source_commit": "509e220772776ebdb87798895b5ca108728368b3",
+  "source_tree": "138f597b27d2f5f93b8e597e658f0c615c64e389",
+  "inventory_tree_independently_reconstructed": true,
+  "source_files": 3635,
+  "source_bytes": 116435013,
+  "source_after_build_verified_owner_reported": 3635,
+  "archive": {
+    "name": "NQ2-DesktopFreshBuild-HF1-20261211T213613344929Z-e9af2696.zip",
+    "bytes": 534521,
+    "sha256": "77BFD9F1C81D630971540A18A4311BF4BCC1ABBE4991C85E8883C5896D5D4443",
+    "manifest_payloads_verified": 32
+  },
+  "prior_failures": [
+    {
+      "name": "NQ2-DesktopFreshBuild-20261211T212937969661Z-6fd37e54.zip",
+      "sha256": "87C3D04EB800687912679C15BDBB6B04B797F8EE5AD22FEBE70001C90AFC3157",
+      "manifest_payloads_verified": 14,
+      "blocker": "Unexpected source archive member: .github/workflows/carthago-detection-quality.yml"
+    },
+    {
+      "name": "NQ2-DesktopLifecycle-20261211T211742438218Z-a340c4f8.zip",
+      "sha256": "F2BB40A8100CDD66E59A4A0015C10D8B63624FA7DE60017EC2FC39978BA22307",
+      "manifest_payloads_verified": 22,
+      "blocker": "No exact historical binary set in approved searched locations"
+    }
+  ],
+  "sdk": "9.0.321",
+  "runtime": "8.0.34",
+  "command_receipts_passed": 8,
+  "product_builds": 1,
+  "witness_builds": 1,
+  "product_build_elapsed_ms": 156970.9042,
+  "witness_build_elapsed_ms": 14962.5493,
+  "compiler_warnings": 0,
+  "compiler_errors": 0,
+  "source_growth_bytes": 0,
+  "source_growth_lines": 0,
+  "candidate": {
+    "sha256": "26E2EE54C7D2388BB54232A36056804627BD4AB78C207B3BBACCA8202B95C87F",
+    "mvid": "f782819c-f8f1-4d16-a150-136834f59cbd",
+    "staged_files": 155,
+    "staged_bytes": 262886177,
+    "staged_pins_sha256": "9D22E37AD041A3C4EFD95228EDD1F469D450609BCA7B51FA49143D930268A5BA",
+    "source_inventory_sha256": "EF34AE20175E63AAE667FBD93F2540D176814FA4F5680EDE9A11CE90783EA6CD",
+    "witness_sha256": "F948E85CA5403CE0D93DE8D98D9970368D0809E1AEB9CC208170D63CF92A3E87",
+    "host_workspace_retained_reported": "CarthagoNQ2FreshWork-f2bed40495824cd78417884b7c7f2c32",
+    "historical_binary_acceptance_inherited": false
+  },
+  "cases": [
+    {
+      "id": "NQ2-MD-01",
+      "pid": 25832,
+      "exit_code": 0,
+      "events": 9,
+      "elapsed_ms": 2555.7101,
+      "supervisor_elapsed_ms": 5512.6186,
+      "cleanup_pending_at_ms": 1000.1826,
+      "dispatcher_marker_at_ms": 1022.9438,
+      "cleanup_confirmed_at_ms": 1058.3497,
+      "delivered": 1,
+      "skipped": 0,
+      "batches": 1,
+      "workers_completed": 4,
+      "reader_completed": true,
+      "stable_completion": true,
+      "staged_loaded_disk_pins_matched": 10,
+      "framework_observed": 41,
+      "separate_witness": 1
+    },
+    {
+      "id": "NQ2-MD-02",
+      "pid": 23608,
+      "exit_code": 0,
+      "events": 9,
+      "elapsed_ms": 1582.1424,
+      "supervisor_elapsed_ms": 3459.1612,
+      "cleanup_pending_at_ms": 471.2081,
+      "dispatcher_marker_at_ms": 485.8905,
+      "cleanup_confirmed_at_ms": 514.0492,
+      "delivered": 0,
+      "skipped": 1,
+      "batches": 1,
+      "workers_completed": 4,
+      "reader_completed": true,
+      "stable_completion": true,
+      "staged_loaded_disk_pins_matched": 10,
+      "framework_observed": 41,
+      "separate_witness": 1
+    }
+  ],
+  "historical_regression_inventory": 15904,
+  "historical_regression_reruns": 0,
+  "native_capture_execution": false,
+  "actual_main_window_launched": false,
+  "production_reservation_used": false,
+  "full_nq2_accepted": false,
+  "operational_authority": false,
+  "G_access_authorized": false,
+  "pdf_revision": 9,
+  "limitations": [
+    "Independent review of archived records, not independent host execution.",
+    "Candidate production assembly bytes and entire staged deployment are retained on the host, not included in the review ZIP; disk hash reports reconcile with recorded pins, not memory attestation.",
+    "Reflection fixture inserts synthetic record into UI channel; no packet parsing or native interface exercised.",
+    "Dispatcher gate closure is not actual MainWindow closure; sink disposal not qualified.",
+    "No actual native failure, device recovery or operational qualification; historical regression evidence applies to its original binaries."
+  ]
+}
