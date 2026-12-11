@@ -1,0 +1,1509 @@
+{
+  "disposition": "R2_MANAGED_BASELINE_FROZEN_FULL_NQ2_OPEN",
+  "tree": "1194bfc7cceca753c00b51b6ec3a25ef0eb78369",
+  "windows_run_id": "9a9278ad-f5c6-4bb0-a450-3eda61b2ef08",
+  "windows_trx_sha256": "1BA50C9A5CC7E343306A1057817F0555E599A8367C4B89B6053E1BE62356956D",
+  "windows_pass": 15092,
+  "historical_r1_cli_pass": 743,
+  "combined_inventory": 15835,
+  "selected_r2_executions": 120,
+  "crosswalk": [
+    {
+      "test": "Carthago.Tests.ActiveNpcapCoordinationTests.CancellationAwaitsCleanupBeforeRelease",
+      "group": "ActiveNpcapCoordinationTests",
+      "requirements": [
+        "NQ2-07",
+        "NQ2-08"
+      ],
+      "execution_id": "393c4396-5c30-4fbd-b80d-fd76946e5e9d",
+      "test_id": "58349600-561a-c8b0-8d1a-3c911745f06c",
+      "duration": "00:00:00.0015768",
+      "outcome": "Passed"
+    },
+    {
+      "test": "Carthago.Tests.ActiveNpcapCoordinationTests.SharedVerifiedReleaseClosesAdmissionAndReleasesReservation",
+      "group": "ActiveNpcapCoordinationTests",
+      "requirements": [
+        "NQ2-07",
+        "NQ2-08"
+      ],
+      "execution_id": "c2bc1289-997e-4bd4-ae62-4e0cc744518d",
+      "test_id": "0236f28d-81f0-9c86-167e-8e135013ca9b",
+      "duration": "00:00:00.0015724",
+      "outcome": "Passed"
+    },
+    {
+      "test": "Carthago.Tests.ActiveNpcapCoordinationTests.SharedDrainFailureNeverInvokesNativeRelease",
+      "group": "ActiveNpcapCoordinationTests",
+      "requirements": [
+        "NQ2-07",
+        "NQ2-08"
+      ],
+      "execution_id": "b431d69c-3de2-456b-bf1f-ba6f945dcca5",
+      "test_id": "2d76e8f7-031e-fafc-d802-47ba522d1402",
+      "duration": "00:00:00.0015717",
+      "outcome": "Passed"
+    },
+    {
+      "test": "Carthago.Tests.ActiveNpcapCoordinationTests.UnverifiedNativeReleaseQuarantinesReservation(failure: \"close\")",
+      "group": "ActiveNpcapCoordinationTests",
+      "requirements": [
+        "NQ2-07",
+        "NQ2-08"
+      ],
+      "execution_id": "a7c9cd20-ba1d-4fbc-8629-730299abf124",
+      "test_id": "ed2f0e4e-c61a-69de-6c0a-a11906a99d0e",
+      "duration": "00:00:00.0002941",
+      "outcome": "Passed"
+    },
+    {
+      "test": "Carthago.Tests.ActiveNpcapCoordinationTests.ContentionPreventsOpenAndCleanupOfUnownedDevice",
+      "group": "ActiveNpcapCoordinationTests",
+      "requirements": [
+        "NQ2-07",
+        "NQ2-08"
+      ],
+      "execution_id": "b2694c16-0dd3-4065-8ab4-22afae485c10",
+      "test_id": "f3b8b0b7-a0a5-60ff-137d-53e8e60d9072",
+      "duration": "00:00:00.0014473",
+      "outcome": "Passed"
+    },
+    {
+      "test": "Carthago.Tests.ActiveNpcapCoordinationTests.UnverifiedNativeReleaseQuarantinesReservation(failure: \"join\")",
+      "group": "ActiveNpcapCoordinationTests",
+      "requirements": [
+        "NQ2-07",
+        "NQ2-08"
+      ],
+      "execution_id": "b8ebe146-957c-494c-928a-3c19ad52ba71",
+      "test_id": "6b756f55-6082-831c-779a-0974666a70c8",
+      "duration": "00:00:00.0027650",
+      "outcome": "Passed"
+    },
+    {
+      "test": "Carthago.Tests.ActiveNpcapCoordinationTests.SharedReleaseExceptionQuarantinesReservation",
+      "group": "ActiveNpcapCoordinationTests",
+      "requirements": [
+        "NQ2-07",
+        "NQ2-08"
+      ],
+      "execution_id": "78a8e263-a130-413f-bf3a-ff1df4bd5ae5",
+      "test_id": "4f529753-5b06-9c82-e37d-6454923eb3a2",
+      "duration": "00:00:00.0031606",
+      "outcome": "Passed"
+    },
+    {
+      "test": "Carthago.Tests.ActiveNpcapCoordinationTests.PartialOpenFailureStillCleansUpAndReleases",
+      "group": "ActiveNpcapCoordinationTests",
+      "requirements": [
+        "NQ2-07",
+        "NQ2-08"
+      ],
+      "execution_id": "460ef9b5-117d-4484-be0d-f87307497cd3",
+      "test_id": "9bfa18a0-089b-4df9-fab9-43184c00c608",
+      "duration": "00:00:00.0032527",
+      "outcome": "Passed"
+    },
+    {
+      "test": "Carthago.Tests.ActiveNpcapCoordinationTests.PreCancelledOperationDoesNotAcquire",
+      "group": "ActiveNpcapCoordinationTests",
+      "requirements": [
+        "NQ2-07",
+        "NQ2-08"
+      ],
+      "execution_id": "2ad520a4-e0df-4b58-9d10-640b6d0cfe68",
+      "test_id": "dcb1619c-c15f-c41e-b94e-e9c6d061040a",
+      "duration": "00:00:00.0011546",
+      "outcome": "Passed"
+    },
+    {
+      "test": "Carthago.Tests.ActiveNpcapCoordinationTests.ReservationHeldAcrossOperationAndCleanupThenReleased",
+      "group": "ActiveNpcapCoordinationTests",
+      "requirements": [
+        "NQ2-07",
+        "NQ2-08"
+      ],
+      "execution_id": "f4c64044-c822-4fa1-9acd-5878fd9ed3c3",
+      "test_id": "0a32de38-fdac-11ef-2661-de8161aeb1b6",
+      "duration": "00:00:00.0061199",
+      "outcome": "Passed"
+    },
+    {
+      "test": "Carthago.Tests.ActiveNpcapCoordinationTests.SharedPreStartFailureReleasesOnlyAfterSafeCleanup",
+      "group": "ActiveNpcapCoordinationTests",
+      "requirements": [
+        "NQ2-07",
+        "NQ2-08"
+      ],
+      "execution_id": "c07d65e5-df33-4dc1-9b5e-ef2185598692",
+      "test_id": "fc49dbbb-5cb5-0f47-d068-3cb6876f8353",
+      "duration": "00:00:00.0015462",
+      "outcome": "Passed"
+    },
+    {
+      "test": "Carthago.Tests.ActiveNpcapCoordinationTests.UnverifiedNativeReleaseQuarantinesReservation(failure: \"stop\")",
+      "group": "ActiveNpcapCoordinationTests",
+      "requirements": [
+        "NQ2-07",
+        "NQ2-08"
+      ],
+      "execution_id": "216fa77e-a28f-4a05-802e-3c127043c96a",
+      "test_id": "0da2fa32-405e-0843-eb5f-d9e3f20f70b7",
+      "duration": "00:00:00.0004990",
+      "outcome": "Passed"
+    },
+    {
+      "test": "Carthago.Tests.NpcapCallbackSessionTests.UnbalancedReleaseInvalidatesWithoutNegativeCount",
+      "group": "NpcapCallbackSessionTests",
+      "requirements": [
+        "NQ2-04",
+        "NQ2-08"
+      ],
+      "execution_id": "06f9e58c-96e1-425d-850f-aeef13b68d68",
+      "test_id": "adf9da66-91b8-c1d2-5423-076d56b15906",
+      "duration": "00:00:00.0002211",
+      "outcome": "Passed"
+    },
+    {
+      "test": "Carthago.Tests.NpcapCallbackSessionTests.CancelledSyntheticProducerCannotAuthorizeFinalization",
+      "group": "NpcapCallbackSessionTests",
+      "requirements": [
+        "NQ2-04",
+        "NQ2-08"
+      ],
+      "execution_id": "03b313a5-2740-4b5a-8652-d9ac94c3f9a2",
+      "test_id": "75710315-929b-790e-882a-515b995473b2",
+      "duration": "00:00:00.0001320",
+      "outcome": "Passed"
+    },
+    {
+      "test": "Carthago.Tests.NpcapCallbackSessionTests.DrainBudgetRejectsUnboundedAndNegativeWaits",
+      "group": "NpcapCallbackSessionTests",
+      "requirements": [
+        "NQ2-04",
+        "NQ2-08"
+      ],
+      "execution_id": "bb2cc4f4-9cc4-43a4-b001-acf1f7036033",
+      "test_id": "0507ca84-6de8-144b-2133-b81c53114b66",
+      "duration": "00:00:00.0006139",
+      "outcome": "Passed"
+    },
+    {
+      "test": "Carthago.Tests.NpcapCallbackSessionTests.SuccessfulNativeCleanupDoesNotEstablishTermination",
+      "group": "NpcapCallbackSessionTests",
+      "requirements": [
+        "NQ2-04",
+        "NQ2-08"
+      ],
+      "execution_id": "27e2dcbb-8b1d-4004-b484-9e5551cc9dca",
+      "test_id": "440318e0-26f2-205c-c20e-2479a74643da",
+      "duration": "00:00:00.0002844",
+      "outcome": "Passed"
+    },
+    {
+      "test": "Carthago.Tests.NpcapCallbackSessionTests.PriorSubscriptionCannotEnterReplacementEvenWithSameSessionIdentity",
+      "group": "NpcapCallbackSessionTests",
+      "requirements": [
+        "NQ2-04",
+        "NQ2-08"
+      ],
+      "execution_id": "279a7585-12a2-4882-9468-a50cb8766d08",
+      "test_id": "c4e15495-2397-e18c-ce17-efc551a98401",
+      "duration": "00:00:00.0002587",
+      "outcome": "Passed"
+    },
+    {
+      "test": "Carthago.Tests.NpcapCallbackSessionTests.ActiveEmptyIsNotQuiescent",
+      "group": "NpcapCallbackSessionTests",
+      "requirements": [
+        "NQ2-04",
+        "NQ2-08"
+      ],
+      "execution_id": "6348752b-995c-41f5-9bac-a52d761b059b",
+      "test_id": "76056032-d088-a841-69e1-be22f00a8d96",
+      "duration": "00:00:00.0002213",
+      "outcome": "Passed"
+    },
+    {
+      "test": "Carthago.Tests.NpcapCallbackSessionTests.LateArrivalAfterSyntheticProofRevokesEligibility",
+      "group": "NpcapCallbackSessionTests",
+      "requirements": [
+        "NQ2-04",
+        "NQ2-08"
+      ],
+      "execution_id": "38ddd933-c070-42cd-86a9-04419ce0cb81",
+      "test_id": "0729e4f3-50b4-b621-9181-3fea70776db7",
+      "duration": "00:00:00.0002709",
+      "outcome": "Passed"
+    },
+    {
+      "test": "Carthago.Tests.NpcapCallbackSessionTests.PrematureNativeCleanupReportFailsClosed",
+      "group": "NpcapCallbackSessionTests",
+      "requirements": [
+        "NQ2-04",
+        "NQ2-08"
+      ],
+      "execution_id": "8a7759b7-cdaf-4156-83dd-77032bcb35ec",
+      "test_id": "d8477da9-8f94-4fac-3501-3f0ddf1042b2",
+      "duration": "00:00:00.0003061",
+      "outcome": "Passed"
+    },
+    {
+      "test": "Carthago.Tests.NpcapCallbackSessionTests.FaultedSyntheticProducerCannotAuthorizeFinalization",
+      "group": "NpcapCallbackSessionTests",
+      "requirements": [
+        "NQ2-04",
+        "NQ2-08"
+      ],
+      "execution_id": "724a423d-b13f-4cfc-be86-cfb26b20dd28",
+      "test_id": "b621de90-3d59-c12e-99f9-57fe2a520b4b",
+      "duration": "00:00:00.0001854",
+      "outcome": "Passed"
+    },
+    {
+      "test": "Carthago.Tests.NpcapCallbackSessionTests.ConcurrentDrainWaitersShareOneClosedBoundary",
+      "group": "NpcapCallbackSessionTests",
+      "requirements": [
+        "NQ2-04",
+        "NQ2-08"
+      ],
+      "execution_id": "34598f75-764f-48bb-ae1b-bab1833fa037",
+      "test_id": "16c43e88-a5e8-9eff-b13a-39251d9f5428",
+      "duration": "00:00:00.0054596",
+      "outcome": "Passed"
+    },
+    {
+      "test": "Carthago.Tests.NpcapCallbackSessionTests.ExceptionPathReleasesInFinally",
+      "group": "NpcapCallbackSessionTests",
+      "requirements": [
+        "NQ2-04",
+        "NQ2-08"
+      ],
+      "execution_id": "17864a64-f282-4572-84c9-b477a026b21d",
+      "test_id": "e8102c4f-2998-44f9-1bf7-e8f589a0744b",
+      "duration": "00:00:00.0004521",
+      "outcome": "Passed"
+    },
+    {
+      "test": "Carthago.Tests.NpcapCallbackSessionTests.CounterExhaustionFailsWithoutWrap",
+      "group": "NpcapCallbackSessionTests",
+      "requirements": [
+        "NQ2-04",
+        "NQ2-08"
+      ],
+      "execution_id": "0379736c-0029-41db-8b97-35f04204cf66",
+      "test_id": "7fa50445-a640-68e5-619b-636fb68c537a",
+      "duration": "00:00:00.0003052",
+      "outcome": "Passed"
+    },
+    {
+      "test": "Carthago.Tests.NpcapCallbackSessionTests.InFlightCountsRemainDistinctAfterClosure",
+      "group": "NpcapCallbackSessionTests",
+      "requirements": [
+        "NQ2-04",
+        "NQ2-08"
+      ],
+      "execution_id": "15d12431-dd06-4813-8839-554fed12a3d1",
+      "test_id": "4ea5c446-6e98-dae2-46ff-e669d4370a7e",
+      "duration": "00:00:00.0002534",
+      "outcome": "Passed"
+    },
+    {
+      "test": "Carthago.Tests.NpcapCallbackSessionTests.JoinedSyntheticProducerAndCanonicalOwnerEstablishEligibilityOnly",
+      "group": "NpcapCallbackSessionTests",
+      "requirements": [
+        "NQ2-04",
+        "NQ2-08"
+      ],
+      "execution_id": "81c38681-425c-4030-a010-408e180fbc8e",
+      "test_id": "71881c78-9880-59b9-295d-b530301d31f1",
+      "duration": "00:00:00.0050882",
+      "outcome": "Passed"
+    },
+    {
+      "test": "Carthago.Tests.NpcapCallbackSessionTests.DrainBeforeClosureFailsClosed",
+      "group": "NpcapCallbackSessionTests",
+      "requirements": [
+        "NQ2-04",
+        "NQ2-08"
+      ],
+      "execution_id": "ccec30bd-ecf1-4586-85b9-b9e9c5926951",
+      "test_id": "13d2f20c-96f9-4c02-5876-636df8e7342b",
+      "duration": "00:00:00.0002238",
+      "outcome": "Passed"
+    },
+    {
+      "test": "Carthago.Tests.NpcapCallbackSessionTests.ClosureIsIdempotentAndRejectsLateAdmission",
+      "group": "NpcapCallbackSessionTests",
+      "requirements": [
+        "NQ2-04",
+        "NQ2-08"
+      ],
+      "execution_id": "a0d1e77d-11d2-4c13-a2df-4840c97d997b",
+      "test_id": "c8492474-34cc-aa22-7967-89abef1e78b9",
+      "duration": "00:00:00.0003206",
+      "outcome": "Passed"
+    },
+    {
+      "test": "Carthago.Tests.NpcapCallbackSessionTests.CleanupFailureCannotBeClearedBySuccessfulReport",
+      "group": "NpcapCallbackSessionTests",
+      "requirements": [
+        "NQ2-04",
+        "NQ2-08"
+      ],
+      "execution_id": "74f4a64c-a486-46e3-9e89-671b24f3a6a5",
+      "test_id": "a4c1d27c-6b0a-4f8a-cbd6-1e8fd29b1d4e",
+      "duration": "00:00:00.0038761",
+      "outcome": "Passed"
+    },
+    {
+      "test": "Carthago.Tests.NpcapCallbackSessionTests.DrainTimeoutIsStickyEvenAfterLateRelease",
+      "group": "NpcapCallbackSessionTests",
+      "requirements": [
+        "NQ2-04",
+        "NQ2-08"
+      ],
+      "execution_id": "5b4d6ebc-09a8-471d-98ea-8208e2d77e40",
+      "test_id": "2354f4bf-cc13-ae71-bd33-1e6f1f16d70a",
+      "duration": "00:00:00.0003311",
+      "outcome": "Passed"
+    },
+    {
+      "test": "Carthago.Tests.NpcapCallbackSessionTests.EmptyIdentityRejected",
+      "group": "NpcapCallbackSessionTests",
+      "requirements": [
+        "NQ2-04",
+        "NQ2-08"
+      ],
+      "execution_id": "5b819208-ca54-4493-8cc8-8d3440391671",
+      "test_id": "f4a9b215-ad9a-41f9-67ce-6889c8f526fe",
+      "duration": "00:00:00.0004419",
+      "outcome": "Passed"
+    },
+    {
+      "test": "Carthago.Tests.NpcapCallbackSessionTests.ConcurrentAdmissionAndClosureReconcileExactly",
+      "group": "NpcapCallbackSessionTests",
+      "requirements": [
+        "NQ2-04",
+        "NQ2-08"
+      ],
+      "execution_id": "2685e7cf-b535-4bb0-b859-2bca12ae90f7",
+      "test_id": "497a1a95-e6c7-dbca-22dd-a543d661c577",
+      "duration": "00:00:00.0065690",
+      "outcome": "Passed"
+    },
+    {
+      "test": "Carthago.Tests.NpcapCallbackSessionTests.ProductionGateCannotMintSyntheticTermination",
+      "group": "NpcapCallbackSessionTests",
+      "requirements": [
+        "NQ2-04",
+        "NQ2-08"
+      ],
+      "execution_id": "3c004b48-df47-4318-a949-9dc6dbf24434",
+      "test_id": "ed648f05-0804-27fe-9c3f-e1263a4189dc",
+      "duration": "00:00:00.0001598",
+      "outcome": "Passed"
+    },
+    {
+      "test": "Carthago.Tests.NpcapCallbackSessionTests.QuiescenceWithoutProducerCompletionIsInsufficient",
+      "group": "NpcapCallbackSessionTests",
+      "requirements": [
+        "NQ2-04",
+        "NQ2-08"
+      ],
+      "execution_id": "02c3f94d-5c3c-46ec-b861-7697afe09d1a",
+      "test_id": "327206f0-b34c-9811-7e17-90db68590e73",
+      "duration": "00:00:00.0006789",
+      "outcome": "Passed"
+    },
+    {
+      "test": "Carthago.Tests.NpcapNativeWorkerOwnershipTests.MissingTaskAfterStartAttemptNeverCloses",
+      "group": "NpcapNativeWorkerOwnershipTests",
+      "requirements": [
+        "NQ2-03",
+        "NQ2-05",
+        "NQ2-08"
+      ],
+      "execution_id": "90b4230e-0c5e-4653-831a-c7195580a255",
+      "test_id": "784af68f-cf89-81f7-41b3-5e934c85ee74",
+      "duration": "00:00:00.0002720",
+      "outcome": "Passed"
+    },
+    {
+      "test": "Carthago.Tests.NpcapNativeWorkerOwnershipTests.DuplicateSuccessfulReleaseNeverRepeatsNativeCalls",
+      "group": "NpcapNativeWorkerOwnershipTests",
+      "requirements": [
+        "NQ2-03",
+        "NQ2-05",
+        "NQ2-08"
+      ],
+      "execution_id": "fd276fb9-26a2-43f8-8465-5b3dc03f4260",
+      "test_id": "fd247f9b-9bb6-5526-cee6-5f3bd4145a05",
+      "duration": "00:00:00.0002184",
+      "outcome": "Passed"
+    },
+    {
+      "test": "Carthago.Tests.NpcapNativeWorkerOwnershipTests.NativeStopExceptionIsStickyAndPreventsClose",
+      "group": "NpcapNativeWorkerOwnershipTests",
+      "requirements": [
+        "NQ2-03",
+        "NQ2-05",
+        "NQ2-08"
+      ],
+      "execution_id": "4443eec7-a848-49f0-8ed9-e62f363f0ae5",
+      "test_id": "22232088-c290-f572-41fd-6f03054c26ca",
+      "duration": "00:00:00.0008028",
+      "outcome": "Passed"
+    },
+    {
+      "test": "Carthago.Tests.NpcapNativeWorkerOwnershipTests.StopThatLeavesUnexpectedWorkerReferenceNeverCloses",
+      "group": "NpcapNativeWorkerOwnershipTests",
+      "requirements": [
+        "NQ2-03",
+        "NQ2-05",
+        "NQ2-08"
+      ],
+      "execution_id": "46315a2b-3229-44c1-970a-cc4ff37f1030",
+      "test_id": "50813d47-2a94-709b-3ef9-1ad6268f6305",
+      "duration": "00:00:00.0008840",
+      "outcome": "Passed"
+    },
+    {
+      "test": "Carthago.Tests.NpcapNativeWorkerOwnershipTests.FreshPartialStartupClosesWithoutNativeStop",
+      "group": "NpcapNativeWorkerOwnershipTests",
+      "requirements": [
+        "NQ2-03",
+        "NQ2-05",
+        "NQ2-08"
+      ],
+      "execution_id": "84f4e3f3-5baa-4f51-aaaa-1b91c50fc4df",
+      "test_id": "242e771d-99c4-30f4-e43e-384362526f90",
+      "duration": "00:00:00.0002323",
+      "outcome": "Passed"
+    },
+    {
+      "test": "Carthago.Tests.NpcapNativeWorkerOwnershipTests.CancelledWorkerCannotAuthorizeRelease",
+      "group": "NpcapNativeWorkerOwnershipTests",
+      "requirements": [
+        "NQ2-03",
+        "NQ2-05",
+        "NQ2-08"
+      ],
+      "execution_id": "82b1030a-c40d-46c7-a3c8-435346db116d",
+      "test_id": "2cfe9b10-9909-3465-7680-31e2b9ebd736",
+      "duration": "00:00:00.0003624",
+      "outcome": "Passed"
+    },
+    {
+      "test": "Carthago.Tests.NpcapNativeWorkerOwnershipTests.PublicationPendingCannotAuthorizeRelease",
+      "group": "NpcapNativeWorkerOwnershipTests",
+      "requirements": [
+        "NQ2-03",
+        "NQ2-05",
+        "NQ2-08"
+      ],
+      "execution_id": "4d3248c2-eb5c-406e-992a-bc5c00524782",
+      "test_id": "a88eba29-970c-b1e9-26bb-3ca2de33f521",
+      "duration": "00:00:00.0004182",
+      "outcome": "Passed"
+    },
+    {
+      "test": "Carthago.Tests.NpcapNativeWorkerOwnershipTests.FaultedWorkerCannotAuthorizeRelease",
+      "group": "NpcapNativeWorkerOwnershipTests",
+      "requirements": [
+        "NQ2-03",
+        "NQ2-05",
+        "NQ2-08"
+      ],
+      "execution_id": "9f00d9e1-d617-4473-98c0-62e0efa3c79b",
+      "test_id": "e7f89d94-92a4-f3b0-6ae4-e73238f21a6b",
+      "duration": "00:00:00.0003031",
+      "outcome": "Passed"
+    },
+    {
+      "test": "Carthago.Tests.NpcapNativeWorkerOwnershipTests.JoinedNativeCleanupDoesNotMintSyntheticEvidenceAuthority",
+      "group": "NpcapNativeWorkerOwnershipTests",
+      "requirements": [
+        "NQ2-03",
+        "NQ2-05",
+        "NQ2-08"
+      ],
+      "execution_id": "7c55e8d1-5d1d-4e42-94f0-5103ec1119fe",
+      "test_id": "e410658a-f346-0428-714c-6cd6a6b436a3",
+      "duration": "00:00:00.0037065",
+      "outcome": "Passed"
+    },
+    {
+      "test": "Carthago.Tests.NpcapNativeWorkerOwnershipTests.WorkerContextRejectsSelfJoinAndClearsAfterReturn",
+      "group": "NpcapNativeWorkerOwnershipTests",
+      "requirements": [
+        "NQ2-03",
+        "NQ2-05",
+        "NQ2-08"
+      ],
+      "execution_id": "134ab7ce-d812-4b26-8644-34bece975dba",
+      "test_id": "d40c9393-2802-9479-6d45-59160fa66d97",
+      "duration": "00:00:00.0088652",
+      "outcome": "Passed"
+    },
+    {
+      "test": "Carthago.Tests.NpcapNativeWorkerOwnershipTests.AlreadyCompletedWorkerStillUsesOwnedStopAndClose",
+      "group": "NpcapNativeWorkerOwnershipTests",
+      "requirements": [
+        "NQ2-03",
+        "NQ2-05",
+        "NQ2-08"
+      ],
+      "execution_id": "352d93c5-5c30-40db-8283-0cbf769b0c41",
+      "test_id": "04434817-6ad5-5286-044d-67d8598b8efc",
+      "duration": "00:00:00.0002556",
+      "outcome": "Passed"
+    },
+    {
+      "test": "Carthago.Tests.NpcapNativeWorkerOwnershipTests.RetainedWorkerNotMutableLibraryFieldAuthorizesClose",
+      "group": "NpcapNativeWorkerOwnershipTests",
+      "requirements": [
+        "NQ2-03",
+        "NQ2-05",
+        "NQ2-08"
+      ],
+      "execution_id": "f8514a63-9ff3-49fd-ad1c-a660ce9f3cb8",
+      "test_id": "39656de0-6e68-0bbe-2924-1d237676da51",
+      "duration": "00:00:00.0004866",
+      "outcome": "Passed"
+    },
+    {
+      "test": "Carthago.Tests.NpcapNativeWorkerOwnershipTests.WrongOwnerOrGenerationCannotAuthorizeRelease",
+      "group": "NpcapNativeWorkerOwnershipTests",
+      "requirements": [
+        "NQ2-03",
+        "NQ2-05",
+        "NQ2-08"
+      ],
+      "execution_id": "b7d9f120-0471-4b98-bf48-165f28fbb044",
+      "test_id": "8ceeca2b-8f3b-8a68-544b-28e9f0ea8049",
+      "duration": "00:00:00.0004226",
+      "outcome": "Passed"
+    },
+    {
+      "test": "Carthago.Tests.NpcapNativeWorkerOwnershipTests.WorkerContextRejectsServiceDisposeBeforeTransitionLockOrPublication",
+      "group": "NpcapNativeWorkerOwnershipTests",
+      "requirements": [
+        "NQ2-03",
+        "NQ2-05",
+        "NQ2-08"
+      ],
+      "execution_id": "af53878a-93a4-43c4-b168-f602f2bbc1bd",
+      "test_id": "29d56669-f104-f554-b6fe-63522e17ef9a",
+      "duration": "00:00:01.2997247",
+      "outcome": "Passed"
+    },
+    {
+      "test": "Carthago.Tests.NpcapNativeWorkerOwnershipTests.StopNotificationWithoutTerminalTaskCannotAuthorizeClose",
+      "group": "NpcapNativeWorkerOwnershipTests",
+      "requirements": [
+        "NQ2-03",
+        "NQ2-05",
+        "NQ2-08"
+      ],
+      "execution_id": "40fb2971-5c64-4ba0-bf06-3f742a50429a",
+      "test_id": "86634588-338e-0c5a-952b-f4c3b0614068",
+      "duration": "00:00:00.0003414",
+      "outcome": "Passed"
+    },
+    {
+      "test": "Carthago.Tests.NpcapNativeWorkerOwnershipTests.ConcurrentIdleDisposalCompletesThroughSharedTransition",
+      "group": "NpcapNativeWorkerOwnershipTests",
+      "requirements": [
+        "NQ2-03",
+        "NQ2-05",
+        "NQ2-08"
+      ],
+      "execution_id": "7a12fa89-5753-42ec-b37b-e17379f0cc7e",
+      "test_id": "bb2859e5-7e43-8a7c-5c89-c3490705ae05",
+      "duration": "00:00:01.1785158",
+      "outcome": "Passed"
+    },
+    {
+      "test": "Carthago.Tests.NpcapNativeWorkerOwnershipTests.PrematureStopReturnWithHeldWorkerQuarantinesWithoutClose",
+      "group": "NpcapNativeWorkerOwnershipTests",
+      "requirements": [
+        "NQ2-03",
+        "NQ2-05",
+        "NQ2-08"
+      ],
+      "execution_id": "e428b5ae-b7aa-48ce-bc6c-d995ad8f0106",
+      "test_id": "d47099b3-6d1e-3bc1-9ef0-b3c694080745",
+      "duration": "00:00:00.0007182",
+      "outcome": "Passed"
+    },
+    {
+      "test": "Carthago.Tests.NpcapNativeWorkerOwnershipTests.SuccessfulTaskWithNativeErrorReportRemainsUnverified",
+      "group": "NpcapNativeWorkerOwnershipTests",
+      "requirements": [
+        "NQ2-03",
+        "NQ2-05",
+        "NQ2-08"
+      ],
+      "execution_id": "63a1a07d-0f86-4b00-a8c5-0073da788b14",
+      "test_id": "e1cf5092-029f-32a9-c89b-f83e93365bab",
+      "duration": "00:00:00.0002037",
+      "outcome": "Passed"
+    },
+    {
+      "test": "Carthago.Tests.NpcapNativeWorkerOwnershipTests.CallbackDrainIsNotWorkerCompletion",
+      "group": "NpcapNativeWorkerOwnershipTests",
+      "requirements": [
+        "NQ2-03",
+        "NQ2-05",
+        "NQ2-08"
+      ],
+      "execution_id": "f81861f4-f173-45f1-8212-3e314cab6a5d",
+      "test_id": "e2ffc555-cc3f-88db-d03f-6fdca0e89eb4",
+      "duration": "00:00:00.0014640",
+      "outcome": "Passed"
+    },
+    {
+      "test": "Carthago.Tests.NpcapNativeWorkerOwnershipTests.CloseFailureIsStickyAndDoesNotRetry",
+      "group": "NpcapNativeWorkerOwnershipTests",
+      "requirements": [
+        "NQ2-03",
+        "NQ2-05",
+        "NQ2-08"
+      ],
+      "execution_id": "044d0881-20c8-4656-b559-2ac4c94f11a5",
+      "test_id": "577bcc27-ab57-2882-c028-cc317a935bee",
+      "duration": "00:00:00.0005852",
+      "outcome": "Passed"
+    },
+    {
+      "test": "Carthago.Tests.NpcapNativeWorkerOwnershipTests.UnexpectedReplacementOfLibraryWorkerNeverStopsOrCloses",
+      "group": "NpcapNativeWorkerOwnershipTests",
+      "requirements": [
+        "NQ2-03",
+        "NQ2-05",
+        "NQ2-08"
+      ],
+      "execution_id": "fd5df648-34e2-42da-a953-450bb7bbfbcf",
+      "test_id": "3a30952a-e390-9ea1-3d41-2e525009d376",
+      "duration": "00:00:00.0003477",
+      "outcome": "Passed"
+    },
+    {
+      "test": "Carthago.Tests.CaptureSessionCoordinatorTests.BackendFaultAfterStartup_ImmediatelyReportsFailedState",
+      "group": "CaptureSessionCoordinatorTests",
+      "requirements": [
+        "NQ2-05",
+        "NQ2-06"
+      ],
+      "execution_id": "aa04a492-d3f3-4c85-8dfe-ca79c19ef2b2",
+      "test_id": "0e8b0958-4a61-6172-e355-50c6b27a44de",
+      "duration": "00:00:00.0120301",
+      "outcome": "Passed"
+    },
+    {
+      "test": "Carthago.Tests.CaptureSessionCoordinatorTests.StartAsync_ReportsRunning_OnlyAfterBackendConfirmsStartup",
+      "group": "CaptureSessionCoordinatorTests",
+      "requirements": [
+        "NQ2-05",
+        "NQ2-06"
+      ],
+      "execution_id": "4159ed94-77d0-4335-a59f-8a52033d9ac2",
+      "test_id": "e7f83977-ab8f-d30f-72a1-2be5a3e15ac2",
+      "duration": "00:00:00.0030496",
+      "outcome": "Passed"
+    },
+    {
+      "test": "Carthago.Tests.CaptureSessionCoordinatorTests.StopAsync_TransitionsThroughStoppingAndReleasesRunningSource",
+      "group": "CaptureSessionCoordinatorTests",
+      "requirements": [
+        "NQ2-05",
+        "NQ2-06"
+      ],
+      "execution_id": "a5f37aa4-48da-4a70-bbcf-925c81e2be4e",
+      "test_id": "4806eee8-71ec-5918-94a3-45ada8e4b674",
+      "duration": "00:00:00.0039804",
+      "outcome": "Passed"
+    },
+    {
+      "test": "Carthago.Tests.CaptureSessionCoordinatorTests.StartAsync_WhenBackendFails_ReportsFailureAndReleasesSource",
+      "group": "CaptureSessionCoordinatorTests",
+      "requirements": [
+        "NQ2-05",
+        "NQ2-06"
+      ],
+      "execution_id": "1016b3d0-a86d-4ae4-864f-f3e612aff494",
+      "test_id": "095386fb-2be1-f1d0-0a12-b5604ae68462",
+      "duration": "00:00:00.0042219",
+      "outcome": "Passed"
+    },
+    {
+      "test": "Carthago.Tests.NpcapFilterGenerationTests.EtwStagesButNeverClaimsBpfApplied",
+      "group": "NpcapFilterGenerationTests",
+      "requirements": [
+        "NQ2-05",
+        "NQ2-06"
+      ],
+      "execution_id": "22c0c747-2602-4f74-961c-a3c5bc9eb435",
+      "test_id": "9ce55dbe-b278-d804-3fa6-0de032889e94",
+      "duration": "00:00:00.7678787",
+      "outcome": "Passed"
+    },
+    {
+      "test": "Carthago.Tests.NpcapFilterGenerationTests.ManagedStopClearsConfigurationAndClosesAdmission",
+      "group": "NpcapFilterGenerationTests",
+      "requirements": [
+        "NQ2-05",
+        "NQ2-06"
+      ],
+      "execution_id": "805095a1-289e-461b-aac8-cec237e5e9dd",
+      "test_id": "1d6291f5-c357-096e-b005-a74817218840",
+      "duration": "00:00:00.8953816",
+      "outcome": "Passed"
+    },
+    {
+      "test": "Carthago.Tests.NpcapFilterGenerationTests.HostScopeUsesComposedExpressionRatherThanRawDefault",
+      "group": "NpcapFilterGenerationTests",
+      "requirements": [
+        "NQ2-05",
+        "NQ2-06"
+      ],
+      "execution_id": "00eea11e-bfa8-436c-90c7-0fed82c5f992",
+      "test_id": "6342d8ba-386c-17de-229f-ea96a4617466",
+      "duration": "00:00:01.0546544",
+      "outcome": "Passed"
+    },
+    {
+      "test": "Carthago.Tests.NpcapFilterGenerationTests.AcknowledgementRequiresExplicitExpression",
+      "group": "NpcapFilterGenerationTests",
+      "requirements": [
+        "NQ2-05",
+        "NQ2-06"
+      ],
+      "execution_id": "b4143db4-9224-4755-9b51-244a2dca97eb",
+      "test_id": "b25c20ca-24fe-8e02-f59c-db37145c2676",
+      "duration": "00:00:00.0005664",
+      "outcome": "Passed"
+    },
+    {
+      "test": "Carthago.Tests.NpcapFilterGenerationTests.MismatchedGenerationIdentityCannotClaimAcknowledgedNoOp",
+      "group": "NpcapFilterGenerationTests",
+      "requirements": [
+        "NQ2-05",
+        "NQ2-06"
+      ],
+      "execution_id": "1043d3b3-5db1-4733-9841-f0fb71586537",
+      "test_id": "c73c0be7-d909-426e-cf28-eadd25eb0e89",
+      "duration": "00:00:01.0847484",
+      "outcome": "Passed"
+    },
+    {
+      "test": "Carthago.Tests.NpcapFilterGenerationTests.EmptySessionRejected",
+      "group": "NpcapFilterGenerationTests",
+      "requirements": [
+        "NQ2-05",
+        "NQ2-06"
+      ],
+      "execution_id": "be8c8dff-75e4-48de-b935-fe750f6614bf",
+      "test_id": "77f689f3-0911-6512-d480-3a769546ce53",
+      "duration": "00:00:00.0002347",
+      "outcome": "Passed"
+    },
+    {
+      "test": "Carthago.Tests.NpcapFilterGenerationTests.ClosedAdmissionCannotClaimAcknowledgedNoOp",
+      "group": "NpcapFilterGenerationTests",
+      "requirements": [
+        "NQ2-05",
+        "NQ2-06"
+      ],
+      "execution_id": "2c297418-fbbd-4998-914a-0e716ca23734",
+      "test_id": "13eeaa2d-30ee-6e3f-75ea-7049ef5c9f42",
+      "duration": "00:00:01.0342970",
+      "outcome": "Passed"
+    },
+    {
+      "test": "Carthago.Tests.NpcapFilterGenerationTests.IdleStagesDefaultWithoutCreatingGeneration",
+      "group": "NpcapFilterGenerationTests",
+      "requirements": [
+        "NQ2-05",
+        "NQ2-06"
+      ],
+      "execution_id": "0d1cc680-4d65-482e-a118-0a11e1811637",
+      "test_id": "f25f6e9b-b353-5373-1524-ae6a0c9dc33a",
+      "duration": "00:00:01.0182652",
+      "outcome": "Passed"
+    },
+    {
+      "test": "Carthago.Tests.NpcapFilterGenerationTests.ActiveAcknowledgedSameRequestIsNoOp",
+      "group": "NpcapFilterGenerationTests",
+      "requirements": [
+        "NQ2-05",
+        "NQ2-06"
+      ],
+      "execution_id": "da88123d-56c8-405c-8c86-377a2ee799bb",
+      "test_id": "9bc2e5b5-df78-378a-4dcf-ced720217b71",
+      "duration": "00:00:01.1262421",
+      "outcome": "Passed"
+    },
+    {
+      "test": "Carthago.Tests.NpcapFilterGenerationTests.NormalizationPreservesInternalBytesAndCase",
+      "group": "NpcapFilterGenerationTests",
+      "requirements": [
+        "NQ2-05",
+        "NQ2-06"
+      ],
+      "execution_id": "108c366c-6660-4f6d-9409-25723dcb01ec",
+      "test_id": "c2fd8194-b198-7847-5987-86221c5a584a",
+      "duration": "00:00:00.0000562",
+      "outcome": "Passed"
+    },
+    {
+      "test": "Carthago.Tests.NpcapFilterGenerationTests.NoSetterDoesNotProveUnfilteredCapture",
+      "group": "NpcapFilterGenerationTests",
+      "requirements": [
+        "NQ2-05",
+        "NQ2-06"
+      ],
+      "execution_id": "6d582d34-e295-4a8e-a293-759dd7e2aa7b",
+      "test_id": "95b2585e-eb08-9795-7c4d-f9c7c8796f48",
+      "duration": "00:00:00.0001486",
+      "outcome": "Passed"
+    },
+    {
+      "test": "Carthago.Tests.NpcapFilterGenerationTests.UnacknowledgedRequestCannotEstablishEquality",
+      "group": "NpcapFilterGenerationTests",
+      "requirements": [
+        "NQ2-05",
+        "NQ2-06"
+      ],
+      "execution_id": "42aa788b-a45d-4c5e-9300-92b49aa6a129",
+      "test_id": "29ed97e5-ec56-6b51-8dd0-1ef3bcdd163f",
+      "duration": "00:00:00.0003277",
+      "outcome": "Passed"
+    },
+    {
+      "test": "Carthago.Tests.NpcapFilterGenerationTests.ActiveDifferentRequestStagesWithoutGenerationMutation",
+      "group": "NpcapFilterGenerationTests",
+      "requirements": [
+        "NQ2-05",
+        "NQ2-06"
+      ],
+      "execution_id": "69b1be89-5c85-45a5-86b4-2218488e496f",
+      "test_id": "6cdb0d82-3cfc-5186-006c-1176d35212bd",
+      "duration": "00:00:00.7737933",
+      "outcome": "Passed"
+    },
+    {
+      "test": "Carthago.Tests.NpcapFilterGenerationTests.ClearingActiveFilterRequiresExplicitRestart",
+      "group": "NpcapFilterGenerationTests",
+      "requirements": [
+        "NQ2-05",
+        "NQ2-06"
+      ],
+      "execution_id": "51e72817-bd57-47d4-b4d6-69cac549498e",
+      "test_id": "4a5e8377-6608-4488-ea68-131958b4de93",
+      "duration": "00:00:01.1140032",
+      "outcome": "Passed"
+    },
+    {
+      "test": "Carthago.Tests.NpcapFilterGenerationTests.AcknowledgedExpressionMatchesOrdinally",
+      "group": "NpcapFilterGenerationTests",
+      "requirements": [
+        "NQ2-05",
+        "NQ2-06"
+      ],
+      "execution_id": "95551640-3afb-4e48-bb99-b8df64e3d5f4",
+      "test_id": "95d6b726-1282-d0da-6a26-6a5f7d6d5341",
+      "duration": "00:00:00.0001397",
+      "outcome": "Passed"
+    },
+    {
+      "test": "Carthago.Tests.NpcapFilterGenerationTests.HeadlessActiveChangeIsExplicitlyReported",
+      "group": "NpcapFilterGenerationTests",
+      "requirements": [
+        "NQ2-05",
+        "NQ2-06"
+      ],
+      "execution_id": "1fa7cea7-ba5e-4183-9bd0-7b51e80fc715",
+      "test_id": "59a3bf04-9f3f-a637-8da0-cf20a2357dbb",
+      "duration": "00:00:00.9737065",
+      "outcome": "Passed"
+    },
+    {
+      "test": "Carthago.Tests.NpcapFilterGenerationTests.ActiveUnknownConfigurationCannotClaimNoOp",
+      "group": "NpcapFilterGenerationTests",
+      "requirements": [
+        "NQ2-05",
+        "NQ2-06"
+      ],
+      "execution_id": "0172ac54-26bc-4dda-aa18-c4e44087fc8c",
+      "test_id": "a8074c58-5c72-931d-087a-be375fe19bab",
+      "duration": "00:00:02.2576858",
+      "outcome": "Passed"
+    },
+    {
+      "test": "Carthago.Tests.NpcapFilterGenerationTests.FailedCleanupDoesNotPermitConfigurationTransition",
+      "group": "NpcapFilterGenerationTests",
+      "requirements": [
+        "NQ2-05",
+        "NQ2-06"
+      ],
+      "execution_id": "cb03372b-a932-41e3-ba51-aec3ea0c6960",
+      "test_id": "3cf2ef4b-da53-8a2c-0a0f-3509416774c5",
+      "duration": "00:00:01.4982432",
+      "outcome": "Passed"
+    },
+    {
+      "test": "Carthago.Tests.NpcapFilterGenerationTests.PreferenceChangeDoesNotMutateActiveGeneration",
+      "group": "NpcapFilterGenerationTests",
+      "requirements": [
+        "NQ2-05",
+        "NQ2-06"
+      ],
+      "execution_id": "f1e996b6-56e7-4e03-8e9c-1f02051d3187",
+      "test_id": "6fed63ec-6c7c-7627-dcee-4c879dbb547d",
+      "duration": "00:00:00.7816295",
+      "outcome": "Passed"
+    },
+    {
+      "test": "Carthago.Tests.DashboardPreferencesTests.DashboardLayoutService_Moves_Widget_Order_Safely",
+      "group": "DashboardPreferencesTests",
+      "requirements": [],
+      "execution_id": "ae1732e8-93bd-4c6e-940c-c20273c2f734",
+      "test_id": "cf63c4c4-9aef-b78e-c8c5-abaf3cc6ed52",
+      "duration": "00:00:00.0013658",
+      "outcome": "Passed"
+    },
+    {
+      "test": "Carthago.Tests.DashboardPreferencesTests.StatisticsMetricRegistry_Returns_Known_Metrics",
+      "group": "DashboardPreferencesTests",
+      "requirements": [],
+      "execution_id": "b32a3178-f289-4df7-bc5c-448da54aed2b",
+      "test_id": "305ceede-432f-dfb9-ba33-8f7d8646b086",
+      "duration": "00:00:00.0000634",
+      "outcome": "Passed"
+    },
+    {
+      "test": "Carthago.Tests.DashboardPreferencesTests.DashboardLayout_Reorder_Persists",
+      "group": "DashboardPreferencesTests",
+      "requirements": [],
+      "execution_id": "a5924a06-71f0-4c3e-bf42-f28738d2995a",
+      "test_id": "dc7c864e-90a5-8103-d033-3cb887cd557d",
+      "duration": "00:00:00.0085621",
+      "outcome": "Passed"
+    },
+    {
+      "test": "Carthago.Tests.DashboardPreferencesTests.StatisticsMetric_Calculation_Does_Not_Crash_On_Empty_Data",
+      "group": "DashboardPreferencesTests",
+      "requirements": [],
+      "execution_id": "c16c78a2-4ad8-4410-8d38-d26698deae24",
+      "test_id": "05af1fff-a5e4-08fb-bd49-f63a439e49ba",
+      "duration": "00:00:00.0002046",
+      "outcome": "Passed"
+    },
+    {
+      "test": "Carthago.Tests.RedisAuditSinkMetricsHealthTests.Stale_Future_NonUtc_Invalid_And_Missing_Values_Fail_Closed",
+      "group": "RedisAuditSinkMetricsHealthTests",
+      "requirements": [],
+      "execution_id": "4072bc6e-2ef7-45b9-9997-a5db39c74b34",
+      "test_id": "f2712326-3d57-42d2-4782-4a570d3ffa59",
+      "duration": "00:00:00.0005107",
+      "outcome": "Passed"
+    },
+    {
+      "test": "Carthago.Tests.ThreatFeedRefreshReliabilityTests.NonEmptyResponsePublishesIndicatorsAndCheckpoint",
+      "group": "ThreatFeedRefreshReliabilityTests",
+      "requirements": [],
+      "execution_id": "f9428982-481d-43f4-87c9-267da875bb52",
+      "test_id": "fae64765-b5c9-0488-0ca7-c9c53ec75215",
+      "duration": "00:00:00.0056769",
+      "outcome": "Passed"
+    },
+    {
+      "test": "Carthago.Tests.SinkManagerTests.EnqueueAsync_Routes_Event_To_All_Sinks",
+      "group": "SinkManagerTests",
+      "requirements": [],
+      "execution_id": "20518bcd-468a-432a-a1bb-ecb6399c7447",
+      "test_id": "2012d991-7eae-4707-49cb-00337ae03b2a",
+      "duration": "00:00:00.0765239",
+      "outcome": "Passed"
+    },
+    {
+      "test": "Carthago.Tests.ThreatFeedRefreshReliabilityTests.EmptyResponseDoesNotPublishOrAdvanceCheckpoint",
+      "group": "ThreatFeedRefreshReliabilityTests",
+      "requirements": [],
+      "execution_id": "a4d8ca55-83ef-4c63-8578-7999001fc0f0",
+      "test_id": "3612e679-29f7-aa35-764f-66cca0c2ea88",
+      "duration": "00:00:00.0014285",
+      "outcome": "Passed"
+    },
+    {
+      "test": "Carthago.Tests.ThreatFeedRefreshReliabilityTests.FailedFetchDoesNotPublishAndReleasesGate",
+      "group": "ThreatFeedRefreshReliabilityTests",
+      "requirements": [],
+      "execution_id": "f9d953cb-3ef7-412c-b5d6-05d131890795",
+      "test_id": "e09b172b-b710-15f6-755c-69780d9a6f25",
+      "duration": "00:00:00.0024048",
+      "outcome": "Passed"
+    },
+    {
+      "test": "Carthago.Tests.DashboardPreferencesTests.DashboardPreferences_OldPreferences_Load_Safely",
+      "group": "DashboardPreferencesTests",
+      "requirements": [],
+      "execution_id": "0d0e8480-62c4-4c0e-884c-300be0105cb0",
+      "test_id": "e38c6d9d-7fbb-acbe-7961-bef66ce4632f",
+      "duration": "00:00:00.0450541",
+      "outcome": "Passed"
+    },
+    {
+      "test": "Carthago.Tests.ThreatFeedRefreshReliabilityTests.CancellationAfterFetchDoesNotPublish",
+      "group": "ThreatFeedRefreshReliabilityTests",
+      "requirements": [],
+      "execution_id": "146db70e-9ab0-4e03-b292-bd36812da2d7",
+      "test_id": "cc35a286-5683-ba2c-d148-4fc3571be6d4",
+      "duration": "00:00:00.0023873",
+      "outcome": "Passed"
+    },
+    {
+      "test": "Carthago.Tests.DashboardPreferencesTests.DashboardPreferences_Default_Is_Minimal_And_Empty",
+      "group": "DashboardPreferencesTests",
+      "requirements": [],
+      "execution_id": "0e888cff-a600-469e-84b8-bce8976e26f6",
+      "test_id": "cf2caa4e-1328-586d-be34-0138da69f147",
+      "duration": "00:00:00.0002383",
+      "outcome": "Passed"
+    },
+    {
+      "test": "Carthago.Tests.DashboardPreferencesTests.DemoWidget_Hidden_When_DemoMode_Disabled",
+      "group": "DashboardPreferencesTests",
+      "requirements": [],
+      "execution_id": "43ba8711-8f1a-418b-a088-6fa6318c77fe",
+      "test_id": "bff18b9a-505f-1790-402d-2c141037907d",
+      "duration": "00:00:00.0026821",
+      "outcome": "Passed"
+    },
+    {
+      "test": "Carthago.Tests.DashboardPreferencesTests.DashboardPreset_Applies_Widgets",
+      "group": "DashboardPreferencesTests",
+      "requirements": [],
+      "execution_id": "1e11042d-6777-4bf6-a21f-b54ba7fb7dd5",
+      "test_id": "6489df25-8df6-b908-0598-6e4cfe87448a",
+      "duration": "00:00:00.0003155",
+      "outcome": "Passed"
+    },
+    {
+      "test": "Carthago.Tests.RedisAuditSinkMetricsHealthTests.Backlog_Is_Not_Mistaken_For_Confirmed_Delivery",
+      "group": "RedisAuditSinkMetricsHealthTests",
+      "requirements": [],
+      "execution_id": "5a741508-ec57-4f21-84a2-ab4f90e3956b",
+      "test_id": "90711d2f-a896-2323-1a90-5754045f90bf",
+      "duration": "00:00:00.0004254",
+      "outcome": "Passed"
+    },
+    {
+      "test": "Carthago.Tests.RedisAuditSinkMetricsHealthTests.Baseline_And_Monotonic_No_Drop_Still_Cannot_Prove_Completeness",
+      "group": "RedisAuditSinkMetricsHealthTests",
+      "requirements": [],
+      "execution_id": "f1a24e6c-9b7d-4e47-8804-8995f2010be6",
+      "test_id": "612648f7-13e3-d314-9295-2efac83d16eb",
+      "duration": "00:00:00.0003543",
+      "outcome": "Passed"
+    },
+    {
+      "test": "Carthago.Tests.ThreatFeedRefreshReliabilityTests.OverlappingRefreshesFetchAndPublishInOrder",
+      "group": "ThreatFeedRefreshReliabilityTests",
+      "requirements": [],
+      "execution_id": "af103ea2-c215-471b-b089-3dfe48d66fbb",
+      "test_id": "321478a5-d119-3392-05e3-3906350e5763",
+      "duration": "00:00:00.0120216",
+      "outcome": "Passed"
+    },
+    {
+      "test": "Carthago.Tests.RedisAuditSinkMetricsHealthTests.Any_Drop_Disconnect_Loss_Or_Exhaustion_Poisons_The_Source(dropped: 0, disconnectLoss: 1, exhausted: 0)",
+      "group": "RedisAuditSinkMetricsHealthTests",
+      "requirements": [],
+      "execution_id": "40a52052-83a4-4881-9e80-a4709348528c",
+      "test_id": "525d9159-b5f8-b7bc-50ac-14147ea02d7e",
+      "duration": "00:00:00.0108644",
+      "outcome": "Passed"
+    },
+    {
+      "test": "Carthago.Tests.RedisAuditSinkMetricsHealthTests.Any_Drop_Disconnect_Loss_Or_Exhaustion_Poisons_The_Source(dropped: 0, disconnectLoss: 0, exhausted: 1)",
+      "group": "RedisAuditSinkMetricsHealthTests",
+      "requirements": [],
+      "execution_id": "eb6dccbd-f9f2-4cf4-a85d-efddf9baf66c",
+      "test_id": "bff6f61c-07a1-a38a-1299-c3a3e3d7aa0a",
+      "duration": "00:00:00.0003945",
+      "outcome": "Passed"
+    },
+    {
+      "test": "Carthago.Tests.DashboardPreferencesTests.WidgetPicker_Shows_Normal_Widgets_Before_Sections_Are_Enabled",
+      "group": "DashboardPreferencesTests",
+      "requirements": [],
+      "execution_id": "0adf06ed-52e5-4313-9414-5aa4ba1dc419",
+      "test_id": "8adcf058-52ff-4790-cb93-a0ab4f700d3d",
+      "duration": "00:00:00.0016057",
+      "outcome": "Passed"
+    },
+    {
+      "test": "Carthago.Tests.RedisAuditSinkMetricsHealthTests.Any_Drop_Disconnect_Loss_Or_Exhaustion_Poisons_The_Source(dropped: 1, disconnectLoss: 0, exhausted: 0)",
+      "group": "RedisAuditSinkMetricsHealthTests",
+      "requirements": [],
+      "execution_id": "938f5d43-aef1-4e4a-85a5-280ce30b8afe",
+      "test_id": "cff04835-a254-3909-d286-1bc4fb9244c4",
+      "duration": "00:00:00.0000185",
+      "outcome": "Passed"
+    },
+    {
+      "test": "Carthago.Tests.RedisAuditSinkMetricsHealthTests.Counter_Reset_And_Out_Of_Order_Samples_Remain_Compromised",
+      "group": "RedisAuditSinkMetricsHealthTests",
+      "requirements": [],
+      "execution_id": "482d82d3-39d7-4523-96dc-1a23e27005af",
+      "test_id": "60095a38-50c1-94aa-4dc6-d6a15913edfd",
+      "duration": "00:00:00.0003114",
+      "outcome": "Passed"
+    },
+    {
+      "test": "Carthago.Tests.DashboardPreferencesTests.StatisticsMetric_Respects_Selected_Time_Window",
+      "group": "DashboardPreferencesTests",
+      "requirements": [],
+      "execution_id": "e2eebf86-0f44-4c4e-8e26-ccb76ca0a9e6",
+      "test_id": "ae2a676b-8dee-a323-b18c-4cf719f3d681",
+      "duration": "00:00:00.0016945",
+      "outcome": "Passed"
+    },
+    {
+      "test": "Carthago.Tests.SinkManagerTests.Failing_Sink_Does_Not_Block_Healthy_Sinks",
+      "group": "SinkManagerTests",
+      "requirements": [],
+      "execution_id": "a4289702-8233-4bb4-bb24-2657264abe0c",
+      "test_id": "9314502b-1937-9e0a-215e-309f89b23408",
+      "duration": "00:00:00.0346727",
+      "outcome": "Passed"
+    },
+    {
+      "test": "Carthago.Tests.PreferencesServiceTests.Update_Preserves_Unrelated_Settings",
+      "group": "PreferencesServiceTests",
+      "requirements": [],
+      "execution_id": "3475058f-439d-43eb-b869-0692c1b481e0",
+      "test_id": "226d1a61-89ca-d909-2d31-818035bdd657",
+      "duration": "00:00:00.0107753",
+      "outcome": "Passed"
+    },
+    {
+      "test": "Carthago.Tests.DashboardPreferencesTests.StatisticsMetric_Uses_Existing_Incident_Data",
+      "group": "DashboardPreferencesTests",
+      "requirements": [],
+      "execution_id": "ccfc6858-99d6-473e-8eb2-44fd5670652b",
+      "test_id": "52f91569-7779-fa38-59f0-de79870bc3fd",
+      "duration": "00:00:00.0023243",
+      "outcome": "Passed"
+    },
+    {
+      "test": "Carthago.Tests.RedisAuditSinkMetricsHealthTests.Source_Identity_Isolation_And_Bounded_Storage",
+      "group": "RedisAuditSinkMetricsHealthTests",
+      "requirements": [],
+      "execution_id": "83f6c2c1-4bd6-41de-a3c3-e96f44be7c4c",
+      "test_id": "18c557c2-d4d3-b40e-ddda-b594eeafdbe7",
+      "duration": "00:00:00.0011333",
+      "outcome": "Passed"
+    },
+    {
+      "test": "Carthago.Tests.DashboardPreferencesTests.RawViews_Remain_Accessible_When_Dashboard_Minimal",
+      "group": "DashboardPreferencesTests",
+      "requirements": [],
+      "execution_id": "aef92ea8-8c5b-4ab4-8d34-5972c8b5295a",
+      "test_id": "9a357479-8e1e-b102-a910-d37330e8bb6b",
+      "duration": "00:00:00.0013020",
+      "outcome": "Passed"
+    },
+    {
+      "test": "Carthago.Tests.ServiceCleanupCompletionTests.TimerCallbackCompletionPrecedesSharedDisposal",
+      "group": "ServiceCleanupCompletionTests",
+      "requirements": [],
+      "execution_id": "91551e57-7f19-40d7-bcf6-ee092bf02753",
+      "test_id": "e808b49f-b422-2330-7101-a2b2bdd30fe1",
+      "duration": "00:00:00.0055085",
+      "outcome": "Passed"
+    },
+    {
+      "test": "Carthago.Tests.ServiceCleanupCompletionTests.CancelledObserverDoesNotCancelCleanupRoutine",
+      "group": "ServiceCleanupCompletionTests",
+      "requirements": [],
+      "execution_id": "25ebeacf-73b4-4565-abc9-8dcdfc9c30a8",
+      "test_id": "4b2d389c-8822-e565-acab-79ccbc6cbcdd",
+      "duration": "00:00:00.0072925",
+      "outcome": "Passed"
+    },
+    {
+      "test": "Carthago.Tests.ServiceCleanupCompletionTests.CleanupFaultIsObservableAndIndependentDisposalsContinue",
+      "group": "ServiceCleanupCompletionTests",
+      "requirements": [],
+      "execution_id": "60403080-206d-4256-b50e-e410f45eb879",
+      "test_id": "d3b46d1e-ea92-b0e4-4e63-2c68f166b79d",
+      "duration": "00:00:00.0034117",
+      "outcome": "Passed"
+    },
+    {
+      "test": "Carthago.Tests.ServiceCleanupCompletionTests.ConcurrentDisposeSharesOneCompletion",
+      "group": "ServiceCleanupCompletionTests",
+      "requirements": [],
+      "execution_id": "166f6fd4-b06a-4d55-9ffb-05b8408a1eb3",
+      "test_id": "a32eba43-91db-1d6a-5b04-ca713e6fdea8",
+      "duration": "00:00:01.4147365",
+      "outcome": "Passed"
+    },
+    {
+      "test": "Carthago.Tests.ServiceCleanupCompletionTests.FailedUserRetainsSharedResources",
+      "group": "ServiceCleanupCompletionTests",
+      "requirements": [],
+      "execution_id": "80aa44a0-2816-4b84-beec-ae78ffc61a79",
+      "test_id": "504a6506-a9ab-31e7-97f7-3bc02071f933",
+      "duration": "00:00:00.0025496",
+      "outcome": "Passed"
+    },
+    {
+      "test": "Carthago.Tests.ServiceCleanupCompletionTests.IdleHeadlessServiceCompletesActualManagedCleanup",
+      "group": "ServiceCleanupCompletionTests",
+      "requirements": [],
+      "execution_id": "f6f0ca29-cb7d-4131-aa66-73dd21e57243",
+      "test_id": "6af2c218-a438-b6c6-3249-2f289ec30836",
+      "duration": "00:00:01.2559924",
+      "outcome": "Passed"
+    },
+    {
+      "test": "Carthago.Tests.ServiceCleanupCompletionTests.LateProviderRemainsTrackedAfterCallerCancellation",
+      "group": "ServiceCleanupCompletionTests",
+      "requirements": [],
+      "execution_id": "68d8c1a5-866a-4aa6-b483-8daf94d5038b",
+      "test_id": "d800ec6e-1350-8867-2491-834be9006b56",
+      "duration": "00:00:00.0070190",
+      "outcome": "Passed"
+    },
+    {
+      "test": "Carthago.Tests.ServiceCleanupCompletionTests.HeldUserBlocksActualCleanupRoutine",
+      "group": "ServiceCleanupCompletionTests",
+      "requirements": [],
+      "execution_id": "81e9033f-e121-44a0-9cf2-fba7287ebd6e",
+      "test_id": "882fbd06-2569-7a4d-407b-1bd88046862c",
+      "duration": "00:00:00.0050021",
+      "outcome": "Passed"
+    },
+    {
+      "test": "Carthago.Tests.DesktopShutdownGateTests.DispatcherRunsWhileCompletionIsPending",
+      "group": "DesktopShutdownGateTests",
+      "requirements": [
+        "NQ2-06"
+      ],
+      "execution_id": "8ffbb05a-a1bb-4389-b073-90524e180f70",
+      "test_id": "1ae45da9-705b-d02c-7eeb-d5a6ccff85d9",
+      "duration": "00:00:00.0089189",
+      "outcome": "Passed"
+    },
+    {
+      "test": "Carthago.Tests.DesktopShutdownGateTests.FaultRequiresExplicitUnconfirmedExit",
+      "group": "DesktopShutdownGateTests",
+      "requirements": [
+        "NQ2-06"
+      ],
+      "execution_id": "e19c953b-b7ff-4965-a2d7-2052d96a21f5",
+      "test_id": "5b929609-ce68-5210-bdc2-72d2377c2c77",
+      "duration": "00:00:00.0055384",
+      "outcome": "Passed"
+    },
+    {
+      "test": "Carthago.Tests.DesktopShutdownGateTests.ForcedCloseCannotBePromotedByLateCompletion",
+      "group": "DesktopShutdownGateTests",
+      "requirements": [
+        "NQ2-06"
+      ],
+      "execution_id": "7999a8e1-8614-4b4b-ac9e-22c6c945b750",
+      "test_id": "d4906af3-01b5-814d-f2b4-a1abe8f62eee",
+      "duration": "00:00:00.0080417",
+      "outcome": "Passed"
+    },
+    {
+      "test": "Carthago.Tests.DesktopShutdownGateTests.RepeatedCloseDoesNotAdmitSecondCleanup",
+      "group": "DesktopShutdownGateTests",
+      "requirements": [
+        "NQ2-06"
+      ],
+      "execution_id": "707fed01-b0bf-4f63-a4f5-9a89fddd466f",
+      "test_id": "a161e3cc-31f8-e7bf-edf7-a4f6137504e1",
+      "duration": "00:00:00.0206195",
+      "outcome": "Passed"
+    },
+    {
+      "test": "Carthago.Tests.DesktopShutdownGateTests.SynchronousInitiationFailureIsUnconfirmed",
+      "group": "DesktopShutdownGateTests",
+      "requirements": [
+        "NQ2-06"
+      ],
+      "execution_id": "70480026-12e1-4add-91da-ce56ec0d55ba",
+      "test_id": "e424dfc2-4099-c928-e46d-166ae28d0231",
+      "duration": "00:00:00.0063883",
+      "outcome": "Passed"
+    },
+    {
+      "test": "Carthago.Tests.DesktopShutdownGateTests.TimeoutDoesNotCancelOrPromoteLateCompletion",
+      "group": "DesktopShutdownGateTests",
+      "requirements": [
+        "NQ2-06"
+      ],
+      "execution_id": "e590b738-3e44-46c5-bc5e-ce4743be9705",
+      "test_id": "fa307356-dff1-eceb-cbd3-8be26686cf55",
+      "duration": "00:00:00.0088124",
+      "outcome": "Passed"
+    }
+  ],
+  "evidence_index": [
+    {
+      "id": "E01",
+      "path": "Carthago-D1C5-NQ2-QualificationProtocol.md",
+      "sha256": "040BF401553645BAD372735B8DFDEBA9D2C157ACAEC896F3A41FA703D0A8D961",
+      "bytes": 9513
+    },
+    {
+      "id": "E02",
+      "path": "D1C5-historical-native-evidence-review.json",
+      "sha256": "60A3BFE245AC8501FB821B187C4FE3E507BAF2906C29038C620FC4CC60E4B9B9",
+      "bytes": 4157
+    },
+    {
+      "id": "E03",
+      "path": "D1C5-NQ1-offline-bridge-independent-review.json",
+      "sha256": "020E8929DE0DB2BC4F48DFA575B9928AB0BAADDEFD429AF3B0F01A9CE12A0E1A",
+      "bytes": 5017
+    },
+    {
+      "id": "E04",
+      "path": "D1C5-NQ2-RF2-IndependentAcceptance.json",
+      "sha256": "2F7FB6DFF032E9E08DFFCF78B376E5825432F346CD70A85BF0FC004865B26718",
+      "bytes": 5682
+    },
+    {
+      "id": "E05",
+      "path": "D1C5-NQ2-IC2-IndependentBoundaryReview.json",
+      "sha256": "72FE8279E186BA57D90F6942A2B734E1B707A69754925E3E55B26A6F45AFF878",
+      "bytes": 30854
+    },
+    {
+      "id": "E06",
+      "path": "D1C5-CleanupSuccessor-R1-IndependentManagedRegressionAcceptance.json",
+      "sha256": "8226E7DB68EC4E191A5D0C2E48A3636ED71A35C32CA58F6A6D2CBB6CB11D7626",
+      "bytes": 10613
+    },
+    {
+      "id": "E07",
+      "path": "D1C5-CleanupSuccessor-R1-IntegrationCrosswalk.json",
+      "sha256": "8D635B7532D285C6C343C83EEF91D160C398E78C83946F6A7E4530CC74035983",
+      "bytes": 67085
+    },
+    {
+      "id": "E08",
+      "path": "D1C5-R2-FinalManaged-IndependentAcceptance.json",
+      "sha256": "270B28F847742E91BE05FB5935D8669EFD012124E1CD5924B74163089B57E23A",
+      "bytes": 46424
+    },
+    {
+      "id": "E09",
+      "path": "M10.4d.4-D1C5-DesktopShutdown-R2-20261210T231243869741Z-FinalManaged-20261210T232711528992Z.zip",
+      "sha256": "15F2F1966BD3D50C32EF2C1ACDE2E8504BC17FB1AE037536C6E2C6A96C5669C4",
+      "bytes": 4937772
+    },
+    {
+      "id": "E10",
+      "path": "desktop-r2/QualificationScope.md",
+      "sha256": "5F542BF12D518929CF551DA8074C3A5FF393C32A6E70CC6E44182DFD09ED52CF",
+      "bytes": 3177
+    },
+    {
+      "id": "E11",
+      "path": "desktop-r2/SourceManifest.json",
+      "sha256": "BE62F91FDB0D8F2CC3DB4DC63A0D2D9972B2AB97714B3B98DFA50648B22D18A5",
+      "bytes": 868
+    },
+    {
+      "id": "E12",
+      "path": "cc-successor-r1/SourceManifest.json",
+      "sha256": "5978458752852593AF2CFEE0AD4117BF9F2B4658A5DC8A1EBE76204B68B1E667",
+      "bytes": 1389
+    },
+    {
+      "id": "E13",
+      "path": "desktop-r2/Carthago/Views/MainWindow.Core.cs",
+      "sha256": "EEDBC0C5586EF48FC1AE7412CDC9A6C914C37599368DBC9EB5CA53052361F110",
+      "bytes": 23834
+    },
+    {
+      "id": "E14",
+      "path": "desktop-r2/Carthago/Views/DesktopShutdownGate.cs",
+      "sha256": "A33DE5F4EA40FC0E4AC880413919FC27450BCE2BA37DCED32983D959A7274BAF",
+      "bytes": 2681
+    }
+  ],
+  "gates": [
+    {
+      "id": "NQ2-01",
+      "boundary": "Identity",
+      "remaining": "R2 managed binaries pinned; actual loaded application/native identities outstanding."
+    },
+    {
+      "id": "NQ2-02",
+      "boundary": "Isolation",
+      "remaining": "Historical RF2 isolation; renewed scope and current corroboration required."
+    },
+    {
+      "id": "NQ2-03",
+      "boundary": "Native owner",
+      "remaining": "Prior offline and live witnesses retained; R2 actual ownership unobserved."
+    },
+    {
+      "id": "NQ2-04",
+      "boundary": "Callback lifetime",
+      "remaining": "Managed and predecessor offline coverage; integrated live lifetime unobserved."
+    },
+    {
+      "id": "NQ2-05",
+      "boundary": "Transitions",
+      "remaining": "Managed transition tests accepted; actual service-path transitions unobserved."
+    },
+    {
+      "id": "NQ2-06",
+      "boundary": "Service / desktop",
+      "remaining": "R1 cleanup and R2 STA gate accepted; full window/service ordering unobserved."
+    },
+    {
+      "id": "NQ2-07",
+      "boundary": "Reservation",
+      "remaining": "Managed exclusivity and retention accepted; integrated native path unobserved."
+    },
+    {
+      "id": "NQ2-08",
+      "boundary": "Failure semantics",
+      "remaining": "Managed and offline failure observations retained; applicable live failure still open."
+    },
+    {
+      "id": "NQ2-09",
+      "boundary": "Exit / recovery",
+      "remaining": "Predecessor witness exits observed; R2 resource recovery unobserved."
+    },
+    {
+      "id": "NQ2-10",
+      "boundary": "Acceptance",
+      "remaining": "Managed acceptance complete; full NQ2 cannot close with mandatory gaps."
+    }
+  ],
+  "new_executions": 0,
+  "new_source_changes": 0,
+  "full_nq2_accepted": false,
+  "publication_authorized": false,
+  "execution_authorized": false,
+  "scope_proposal": {
+    "environment": "Previously used dedicated VMware guest VMW; current identity and isolation not established",
+    "permitted": "local-only passive lifecycle and controlled synthetic fixtures; actual desktop only after side effects reviewed and scoped",
+    "prohibited": "external traffic, discovery, network probing, packet injection, unrelated packet collection, production network, dependency changes and source edits",
+    "admission_required": "owner scope with current topology and guest state, application preferences and startup side effects, resource budget and exact R2 deployment and loaded dependency identity; prior RF2 admission expired",
+    "closure": "Only directly observed outcomes qualify; unresolved mandatory gates block full acceptance. No repeat managed regression."
+  }
+}

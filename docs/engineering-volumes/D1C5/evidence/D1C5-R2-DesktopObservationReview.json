@@ -1,0 +1,47 @@
+{
+  "disposition": "R2_DESKTOP_STARTUP_LOGS_VERIFIED_PROCESS_EXIT_REPORTED_CLEANUP_OUTCOME_UNCONFIRMED",
+  "tree": "1194bfc7cceca753c00b51b6ec3a25ef0eb78369",
+  "input_sha256": {
+    "R2-Desktop-20261211T0015223676222Z.zip": "BE33E72E79F187CF8B7F27D54D6BC384997B9D9B79A9B24B75FB2EF65D62B0DE",
+    "R2-LabAdmission-20261211T0008136318005Z.zip": "4588FDB81C3FC0135A84EECA6D0330776646A50B720F88116F27C8348C45686F",
+    "D1C5-R2-FinalManaged-IndependentAcceptance.json": "270B28F847742E91BE05FB5935D8669EFD012124E1CD5924B74163089B57E23A",
+    "D1C5-R2-ClosureDossier.json": "A38F7E0631E7C79C5FD42345011F1D924074F7AAF46990F141DB2526E2197590"
+  },
+  "desktop_archive": {
+    "bytes": 455,
+    "members": [
+      {
+        "path": "stderr.log",
+        "bytes": 262,
+        "sha256": "3133F5F8FE807F65AA106261056139793CE75C3934C93125B4CB2DB9E23967D1",
+        "text": "[Configuration] ABUSEIPDB_API_KEY not configured; reputation lookups disabled.\r\n[ThreatFeed] scheduler error: No such host is known. (urlhaus.abuse.ch:443)\r\n[SinkHost] No sinks are enabled with valid configuration. Detection delivery to external sinks is idle.\r\n"
+      },
+      {
+        "path": "stdout.log",
+        "bytes": 44,
+        "sha256": "2A70F33D9C4310C0481A5AD1AF1CA3187D2028F895321B7F40A238F1FE9939BE",
+        "text": "[RuleEngine] Config loaded from rules.json\r\n"
+      }
+    ]
+  },
+  "console_report": {
+    "pid": 5988,
+    "process_exited": true,
+    "exit_code": null,
+    "source": "owner supplied console transcript, not included in ZIP"
+  },
+  "limitations": [
+    "Archive contains logs only, no independently captured process-exit receipt or loaded-module inventory.",
+    "No explicit owner confirmation of visible responsive window, normal close gesture, or absence of cleanup dialog yet.",
+    "No positive cleanup-completion event in logs.",
+    "DNS failure is consistent with offline operation, not independent proof of isolation.",
+    "Native successor integration remains open; no new native operation or source change authorized by this record."
+  ],
+  "managed_baseline_retained": {
+    "r2_windows": 15092,
+    "historical_r1_cli": 743
+  },
+  "new_executions_during_review": 0,
+  "full_nq2_accepted": false,
+  "publication_authorized": false
+}

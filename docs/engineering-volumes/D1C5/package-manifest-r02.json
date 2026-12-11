@@ -1,0 +1,86 @@
+{
+  "schema": 1,
+  "scope": "documentation only, no release authorization",
+  "files": [
+    {
+      "path": "docs/02-architecture/M10.4d.4-D1C5-R1-R2-Lifecycle.md",
+      "bytes": 5658,
+      "sha256": "6AC9D66366753F4DC25CA89240FD038AF62735C488FCA941518C63494639328E"
+    },
+    {
+      "path": "docs/08-operations/M10.4d.4-D1C5-R2-FinalQualification.md",
+      "bytes": 5907,
+      "sha256": "75F9C1CD614A1BA5D918E7FEA3E495A5FEDE47A966CFA17C640A4C26967DA713"
+    },
+    {
+      "path": "docs/08-operations/M10.4d.4-D1C5-R2-NativeIdleAcceptance.md",
+      "bytes": 4138,
+      "sha256": "2E779BE1894FA996734B1C04A99D3E0A097B9689B88FA52511FEC025E84F9495"
+    },
+    {
+      "path": "docs/engineering-volumes/D1C5/01-Recovery-Engineering-Volume.pdf",
+      "bytes": 38713,
+      "sha256": "10477AEAD1EB3A62F4F5D0A27B4E965090A799CE871D7C929508E0E7810D29AB"
+    },
+    {
+      "path": "docs/engineering-volumes/D1C5/02-Recovery-Qualification-Volume.pdf",
+      "bytes": 41730,
+      "sha256": "B3DC64B89FA1F9BF2E4BC00AD1535B0C013B1A457B0AA4E5ACA9A0C7247CED95"
+    },
+    {
+      "path": "docs/engineering-volumes/D1C5/03-Recovery-Acceptance-Volume.pdf",
+      "bytes": 22941,
+      "sha256": "C00739B5670C7F45F88857FCDDED28727A9AE2B8F470BA1BD700AE77CE2792FA"
+    },
+    {
+      "path": "docs/engineering-volumes/D1C5/04-NQ1-Engineering-Record-uploaded.pdf",
+      "bytes": 15983,
+      "sha256": "67BE0F4B6A02183023C17FC4FF58A69CD9422E16AB3F3EBC2FA615E6CB2E4034"
+    },
+    {
+      "path": "docs/engineering-volumes/D1C5/05-R2-Engineering-Volume.pdf",
+      "bytes": 39425,
+      "sha256": "731BFB8F831C0859946E1D72D33FB289EBCB1262DA03B9BF50A236E234CE8649"
+    },
+    {
+      "path": "docs/engineering-volumes/D1C5/06-Cumulative-Engineering-Volume-uploaded.pdf",
+      "bytes": 149494,
+      "sha256": "66D5EEB722FB977FCAD7AB701D24CCAB2F4BE43C6BF4024C786D028D0B4BA6C0"
+    },
+    {
+      "path": "docs/engineering-volumes/D1C5/07-R2-NativeLifecycle-Addendum.pdf",
+      "bytes": 52190,
+      "sha256": "B3BD1D0E4A082CDED5CC3F4541B64E83B9B98CBFB516C735A8C43C0B79DDE94C"
+    },
+    {
+      "path": "docs/engineering-volumes/D1C5/08-Cumulative-Engineering-Volume-Revision02.pdf",
+      "bytes": 175337,
+      "sha256": "99FBF5A2CA172B689B85B06E6972D7E460E00C1CF1C68E140FA2BF1BEAB0FC5C"
+    },
+    {
+      "path": "docs/engineering-volumes/D1C5/D1C5-R2-FinalNative-IndependentAcceptance.json",
+      "bytes": 17654,
+      "sha256": "CA60097838B8D9D278DEAE703B6004E513E9DFFB692E400C6AEB7EF951CDD313"
+    },
+    {
+      "path": "docs/engineering-volumes/D1C5/README.md",
+      "bytes": 4148,
+      "sha256": "1685712043CE7FB021BB38B3D0F5D310342DB309C820C1ECE05833CD9076CAFE"
+    },
+    {
+      "path": "docs/engineering-volumes/D1C5/manifest.json",
+      "bytes": 3065,
+      "sha256": "A2B2825073306B6B859D24AAB144465B9D2B32302C7EB5DEA3438286CDBE963B"
+    },
+    {
+      "path": "docs/engineering-volumes/D1C5/originals/04-NQ1-Engineering-Record.pdf",
+      "bytes": 40956,
+      "sha256": "5AF6C6D64F1BE089D81B2D2B4988CBC6A045023D71A1020EAF4C97F42B2F2A00"
+    },
+    {
+      "path": "docs/engineering-volumes/D1C5/originals/06-Cumulative-Engineering-Volume.pdf",
+      "bytes": 149494,
+      "sha256": "4EC8184011135E321AC2BE45E488090832529B0F73812A5A8BEC12838D09E4C1"
+    }
+  ]
+}

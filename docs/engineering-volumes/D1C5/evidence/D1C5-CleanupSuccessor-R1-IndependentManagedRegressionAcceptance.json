@@ -1,0 +1,277 @@
+{
+  "disposition": "SUCCESSOR_R1_CUMULATIVE_MANAGED_REGRESSION_EVIDENCE_INDEPENDENT_ACCEPTED",
+  "archive": {
+    "name": "M10.4d.4-D1C5-CleanupSuccessor-R1-20261210T221820802886Z-Regression-20261210T223953743709Z.zip",
+    "sha256": "9BFA63F422072BC95055EA88F3B7A6D9E43E89A86D8E1CFA96BA9192EDA88B51",
+    "bytes": 5148110,
+    "entries": 19,
+    "crc_pass": true,
+    "manifest_payloads_verified": 18,
+    "manifest_sha256": "4A613415AD542B34625CCC4772A2A69EABF15B837D3674160B6FD82A80BD37CF"
+  },
+  "predecessor_tree": "5dc3a64f4004b03932b5628f779318bccffdcbaa",
+  "successor_tree": "1b7f6af1d9f3aad6e570d8ed205ffe632c25872a",
+  "predecessor_pins_independently_verified": {
+    "M10.4d.4-D1C5-SharedOwnershipCorrection-20261210T131042158583Z-807e63a0b73e.zip": "8BA3B983382343A756A09B8452A103B26840D8D12C05872555B864A20802F1CD",
+    "M10.4d.4-D1C5-CleanupSuccessor-R1-20261210T221820802886Z-Resume-20261210T222906804740Z.zip": "73C722288211ADF83DA7015C83F6252838D893157E4AF44476A8CDC7C6B8034E",
+    "D1C5-CleanupSuccessor-R1-IndependentFocusedAcceptance.json": "CB5262CC3B25A39B3724451F03C04862D6ED5B551048C14B8506340857D31DD9"
+  },
+  "profiles": {
+    "Windows": {
+      "predecessor": {
+        "results": 15078,
+        "distinct_stable_identities": 15070,
+        "distinct_execution_ids": 15078,
+        "definitions": 14833,
+        "duplicate_display_identity_executions": 8,
+        "maximum_identity_multiplicity": 3,
+        "counters": {
+          "total": "15078",
+          "executed": "15078",
+          "passed": "15078",
+          "failed": "0",
+          "error": "0",
+          "timeout": "0",
+          "aborted": "0",
+          "inconclusive": "0",
+          "passedButRunAborted": "0",
+          "notRunnable": "0",
+          "notExecuted": "0",
+          "disconnected": "0",
+          "warning": "0",
+          "completed": "0",
+          "inProgress": "0",
+          "pending": "0"
+        },
+        "sha256": "F07EE640207BAEADA05EE6994C25C488ACF79B23A0E228C2B7347FA522680CC4"
+      },
+      "successor": {
+        "results": 15086,
+        "distinct_stable_identities": 15078,
+        "distinct_execution_ids": 15086,
+        "definitions": 14841,
+        "duplicate_display_identity_executions": 8,
+        "maximum_identity_multiplicity": 3,
+        "counters": {
+          "total": "15086",
+          "executed": "15086",
+          "passed": "15086",
+          "failed": "0",
+          "error": "0",
+          "timeout": "0",
+          "aborted": "0",
+          "inconclusive": "0",
+          "passedButRunAborted": "0",
+          "notRunnable": "0",
+          "notExecuted": "0",
+          "disconnected": "0",
+          "warning": "0",
+          "completed": "0",
+          "inProgress": "0",
+          "pending": "0"
+        },
+        "sha256": "1FC630EA47CB0296EE6DD95AA11AC7A3251C3D4311CA76DD14D9A7F10889F431"
+      },
+      "missing": 0,
+      "unexpected": 0,
+      "new_executions": 8,
+      "all_test_ids_definition_backed": true,
+      "exact_multiset_match": true,
+      "prior_execution_id_overlap": 0,
+      "focused_execution_id_overlap": 0
+    },
+    "CLI": {
+      "predecessor": {
+        "results": 743,
+        "distinct_stable_identities": 742,
+        "distinct_execution_ids": 743,
+        "definitions": 743,
+        "duplicate_display_identity_executions": 1,
+        "maximum_identity_multiplicity": 2,
+        "counters": {
+          "total": "743",
+          "executed": "743",
+          "passed": "743",
+          "failed": "0",
+          "error": "0",
+          "timeout": "0",
+          "aborted": "0",
+          "inconclusive": "0",
+          "passedButRunAborted": "0",
+          "notRunnable": "0",
+          "notExecuted": "0",
+          "disconnected": "0",
+          "warning": "0",
+          "completed": "0",
+          "inProgress": "0",
+          "pending": "0"
+        },
+        "sha256": "FAA43AAA4F50477EEF74DB84D1595F377269F1F361F2072E873EC847803CAFF5"
+      },
+      "successor": {
+        "results": 743,
+        "distinct_stable_identities": 742,
+        "distinct_execution_ids": 743,
+        "definitions": 743,
+        "duplicate_display_identity_executions": 1,
+        "maximum_identity_multiplicity": 2,
+        "counters": {
+          "total": "743",
+          "executed": "743",
+          "passed": "743",
+          "failed": "0",
+          "error": "0",
+          "timeout": "0",
+          "aborted": "0",
+          "inconclusive": "0",
+          "passedButRunAborted": "0",
+          "notRunnable": "0",
+          "notExecuted": "0",
+          "disconnected": "0",
+          "warning": "0",
+          "completed": "0",
+          "inProgress": "0",
+          "pending": "0"
+        },
+        "sha256": "326D1A35EA6176F2FD927C90B25738FB523415B6808F11691E93F91046609E56"
+      },
+      "missing": 0,
+      "unexpected": 0,
+      "new_executions": 0,
+      "all_test_ids_definition_backed": true,
+      "exact_multiset_match": true,
+      "prior_execution_id_overlap": 0,
+      "focused_execution_id_overlap": 0
+    }
+  },
+  "total_passed": 15829,
+  "distinct_execution_ids": 15829,
+  "failed": 0,
+  "skipped": 0,
+  "new_focused_test_methods": [
+    "CancelledObserverDoesNotCancelCleanupRoutine",
+    "CleanupFaultIsObservableAndIndependentDisposalsContinue",
+    "ConcurrentDisposeSharesOneCompletion",
+    "FailedUserRetainsSharedResources",
+    "HeldUserBlocksActualCleanupRoutine",
+    "IdleHeadlessServiceCompletesActualManagedCleanup",
+    "LateProviderRemainsTrackedAfterCallerCancellation",
+    "TimerCallbackCompletionPrecedesSharedDisposal"
+  ],
+  "commands": [
+    {
+      "name": "restore-cli",
+      "argv": [
+        "C:\\Program Files\\dotnet\\dotnet.exe",
+        "restore",
+        "Carthago.Cli.Tests/Carthago.Cli.Tests.csproj",
+        "--configfile",
+        "G:\\EngineeringEvidence\\Carthago\\TestResults\\M10.4d.4-D1C5-CleanupSuccessor-R1-20261210T221820802886Z\\regression-20261210T223953743709Z\\NuGet.Config",
+        "--packages",
+        "C:\\Users\\afiay\\.nuget\\packages",
+        "--disable-build-servers",
+        "-p:NuGetAudit=false"
+      ],
+      "timeout_seconds": 600,
+      "pid": 30564,
+      "exit_code": 0,
+      "elapsed_seconds": 5.022
+    },
+    {
+      "name": "build-cli",
+      "argv": [
+        "C:\\Program Files\\dotnet\\dotnet.exe",
+        "build",
+        "Carthago.Cli.Tests/Carthago.Cli.Tests.csproj",
+        "--no-restore",
+        "-c",
+        "Release",
+        "--disable-build-servers",
+        "-warnaserror",
+        "-p:NuGetAudit=false"
+      ],
+      "timeout_seconds": 900,
+      "pid": 12204,
+      "exit_code": 0,
+      "elapsed_seconds": 24.277
+    },
+    {
+      "name": "tests-Windows",
+      "argv": [
+        "C:\\Program Files\\dotnet\\dotnet.exe",
+        "test",
+        "Carthago.Tests/Carthago.Tests.csproj",
+        "-c",
+        "Release",
+        "--no-build",
+        "--no-restore",
+        "--results-directory",
+        "G:\\EngineeringEvidence\\Carthago\\TestResults\\M10.4d.4-D1C5-CleanupSuccessor-R1-20261210T221820802886Z\\regression-20261210T223953743709Z\\Windows",
+        "--logger",
+        "trx;LogFileName=regression.trx"
+      ],
+      "timeout_seconds": 1800,
+      "pid": 30484,
+      "exit_code": 0,
+      "elapsed_seconds": 441.75
+    },
+    {
+      "name": "tests-CLI",
+      "argv": [
+        "C:\\Program Files\\dotnet\\dotnet.exe",
+        "test",
+        "Carthago.Cli.Tests/Carthago.Cli.Tests.csproj",
+        "-c",
+        "Release",
+        "--no-build",
+        "--no-restore",
+        "--results-directory",
+        "G:\\EngineeringEvidence\\Carthago\\TestResults\\M10.4d.4-D1C5-CleanupSuccessor-R1-20261210T221820802886Z\\regression-20261210T223953743709Z\\CLI",
+        "--logger",
+        "trx;LogFileName=regression.trx"
+      ],
+      "timeout_seconds": 1800,
+      "pid": 21164,
+      "exit_code": 0,
+      "elapsed_seconds": 8.562
+    }
+  ],
+  "binary_manifest_review": {
+    "Windows": {
+      "count": 242,
+      "manifest_sha256": "42264B69549AAD4DC9F3B1F5BD766F5DCE1CCB35A96FFE2F67EB1A371275ABF9",
+      "critical_entries": {
+        "Carthago.Tests/bin/Release/net8.0-windows10.0.19041.0/Carthago.Cli.dll": "357F01441713C99EFA16E9F4D7209AB0CF5A4BE578A20CFF424708B454564A4C",
+        "Carthago.Tests/bin/Release/net8.0-windows10.0.19041.0/Carthago.Contracts.dll": "999EE61C21BF65031311768681E37A5153C939AD91749E101CE3323DAE0A9C4A",
+        "Carthago.Tests/bin/Release/net8.0-windows10.0.19041.0/Carthago.Core.dll": "9C37BD6459D76553C283AFEE89BD34F6E379B9C882CD80F284323585F452A47D",
+        "Carthago.Tests/bin/Release/net8.0-windows10.0.19041.0/Carthago.dll": "E1C0FA057A26F095195C62F46338AA0778F1403FDED8918EE1B269CCF5F521F7",
+        "Carthago.Tests/bin/Release/net8.0-windows10.0.19041.0/Carthago.Tests.dll": "059C2A3AA78A90207A7C0C5988AA35A0278D1F5CE371F1F01B3F80263918BF3B",
+        "Carthago.Tests/bin/Release/net8.0-windows10.0.19041.0/PacketDotNet.dll": "74421687F36FBCF5EB1C069BD93EA578092E421EE600A54F73F85432D8A03D9D",
+        "Carthago.Tests/bin/Release/net8.0-windows10.0.19041.0/SharpPcap.dll": "081DC03160422F945B1CDE5C767DF1B5B2482C43B082B500FDFD9FD8F6ECBAD3"
+      }
+    },
+    "CLI": {
+      "count": 92,
+      "manifest_sha256": "874BFF2EA3C467D2C46768F30B6D9E4AB419F95927C781AFE1FD4883482829D0",
+      "critical_entries": {
+        "Carthago.Cli.Tests/bin/Release/net8.0/Carthago.Cli.dll": "357F01441713C99EFA16E9F4D7209AB0CF5A4BE578A20CFF424708B454564A4C",
+        "Carthago.Cli.Tests/bin/Release/net8.0/Carthago.Cli.Tests.dll": "1150E115D201BBCDE0347C42AAB505F3619A2F91164491F19CFC4DC7D4F71624",
+        "Carthago.Cli.Tests/bin/Release/net8.0/Carthago.Contracts.dll": "999EE61C21BF65031311768681E37A5153C939AD91749E101CE3323DAE0A9C4A",
+        "Carthago.Cli.Tests/bin/Release/net8.0/Carthago.Core.dll": "9C37BD6459D76553C283AFEE89BD34F6E379B9C882CD80F284323585F452A47D"
+      }
+    }
+  },
+  "binary_bytes_independently_verified": false,
+  "post_run_binary_hash_lists_present": false,
+  "scope": "LOCAL_MANAGED_REGRESSION_ONLY",
+  "owner_local_fixture_confirmation": true,
+  "full_nq2_accepted": false,
+  "publication_authorized": false,
+  "limitations": [
+    "Review of submitted evidence, not direct observation or repository access.",
+    "The archive has pre-run binary fingerprints only; runner reports no drift through successful completion, but actual binaries and post-run snapshots are not included.",
+    "Predecessor native evidence remains associated with predecessor binaries.",
+    "No claim of live successor service integration, desktop shutdown, or full NQ2 acceptance.",
+    "Owner fixture scope confirmation is not proof of enforced network isolation."
+  ]
+}

@@ -1,0 +1,87 @@
+{
+  "disposition": "NQ2_RF2_BOUNDED_OWNER_WITNESSES_INDEPENDENT_ACCEPTED",
+  "candidate_tree": "5dc3a64f4004b03932b5628f779318bccffdcbaa",
+  "archive": "D1C5-NQ2-RF2-CumulativeIntake.zip",
+  "archive_sha256": "2B2FA67BFAAEA9B7B24A94FF6B1FE2F47D7CB5A4EC122A0EE55F2886D248F4AF",
+  "archive_bytes": 63859,
+  "archive_entries": 22,
+  "manifest_matches": {
+    "rf2": 8,
+    "rf1": 5
+  },
+  "cases": [
+    {
+      "case": "no-start",
+      "pid": 4808,
+      "generation": "988e9b0a-6778-454f-aa40-35239f8cbd73",
+      "result": "NotStartedClosed",
+      "events": 12,
+      "duration_ms": 2853.0213000000003,
+      "stop_observation_interval_ms": 30.22550000000001,
+      "peak_working_set_bytes": 46546944,
+      "terminal_reports": 0,
+      "exit_code": 0,
+      "raw_stdout_sha256": "EADAD324CEC84DB452B2800523FB4DFC8BF2B7EB9E9A5A847936F866A7FA1B7B"
+    },
+    {
+      "case": "idle-stop",
+      "pid": 1028,
+      "generation": "ec4b5bc4-7fff-4ae8-be31-64f0099f69fe",
+      "result": "JoinedClosed",
+      "events": 13,
+      "duration_ms": 3481.1116,
+      "stop_observation_interval_ms": 48.378000000000156,
+      "peak_working_set_bytes": 47583232,
+      "terminal_reports": 1,
+      "exit_code": 0,
+      "raw_stdout_sha256": "EE578AB8C1761BA109337B537D51F8A49CFE3129A89F50638FF81E2608DEC7A8"
+    }
+  ],
+  "native_module_snapshot_records": 8,
+  "managed_assembly_snapshot_records": 141,
+  "deployment_matched_assembly_snapshot_records": 28,
+  "managed_binding": {
+    "pass": true,
+    "runtime": ".NET 8.0.34",
+    "assembly": "System.Text.Encoding.CodePages, Version=9.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a",
+    "path": "C:\\CarthagoLab\\Application\\D1C5-NQ2-20261210\\runtimes\\win\\lib\\net8.0\\System.Text.Encoding.CodePages.dll",
+    "sha256": "4F29B646C0D2DC8E17F9F67DEB5A000DDE95F3E3293774566B6A14E0636CDF1C",
+    "default_context": true,
+    "cp1252_functional": true,
+    "product_initialization": false,
+    "native_executions": 0
+  },
+  "original_failed_execution_preserved": true,
+  "full_nq2_accepted": false,
+  "publication_authorized": false,
+  "limitations": [
+    "Evidence review, not independent execution or direct host attestation.",
+    "Idle owner scope only; no live held callbacks, race, service or reservation integration, live failure semantics or independent post-exit resource reconciliation established.",
+    "Framework assembly hashes recorded, not independently compared against installed runtime binaries. Driver identity checked by supervisor; no independent driver binary supplied.",
+    "Historical source-to-binary reproducibility limitation unchanged."
+  ],
+  "archive_member_sha256": {
+    "NQ2-OwnerWitness-RF2-20261210T2112475219577Z/evidence-hashes.csv": "8B5CAB8E4DD4D42487247C7D0D93A937099DBE01B10240C32FE062B8CB07D660",
+    "NQ2-OwnerWitness-RF2-20261210T2112475219577Z/idle-stop.stderr.txt": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855",
+    "NQ2-OwnerWitness-RF2-20261210T2112475219577Z/idle-stop.stdout.jsonl": "EE578AB8C1761BA109337B537D51F8A49CFE3129A89F50638FF81E2608DEC7A8",
+    "NQ2-OwnerWitness-RF2-20261210T2112475219577Z/managed-binding-stdout.txt": "F6DCFEE65DAFCABE6362DCEE7D9B25F2AEA261CAFF0BC819D54185F7486C4B9A",
+    "NQ2-OwnerWitness-RF2-20261210T2112475219577Z/no-start.stderr.txt": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855",
+    "NQ2-OwnerWitness-RF2-20261210T2112475219577Z/no-start.stdout.jsonl": "EADAD324CEC84DB452B2800523FB4DFC8BF2B7EB9E9A5A847936F866A7FA1B7B",
+    "NQ2-OwnerWitness-RF2-20261210T2112475219577Z/reviewed-admission.json": "2E7B10D4AE8BCB8F71B6C18A5FD4D55F8AEE80587FC6AFCE58F96CF5B6446FBF",
+    "NQ2-OwnerWitness-RF2-20261210T2112475219577Z/supervisor.ps1": "BC1413AD7C98FABEA668093982709B129CA147FD764AF627510C672D66F7ABA8",
+    "NQ2-OwnerWitness-RF2-20261210T2112475219577Z/WitnessExecution.json": "2EE264EE44302DCFE46B1670AB603E8D952B4FF5DC4710B7C3C68300F1A4BF3C",
+    "NQ2-OwnerWitness-20261210T2049220298307Z/evidence-hashes.csv": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855",
+    "NQ2-OwnerWitness-20261210T2049220298307Z/no-start.stderr.txt": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855",
+    "NQ2-OwnerWitness-20261210T2049220298307Z/no-start.stdout.jsonl": "3F5CA9747116C277D83F678F32959B3114D89E080D2DE7942C447721482FCC1F",
+    "NQ2-OwnerWitness-20261210T2049220298307Z/reviewed-admission.json": "03B37F6DB324410377DD09B88216B3CCE2E621210613AAD10984F1544FB0A129",
+    "NQ2-OwnerWitness-20261210T2049220298307Z/WitnessExecution.json": "758B9A3D79AD8B7A850AA872BE9EC4D9BBDB3E177607CE061CFD35C1C342D363",
+    "NQ2-OwnerWitness-20261210T2049220298307Z-Recovery/evidence-hashes-recovered.csv": "4ADCD0CB092E0F8F36315DAA6061D1E7D4FDA94E54D0AD2920D670D7AD265BA8",
+    "NQ2-ManagedBinding-20261210T2101397412667Z/exit-code.txt": "13BF7B3039C63BF5A50491FA3CFD8EB4E699D1BA1436315AEF9CBE5711530354",
+    "NQ2-ManagedBinding-20261210T2101397412667Z/Probe.dll": "68732B1F6DAE38512B17A2ADF80E13616451AA79C174B2B2ECC85D53F711FCB9",
+    "NQ2-ManagedBinding-20261210T2101397412667Z/stderr.txt": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855",
+    "NQ2-ManagedBinding-20261210T2101397412667Z/stdout.txt": "F6DCFEE65DAFCABE6362DCEE7D9B25F2AEA261CAFF0BC819D54185F7486C4B9A",
+    "NQ2-ManagedProbing-20261210T2057275779183Z/host-trace.txt": "1361FEB0FE8C45D8F016CD8DFA3BA5015CD7F564EE53B8766304AE9F94480AD7",
+    "NQ2-ManagedProbing-20261210T2057275779183Z/stderr.txt": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855",
+    "NQ2-ManagedProbing-20261210T2057275779183Z/stdout.txt": "6B19585D852BB062FDFEDD57BBDE25A0288FDD85A8C335470CA2556AEF23E6BD"
+  }
+}

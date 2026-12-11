@@ -1,0 +1,441 @@
+{
+  "disposition": "R2_DISCONNECTED_IDLE_SERVICE_NATIVE_EVIDENCE_INDEPENDENT_ACCEPTED_FULL_NQ2_OPEN",
+  "tree": "1194bfc7cceca753c00b51b6ec3a25ef0eb78369",
+  "archive": "R2-FinalNative-20261211T0056009505875Z.zip",
+  "archive_bytes": 45700,
+  "archive_sha256": "0F9BA577901271C8EB358BDAC7EC4BE98F2C274A0B07E15CF9684EF18D478017",
+  "evidence_manifest_payloads": 15,
+  "witness_manifest_payloads": 11,
+  "original_source_payloads": 7,
+  "entry_pins": [
+    {
+      "name": "Carthago.dll",
+      "sha256": "7CFB896F43499F1C5B4FE6F1B9E803849D2D5C7133D361494DDD5E5848075C36"
+    },
+    {
+      "name": "Carthago.Core.dll",
+      "sha256": "BEECBE5279F5CFD766EDF3FA24072D716FDF81C8284B67FE7A6B6262EDDF28E3"
+    },
+    {
+      "name": "Carthago.Contracts.dll",
+      "sha256": "7B6026EF3ABEC80BEE8EA0DAB3791AD0D1855448EE099A418FF42D5D8B10F782"
+    },
+    {
+      "name": "SharpPcap.dll",
+      "sha256": "081DC03160422F945B1CDE5C767DF1B5B2482C43B082B500FDFD9FD8F6ECBAD3"
+    },
+    {
+      "name": "PacketDotNet.dll",
+      "sha256": "74421687F36FBCF5EB1C069BD93EA578092E421EE600A54F73F85432D8A03D9D"
+    },
+    {
+      "name": "Carthago.deps.json",
+      "sha256": "BBFD0C888EAF75F77AEBB1ACC1A0890189BD0EDB183C06F6149CD2121A19C8FE"
+    },
+    {
+      "name": "Carthago.runtimeconfig.json",
+      "sha256": "89AD1EA5C9C20B6B266547EF27C0AE3840CAB5642D3C2AEDF06B7026245671DD"
+    },
+    {
+      "name": "runtimes\\win\\lib\\net8.0\\System.Text.Encoding.CodePages.dll",
+      "sha256": "4F29B646C0D2DC8E17F9F67DEB5A000DDE95F3E3293774566B6A14E0636CDF1C"
+    }
+  ],
+  "deployment_regression_overlaps": 157,
+  "loaded_deployment_observations": [
+    {
+      "seq": 4,
+      "identity": "System.Text.Json, Version=9.0.0.0, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51",
+      "path": "C:\\CarthagoLab\\Application\\D1C5-R2-FinalLab-20261211T0008136318005Z\\System.Text.Json.dll",
+      "sha256": "C0C5203274B1197DF1CC51E33EB1FCA18704AF5795F586F6472093F5CEA8D6C8"
+    },
+    {
+      "seq": 4,
+      "identity": "System.IO.Pipelines, Version=9.0.0.0, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51",
+      "path": "C:\\CarthagoLab\\Application\\D1C5-R2-FinalLab-20261211T0008136318005Z\\System.IO.Pipelines.dll",
+      "sha256": "2C46BD2932C7B99273587E9123589332F03723FFE48A27A2BD28B9A82CA752C3"
+    },
+    {
+      "seq": 4,
+      "identity": "PacketDotNet, Version=1.4.8.0, Culture=neutral, PublicKeyToken=451414c7667b2a58",
+      "path": "C:\\CarthagoLab\\Application\\D1C5-R2-FinalLab-20261211T0008136318005Z\\PacketDotNet.dll",
+      "sha256": "74421687F36FBCF5EB1C069BD93EA578092E421EE600A54F73F85432D8A03D9D"
+    },
+    {
+      "seq": 4,
+      "identity": "SharpPcap, Version=6.3.1.0, Culture=neutral, PublicKeyToken=null",
+      "path": "C:\\CarthagoLab\\Application\\D1C5-R2-FinalLab-20261211T0008136318005Z\\SharpPcap.dll",
+      "sha256": "081DC03160422F945B1CDE5C767DF1B5B2482C43B082B500FDFD9FD8F6ECBAD3"
+    },
+    {
+      "seq": 4,
+      "identity": "Carthago.Contracts, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+      "path": "C:\\CarthagoLab\\Application\\D1C5-R2-FinalLab-20261211T0008136318005Z\\Carthago.Contracts.dll",
+      "sha256": "7B6026EF3ABEC80BEE8EA0DAB3791AD0D1855448EE099A418FF42D5D8B10F782"
+    },
+    {
+      "seq": 4,
+      "identity": "Carthago.Core, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+      "path": "C:\\CarthagoLab\\Application\\D1C5-R2-FinalLab-20261211T0008136318005Z\\Carthago.Core.dll",
+      "sha256": "BEECBE5279F5CFD766EDF3FA24072D716FDF81C8284B67FE7A6B6262EDDF28E3"
+    },
+    {
+      "seq": 4,
+      "identity": "Carthago, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+      "path": "C:\\CarthagoLab\\Application\\D1C5-R2-FinalLab-20261211T0008136318005Z\\Carthago.dll",
+      "sha256": "7CFB896F43499F1C5B4FE6F1B9E803849D2D5C7133D361494DDD5E5848075C36"
+    },
+    {
+      "seq": 4,
+      "identity": "System.Text.Encoding.CodePages, Version=9.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a",
+      "path": "C:\\CarthagoLab\\Application\\D1C5-R2-FinalLab-20261211T0008136318005Z\\runtimes\\win\\lib\\net8.0\\System.Text.Encoding.CodePages.dll",
+      "sha256": "4F29B646C0D2DC8E17F9F67DEB5A000DDE95F3E3293774566B6A14E0636CDF1C"
+    },
+    {
+      "seq": 4,
+      "identity": "MaxMind.GeoIP2, Version=4.0.0.0, Culture=neutral, PublicKeyToken=66afa4cc5ae853ac",
+      "path": "C:\\CarthagoLab\\Application\\D1C5-R2-FinalLab-20261211T0008136318005Z\\MaxMind.GeoIP2.dll",
+      "sha256": "2CD23BF1EF3D80EE02DECB29B9F96769D4974ECA4B3F3364C28845CA2F955A47"
+    },
+    {
+      "seq": 4,
+      "identity": "MaxMind.Db, Version=4.0.0.0, Culture=neutral, PublicKeyToken=66afa4cc5ae853ac",
+      "path": "C:\\CarthagoLab\\Application\\D1C5-R2-FinalLab-20261211T0008136318005Z\\MaxMind.Db.dll",
+      "sha256": "A10FFEDCBB2C09BF986751F7B84246FA6CE1147A902B1B6F7A201323AB1AF4E9"
+    },
+    {
+      "seq": 4,
+      "identity": "System.Text.Encodings.Web, Version=9.0.0.0, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51",
+      "path": "C:\\CarthagoLab\\Application\\D1C5-R2-FinalLab-20261211T0008136318005Z\\System.Text.Encodings.Web.dll",
+      "sha256": "9ED66263799F7BD5F44A7A61602F083CA9012E88F47AB0C6C178045B861622C1"
+    },
+    {
+      "seq": 10,
+      "identity": "System.Text.Json, Version=9.0.0.0, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51",
+      "path": "C:\\CarthagoLab\\Application\\D1C5-R2-FinalLab-20261211T0008136318005Z\\System.Text.Json.dll",
+      "sha256": "C0C5203274B1197DF1CC51E33EB1FCA18704AF5795F586F6472093F5CEA8D6C8"
+    },
+    {
+      "seq": 10,
+      "identity": "System.IO.Pipelines, Version=9.0.0.0, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51",
+      "path": "C:\\CarthagoLab\\Application\\D1C5-R2-FinalLab-20261211T0008136318005Z\\System.IO.Pipelines.dll",
+      "sha256": "2C46BD2932C7B99273587E9123589332F03723FFE48A27A2BD28B9A82CA752C3"
+    },
+    {
+      "seq": 10,
+      "identity": "PacketDotNet, Version=1.4.8.0, Culture=neutral, PublicKeyToken=451414c7667b2a58",
+      "path": "C:\\CarthagoLab\\Application\\D1C5-R2-FinalLab-20261211T0008136318005Z\\PacketDotNet.dll",
+      "sha256": "74421687F36FBCF5EB1C069BD93EA578092E421EE600A54F73F85432D8A03D9D"
+    },
+    {
+      "seq": 10,
+      "identity": "SharpPcap, Version=6.3.1.0, Culture=neutral, PublicKeyToken=null",
+      "path": "C:\\CarthagoLab\\Application\\D1C5-R2-FinalLab-20261211T0008136318005Z\\SharpPcap.dll",
+      "sha256": "081DC03160422F945B1CDE5C767DF1B5B2482C43B082B500FDFD9FD8F6ECBAD3"
+    },
+    {
+      "seq": 10,
+      "identity": "Carthago.Contracts, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+      "path": "C:\\CarthagoLab\\Application\\D1C5-R2-FinalLab-20261211T0008136318005Z\\Carthago.Contracts.dll",
+      "sha256": "7B6026EF3ABEC80BEE8EA0DAB3791AD0D1855448EE099A418FF42D5D8B10F782"
+    },
+    {
+      "seq": 10,
+      "identity": "Carthago.Core, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+      "path": "C:\\CarthagoLab\\Application\\D1C5-R2-FinalLab-20261211T0008136318005Z\\Carthago.Core.dll",
+      "sha256": "BEECBE5279F5CFD766EDF3FA24072D716FDF81C8284B67FE7A6B6262EDDF28E3"
+    },
+    {
+      "seq": 10,
+      "identity": "Carthago, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+      "path": "C:\\CarthagoLab\\Application\\D1C5-R2-FinalLab-20261211T0008136318005Z\\Carthago.dll",
+      "sha256": "7CFB896F43499F1C5B4FE6F1B9E803849D2D5C7133D361494DDD5E5848075C36"
+    },
+    {
+      "seq": 10,
+      "identity": "System.Text.Encoding.CodePages, Version=9.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a",
+      "path": "C:\\CarthagoLab\\Application\\D1C5-R2-FinalLab-20261211T0008136318005Z\\runtimes\\win\\lib\\net8.0\\System.Text.Encoding.CodePages.dll",
+      "sha256": "4F29B646C0D2DC8E17F9F67DEB5A000DDE95F3E3293774566B6A14E0636CDF1C"
+    },
+    {
+      "seq": 10,
+      "identity": "MaxMind.GeoIP2, Version=4.0.0.0, Culture=neutral, PublicKeyToken=66afa4cc5ae853ac",
+      "path": "C:\\CarthagoLab\\Application\\D1C5-R2-FinalLab-20261211T0008136318005Z\\MaxMind.GeoIP2.dll",
+      "sha256": "2CD23BF1EF3D80EE02DECB29B9F96769D4974ECA4B3F3364C28845CA2F955A47"
+    },
+    {
+      "seq": 10,
+      "identity": "MaxMind.Db, Version=4.0.0.0, Culture=neutral, PublicKeyToken=66afa4cc5ae853ac",
+      "path": "C:\\CarthagoLab\\Application\\D1C5-R2-FinalLab-20261211T0008136318005Z\\MaxMind.Db.dll",
+      "sha256": "A10FFEDCBB2C09BF986751F7B84246FA6CE1147A902B1B6F7A201323AB1AF4E9"
+    },
+    {
+      "seq": 10,
+      "identity": "System.Text.Encodings.Web, Version=9.0.0.0, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51",
+      "path": "C:\\CarthagoLab\\Application\\D1C5-R2-FinalLab-20261211T0008136318005Z\\System.Text.Encodings.Web.dll",
+      "sha256": "9ED66263799F7BD5F44A7A61602F083CA9012E88F47AB0C6C178045B861622C1"
+    }
+  ],
+  "native_module_observations": [
+    {
+      "name": "wpcap.DLL",
+      "path": "C:\\WINDOWS\\system32\\Npcap\\wpcap.DLL",
+      "sha256": "332F81CC1671A6D12AB4D20264A00EE16D12F6883745E05C92EE4030B3896A9F"
+    },
+    {
+      "name": "packet.dll",
+      "path": "C:\\WINDOWS\\system32\\Npcap\\packet.dll",
+      "sha256": "6F9116D9747DD356DB97F6DFAF02FE1B9B0859EA3214856F17CED84D790658C2"
+    },
+    {
+      "name": "wpcap.DLL",
+      "path": "C:\\WINDOWS\\system32\\Npcap\\wpcap.DLL",
+      "sha256": "332F81CC1671A6D12AB4D20264A00EE16D12F6883745E05C92EE4030B3896A9F"
+    },
+    {
+      "name": "packet.dll",
+      "path": "C:\\WINDOWS\\system32\\Npcap\\packet.dll",
+      "sha256": "6F9116D9747DD356DB97F6DFAF02FE1B9B0859EA3214856F17CED84D790658C2"
+    }
+  ],
+  "framework_observations_unadmitted": 80,
+  "witness_observations": 2,
+  "execution": {
+    "tree": "1194bfc7cceca753c00b51b6ec3a25ef0eb78369",
+    "utc": "2026-12-11T00:56:01.4560264Z",
+    "scope": "disconnected_idle_service_only",
+    "product_builds": 0,
+    "managed_reruns": 0,
+    "desktop_reruns": 0,
+    "witness_started": true,
+    "exit_observed": true,
+    "exit_code": 0,
+    "deadline_expired": false,
+    "forced_termination": false,
+    "disposition": "R2_DISCONNECTED_IDLE_SERVICE_REPORTED_PASS_REVIEW_PENDING",
+    "adapters": [
+      {
+        "Name": "Ethernet0",
+        "InterfaceGuid": "{95288AB8-A55F-4A2D-A2C7-33BD390E702D}",
+        "Status": "Disconnected"
+      }
+    ],
+    "driver_sha256": "FC31A31243FF0DC2427EBE6B429ADE2AED33A336CD767D6F403D2ED96738A07B",
+    "entry_pins": [
+      {
+        "name": "Carthago.dll",
+        "sha256": "7CFB896F43499F1C5B4FE6F1B9E803849D2D5C7133D361494DDD5E5848075C36"
+      },
+      {
+        "name": "Carthago.Core.dll",
+        "sha256": "BEECBE5279F5CFD766EDF3FA24072D716FDF81C8284B67FE7A6B6262EDDF28E3"
+      },
+      {
+        "name": "Carthago.Contracts.dll",
+        "sha256": "7B6026EF3ABEC80BEE8EA0DAB3791AD0D1855448EE099A418FF42D5D8B10F782"
+      },
+      {
+        "name": "SharpPcap.dll",
+        "sha256": "081DC03160422F945B1CDE5C767DF1B5B2482C43B082B500FDFD9FD8F6ECBAD3"
+      },
+      {
+        "name": "PacketDotNet.dll",
+        "sha256": "74421687F36FBCF5EB1C069BD93EA578092E421EE600A54F73F85432D8A03D9D"
+      },
+      {
+        "name": "Carthago.deps.json",
+        "sha256": "BBFD0C888EAF75F77AEBB1ACC1A0890189BD0EDB183C06F6149CD2121A19C8FE"
+      },
+      {
+        "name": "Carthago.runtimeconfig.json",
+        "sha256": "89AD1EA5C9C20B6B266547EF27C0AE3840CAB5642D3C2AEDF06B7026245671DD"
+      },
+      {
+        "name": "runtimes\\win\\lib\\net8.0\\System.Text.Encoding.CodePages.dll",
+        "sha256": "4F29B646C0D2DC8E17F9F67DEB5A000DDE95F3E3293774566B6A14E0636CDF1C"
+      }
+    ],
+    "pid": 6856,
+    "process_start_utc": "2026-12-11T00:56:10.5502776Z",
+    "streams_complete": true
+  },
+  "events": [
+    {
+      "seq": 1,
+      "phase": "start-request",
+      "utc": "2026-12-11T00:56:13.834733Z",
+      "elapsed_ms": 2604.0301,
+      "pid": 6856,
+      "data": {
+        "adapter": "95288AB8-A55F-4A2D-A2C7-33BD390E702D",
+        "network_disconnected": true,
+        "filter": "len = 0"
+      }
+    },
+    {
+      "seq": 2,
+      "phase": "owner-admitted",
+      "utc": "2026-12-11T00:56:14.0988246Z",
+      "elapsed_ms": 2868.118,
+      "pid": 6856,
+      "data": {
+        "generation": "966636fe-2f13-46e4-af01-490e8f37f0d0",
+        "worker_id": 1,
+        "worker_status": "Running",
+        "distinct_owner": true,
+        "reservation_present": true,
+        "filter": "Carthago.Services.NpcapFilterGeneration",
+        "filter_readback": "len = 0"
+      }
+    },
+    {
+      "seq": 5,
+      "phase": "reservation-held",
+      "utc": "2026-12-11T00:56:15.0979663Z",
+      "elapsed_ms": 3867.2589,
+      "pid": 6856,
+      "data": {
+        "rejected": true
+      }
+    },
+    {
+      "seq": 6,
+      "phase": "stop-request",
+      "utc": "2026-12-11T00:56:15.100356Z",
+      "elapsed_ms": 3869.6479,
+      "pid": 6856,
+      "data": {
+        "generation": "966636fe-2f13-46e4-af01-490e8f37f0d0",
+        "worker_id": 1
+      }
+    },
+    {
+      "seq": 7,
+      "phase": "stop-observed",
+      "utc": "2026-12-11T00:56:15.1343397Z",
+      "elapsed_ms": 3903.6313,
+      "pid": 6856,
+      "data": {
+        "generation": "966636fe-2f13-46e4-af01-490e8f37f0d0",
+        "callback_generation": "966636fe-2f13-46e4-af01-490e8f37f0d0",
+        "admitted": 0,
+        "released": 0,
+        "closed": true,
+        "failure": "None",
+        "source_termination": "Unverified",
+        "outcome": "JoinedClosed",
+        "worker_status": "RanToCompletion",
+        "terminal": 1,
+        "status": "CompletedWithoutError",
+        "opened": false,
+        "started": false,
+        "cleanup": "RanToCompletion",
+        "reservation_detached": true
+      }
+    },
+    {
+      "seq": 8,
+      "phase": "reservation-reacquired",
+      "utc": "2026-12-11T00:56:15.1475015Z",
+      "elapsed_ms": 3916.7935,
+      "pid": 6856,
+      "data": {
+        "pass": true
+      }
+    },
+    {
+      "seq": 11,
+      "phase": "final",
+      "utc": "2026-12-11T00:56:15.5830838Z",
+      "elapsed_ms": 4352.3761,
+      "pid": 6856,
+      "data": {
+        "pass": true,
+        "generation": "966636fe-2f13-46e4-af01-490e8f37f0d0",
+        "worker_id": 1,
+        "peak_working_set_bytes": 86007808,
+        "packets_observed": 0,
+        "scope": "disconnected_idle_service_only"
+      }
+    }
+  ],
+  "stop_observation_ms": 33.9834,
+  "elapsed_to_final_ms": 4352.3761,
+  "peak_working_set_bytes": 86007808,
+  "retained_managed": {
+    "r2_windows": 15092,
+    "r1_cli_historical": 743,
+    "integration_subset": 120
+  },
+  "historical_native_witnesses": 9,
+  "new_native_idle_service_witnesses": 1,
+  "desktop_owner_confirmation": "Interface seen in VM; no explicit cleanup warning/normal close confirmation beyond process termination transcript.",
+  "prior_blocked_attempt": {
+    "archive": "R2-FinalNative-20261211T0045259163840Z.zip",
+    "sha256": "92371A0D61ACC70C8172C8506CCCB5522EAF8FC4B578EA453E08F77317061F6E",
+    "basis": "owner console only; archive not supplied; pre-execution environment rejection"
+  },
+  "gates": [
+    {
+      "id": "NQ2-01",
+      "status": "Scoped PASS",
+      "evidence": "8 entry pins; 22 loaded deployment observations; 4 native module observations; driver pin; framework hashes not independently admitted."
+    },
+    {
+      "id": "NQ2-02",
+      "status": "Scoped PASS",
+      "evidence": "Disconnected adapter and checked local admission; no independent external topology attestation."
+    },
+    {
+      "id": "NQ2-03",
+      "status": "Scoped PASS",
+      "evidence": "Actual R2 service owner: same generation and retained worker, JoinedClosed."
+    },
+    {
+      "id": "NQ2-04",
+      "status": "PARTIAL",
+      "evidence": "Idle admission closed; zero callbacks; source termination Unverified. Active callback drain and held stopped-handler on R2 not demonstrated."
+    },
+    {
+      "id": "NQ2-05",
+      "status": "PARTIAL",
+      "evidence": "One actual normal start/stop; races and invalid transitions remain managed evidence."
+    },
+    {
+      "id": "NQ2-06",
+      "status": "PARTIAL",
+      "evidence": "Actual headless cleanup completed; desktop visible and process exit reported, explicit desktop cleanup order absent."
+    },
+    {
+      "id": "NQ2-07",
+      "status": "PARTIAL",
+      "evidence": "Same-process cooperative exclusion and reacquisition; separate consumer and cross-process recovery not established."
+    },
+    {
+      "id": "NQ2-08",
+      "status": "OPEN",
+      "evidence": "Historical offline and managed retention evidence preserved; no R2 live failure observation."
+    },
+    {
+      "id": "NQ2-09",
+      "status": "PARTIAL",
+      "evidence": "Supervisor exit code 0; reservation reacquired before exit; independent post-exit resource reconciliation absent."
+    },
+    {
+      "id": "NQ2-10",
+      "status": "OPEN",
+      "evidence": "Full NQ2 cannot close with outstanding mandatory evidence."
+    }
+  ],
+  "references": {
+    "R2-FinalNative-20261211T0056009505875Z.zip": "0F9BA577901271C8EB358BDAC7EC4BE98F2C274A0B07E15CF9684EF18D478017",
+    "Carthago-R2-FinalNativeLifecycle.zip": "31DBD4A1BC1AD2456BAA62DC1D2E2A8EF48C4802DD03E747D88FE1A35B799B02",
+    "R2-LabAdmission-20261211T0008136318005Z.zip": "4588FDB81C3FC0135A84EECA6D0330776646A50B720F88116F27C8348C45686F",
+    "D1C5-R2-FinalManaged-IndependentAcceptance.json": "270B28F847742E91BE05FB5935D8669EFD012124E1CD5924B74163089B57E23A",
+    "D1C5-R2-ClosureDossier.json": "A38F7E0631E7C79C5FD42345011F1D924074F7AAF46990F141DB2526E2197590",
+    "D1C5-R2-DesktopObservationReview.json": "3692295B0008B0568356C8B4D9128372976CCC4B0F2DCA7322B986193EA0DD21"
+  },
+  "full_nq2_accepted": false,
+  "publication_authorized": false,
+  "new_executions_during_review": 0
+}
