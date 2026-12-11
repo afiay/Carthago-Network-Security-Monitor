@@ -1,0 +1,137 @@
+{
+  "schema": "carthago.d2c.synthetic-test-inventory.v1",
+  "status": "AUTHORED_UNEXECUTED",
+  "historical_cli": 778,
+  "new_cli": 18,
+  "expected_cli": 796,
+  "historical_windows_retained": 15092,
+  "expected_combined_inventory": 15888,
+  "tests": [
+    {
+      "id": "D2C-01",
+      "class": "Carthago.Cli.Tests.ParserCorpusAdmissionLedgerTests",
+      "method": "FirstCommitAndPinnedRecovery",
+      "display": "Carthago.Cli.Tests.ParserCorpusAdmissionLedgerTests.FirstCommitAndPinnedRecovery",
+      "multiplicity": 1
+    },
+    {
+      "id": "D2C-02",
+      "class": "Carthago.Cli.Tests.ParserCorpusAdmissionLedgerTests",
+      "method": "RealByteAdmissionAndGovernanceCommit",
+      "display": "Carthago.Cli.Tests.ParserCorpusAdmissionLedgerTests.RealByteAdmissionAndGovernanceCommit",
+      "multiplicity": 1
+    },
+    {
+      "id": "D2C-03",
+      "class": "Carthago.Cli.Tests.ParserCorpusAdmissionLedgerTests",
+      "method": "ChangedCorpusCannotBeCommitted",
+      "display": "Carthago.Cli.Tests.ParserCorpusAdmissionLedgerTests.ChangedCorpusCannotBeCommitted",
+      "multiplicity": 1
+    },
+    {
+      "id": "D2C-04",
+      "class": "Carthago.Cli.Tests.ParserCorpusAdmissionLedgerTests",
+      "method": "MissingByteAdmissionCannotCommit",
+      "display": "Carthago.Cli.Tests.ParserCorpusAdmissionLedgerTests.MissingByteAdmissionCannotCommit",
+      "multiplicity": 1
+    },
+    {
+      "id": "D2C-05",
+      "class": "Carthago.Cli.Tests.ParserCorpusAdmissionLedgerTests",
+      "method": "InvalidIndependentRegistryPinCannotCommit",
+      "display": "Carthago.Cli.Tests.ParserCorpusAdmissionLedgerTests.InvalidIndependentRegistryPinCannotCommit",
+      "multiplicity": 1
+    },
+    {
+      "id": "D2C-06",
+      "class": "Carthago.Cli.Tests.ParserCorpusAdmissionLedgerTests",
+      "method": "InvalidLineagePinCannotCommit",
+      "display": "Carthago.Cli.Tests.ParserCorpusAdmissionLedgerTests.InvalidLineagePinCannotCommit",
+      "multiplicity": 1
+    },
+    {
+      "id": "D2C-07",
+      "class": "Carthago.Cli.Tests.ParserCorpusAdmissionLedgerTests",
+      "method": "StaleExpectedHeadCannotOverwrite",
+      "display": "Carthago.Cli.Tests.ParserCorpusAdmissionLedgerTests.StaleExpectedHeadCannotOverwrite",
+      "multiplicity": 1
+    },
+    {
+      "id": "D2C-08",
+      "class": "Carthago.Cli.Tests.ParserCorpusAdmissionLedgerTests",
+      "method": "MissingHeadPinIsBlocked",
+      "display": "Carthago.Cli.Tests.ParserCorpusAdmissionLedgerTests.MissingHeadPinIsBlocked",
+      "multiplicity": 1
+    },
+    {
+      "id": "D2C-09",
+      "class": "Carthago.Cli.Tests.ParserCorpusAdmissionLedgerTests",
+      "method": "SecondDistinctDatasetAppendsWithoutChangingPredecessor",
+      "display": "Carthago.Cli.Tests.ParserCorpusAdmissionLedgerTests.SecondDistinctDatasetAppendsWithoutChangingPredecessor",
+      "multiplicity": 1
+    },
+    {
+      "id": "D2C-10",
+      "class": "Carthago.Cli.Tests.ParserCorpusAdmissionLedgerTests",
+      "method": "ReplayedLineageCannotAppend",
+      "display": "Carthago.Cli.Tests.ParserCorpusAdmissionLedgerTests.ReplayedLineageCannotAppend",
+      "multiplicity": 1
+    },
+    {
+      "id": "D2C-11",
+      "class": "Carthago.Cli.Tests.ParserCorpusAdmissionLedgerTests",
+      "method": "RegistryCannotBeResetAfterCommit",
+      "display": "Carthago.Cli.Tests.ParserCorpusAdmissionLedgerTests.RegistryCannotBeResetAfterCommit",
+      "multiplicity": 1
+    },
+    {
+      "id": "D2C-12",
+      "class": "Carthago.Cli.Tests.ParserCorpusAdmissionLedgerTests",
+      "method": "TrustHistoryCannotBeTruncatedAfterCommit",
+      "display": "Carthago.Cli.Tests.ParserCorpusAdmissionLedgerTests.TrustHistoryCannotBeTruncatedAfterCommit",
+      "multiplicity": 1
+    },
+    {
+      "id": "D2C-13",
+      "class": "Carthago.Cli.Tests.ParserCorpusAdmissionLedgerTests",
+      "method": "InterruptedPendingFileIsNotAdoptedOrDeleted",
+      "display": "Carthago.Cli.Tests.ParserCorpusAdmissionLedgerTests.InterruptedPendingFileIsNotAdoptedOrDeleted",
+      "multiplicity": 1
+    },
+    {
+      "id": "D2C-14",
+      "class": "Carthago.Cli.Tests.ParserCorpusAdmissionLedgerTests",
+      "method": "MissingCommittedEntryCannotRollBackPinnedHead",
+      "display": "Carthago.Cli.Tests.ParserCorpusAdmissionLedgerTests.MissingCommittedEntryCannotRollBackPinnedHead",
+      "multiplicity": 1
+    },
+    {
+      "id": "D2C-15",
+      "class": "Carthago.Cli.Tests.ParserCorpusAdmissionLedgerTests",
+      "method": "CorruptedEntryCannotRecover",
+      "display": "Carthago.Cli.Tests.ParserCorpusAdmissionLedgerTests.CorruptedEntryCannotRecover",
+      "multiplicity": 1
+    },
+    {
+      "id": "D2C-16",
+      "class": "Carthago.Cli.Tests.ParserCorpusAdmissionLedgerTests",
+      "method": "GapAndUnexpectedFileAreRejected",
+      "display": "Carthago.Cli.Tests.ParserCorpusAdmissionLedgerTests.GapAndUnexpectedFileAreRejected",
+      "multiplicity": 1
+    },
+    {
+      "id": "D2C-17",
+      "class": "Carthago.Cli.Tests.ParserCorpusAdmissionLedgerTests",
+      "method": "CompetingWriterCannotCommit",
+      "display": "Carthago.Cli.Tests.ParserCorpusAdmissionLedgerTests.CompetingWriterCannotCommit",
+      "multiplicity": 1
+    },
+    {
+      "id": "D2C-18",
+      "class": "Carthago.Cli.Tests.ParserCorpusAdmissionLedgerTests",
+      "method": "CancelledAndOversizedInputCannotCommit",
+      "display": "Carthago.Cli.Tests.ParserCorpusAdmissionLedgerTests.CancelledAndOversizedInputCannotCommit",
+      "multiplicity": 1
+    }
+  ]
+}
