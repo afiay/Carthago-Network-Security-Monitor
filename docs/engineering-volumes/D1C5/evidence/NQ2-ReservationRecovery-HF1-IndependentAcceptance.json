@@ -1,0 +1,118 @@
+{
+  "schema": "carthago.nq2.reservation-recovery.independent-review.v1",
+  "date": "2026-12-11",
+  "disposition": "INDEPENDENT_ACCEPTED_SOURCE_LINKED_NAMED_OBJECT_WITNESSES_FULL_NQ2_OPEN",
+  "baseline": "f3f4a28b6d7372ed085cdc745b79e748a6691791",
+  "baseline_tree": "7135e53d7e7cacc4dee2121556eeb3a2c29a6d13",
+  "source": {
+    "path": "Carthago.Contracts/WindowsCaptureReservation.cs",
+    "git_blob": "86d138e976cb3290798113e9b347794c622b9198",
+    "bytes": 4083,
+    "sha256": "56F586D1EB45A92EC78084F8C8B22BBF562407537D72E167B8F683C1BCFBA6F7",
+    "remote_blob_matched": true
+  },
+  "archive": {
+    "name": "NQ2-ReservationRecovery-HF1-20261211T203609852745Z-1e85be9d.zip",
+    "sha256": "8FF3FCC321630123FF79550D5766C779DCE277C329B88A23B8ED7439EE332B92",
+    "bytes": 43154,
+    "manifest_payloads_verified": 31
+  },
+  "original_failure": {
+    "name": "NQ2-ReservationRecovery-20261211T202912833550Z-d3a7378a.zip",
+    "sha256": "A24B58C5E5C64BBC911F27D0DC710B711545B1523E6A0F8C94B24C49EBA9299E",
+    "manifest_payloads_verified": 22,
+    "embedded_bytes_match_original": true,
+    "failure": "observe() got multiple values for argument 'label'",
+    "completed_owner_lifecycles": 0
+  },
+  "reused_witness_outputs": {
+    "ReservationWitness.deps.json": "50D44892D2B6C90B8732F5B484C6F9AB379F9EA23F4924682CACF996D89A47B8",
+    "ReservationWitness.dll": "AC91CE461E8AB5E15E636C4E82E9D4A49D1B48A93020134542C47CCEF6953103",
+    "ReservationWitness.pdb": "5789B11DFFC24D1ED01DDFB5063856DF630AB655FA9C40A7680107DBF24F0D0B",
+    "ReservationWitness.runtimeconfig.json": "28329CF08F6505E73806B17558B187C02F0C1C516FE47EBFB7A013D082AAA306"
+  },
+  "local_alignment": [
+    {
+      "archive": "NQ2-LocalAlignment-20261211T194019313328Z-5e0d3fff.zip",
+      "sha256": "BFB2A403D6E6749AB2B1E3DDCE4EA502B7EB63714592B86B828E56B0995FF818",
+      "fast_forward_commits": 20,
+      "command_receipts": 16
+    },
+    {
+      "archive": "NQ2-LocalAlignment-20261211T195756733991Z-9b4e5203.zip",
+      "sha256": "1B578FCA651B339157A0BC4FCB6BE092E4B3459CE064B662289DACFAE9F3F609",
+      "fast_forward_commits": 0,
+      "command_receipts": 15
+    }
+  ],
+  "observations": 31,
+  "git_command_receipts": 2,
+  "owner_lifecycles_passed": 2,
+  "contender_executions_passed": 6,
+  "unique_process_exits_zero": 8,
+  "all_current_stderr_empty": true,
+  "contenders": [
+    {
+      "mode": "normal",
+      "stage": "held",
+      "result": "excluded",
+      "owner_alive": true,
+      "elapsed_ms": 164.032
+    },
+    {
+      "mode": "normal",
+      "stage": "disposed",
+      "result": "acquired",
+      "owner_alive": true,
+      "elapsed_ms": 148.688
+    },
+    {
+      "mode": "normal",
+      "stage": "post-exit",
+      "result": "acquired",
+      "owner_alive": false,
+      "elapsed_ms": 188.375
+    },
+    {
+      "mode": "quarantine",
+      "stage": "held",
+      "result": "excluded",
+      "owner_alive": true,
+      "elapsed_ms": 124.485
+    },
+    {
+      "mode": "quarantine",
+      "stage": "disposed",
+      "result": "excluded",
+      "owner_alive": true,
+      "elapsed_ms": 136.429
+    },
+    {
+      "mode": "quarantine",
+      "stage": "post-exit",
+      "result": "acquired",
+      "owner_alive": false,
+      "elapsed_ms": 134.785
+    }
+  ],
+  "total_elapsed_seconds": 2.022538,
+  "original_witness_builds": 1,
+  "hf1_witness_builds": 0,
+  "product_builds": 0,
+  "product_tests": 0,
+  "source_changes": 0,
+  "historical_regression_inventory": 15904,
+  "network_device_access_reported": false,
+  "native_capture_execution": false,
+  "production_reservation_used": false,
+  "full_nq2_accepted": false,
+  "operational_authority": false,
+  "G_access_authorized": false,
+  "pdf_revision": 9,
+  "limitations": [
+    "Independent archive review, not independent host execution or loaded-image attestation.",
+    "Test-only named object; standalone source-linked executable is not the deployed product binary.",
+    "Cooperative reservation release is not proof of native driver, callback or device recovery.",
+    "No cross-account or forced-exit case; no active capture or actual native failure qualification."
+  ]
+}
