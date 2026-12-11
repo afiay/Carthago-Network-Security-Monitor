@@ -1,0 +1,107 @@
+{
+  "schema": "carthago.f.synthetic-evaluation.independent-acceptance.v1",
+  "disposition": "F_SYNTHETIC_EVALUATION_CLI_EVIDENCE_INDEPENDENT_ACCEPTED",
+  "archive": "M10.4d.4-F-SyntheticEvaluation-20261211T175121751631Z.zip",
+  "archive_sha256": "31E88B6FFC9AC2DB43E90D4F855504AD281FFF8FDCA885F2EC14B0A1B9452372",
+  "candidate_package_sha256": "B8F9953EB6C88093798E1E39B357AE9D82298E8EEE7CA5D5CFFAFC95F33DB37A",
+  "manifest_payloads_verified": 23,
+  "prior_manifest_payloads_verified": 18,
+  "baseline": "198e8a4f86f243d3291c1b9c0cae997ea541b76b",
+  "baseline_tree": "fe616cf464e805a9af8c5ab41361061cde33c6d6",
+  "candidate_tree_owner_observed": "138f597b27d2f5f93b8e597e658f0c615c64e389",
+  "source_payloads": [
+    {
+      "path": "Carthago.Cli.Tests/ParserCorpusSyntheticEvaluationTests.cs",
+      "bytes": 23006,
+      "sha256": "33214D34A0DE8B6D5EB5B9C9238B6EE3F088C3795CA027A735794142447E33C9"
+    },
+    {
+      "path": "Carthago.Cli/ParserCorpusSyntheticEvaluation.cs",
+      "bytes": 10815,
+      "sha256": "6B2179ACC20FC3F41189537D11968A88162BF035AC16694DB4748AC0C1ADE5AD"
+    },
+    {
+      "path": "docs/02-architecture/M10.4d.4-F-SyntheticEvaluatorConsumption.md",
+      "bytes": 8837,
+      "sha256": "4268F950617C54C6119819A2888356D3369B15DAAEF8886B9C57DC77F61442BA"
+    },
+    {
+      "path": "docs/contracts/parser-rate-f-synthetic-evaluation-test-inventory.json",
+      "bytes": 4963,
+      "sha256": "8C39965C9D8AE91473B1B7AE2C34D787A79FEBB16647D07F1B43BA6518D92D05"
+    }
+  ],
+  "cli": {
+    "passed": 812,
+    "retained": 796,
+    "new": 16,
+    "distinct_identities": 811,
+    "unique_execution_ids": 812,
+    "failed": 0,
+    "skipped": 0
+  },
+  "binary_pin_records_equal": 92,
+  "historical_windows_retained": 15092,
+  "combined_inventory": 15904,
+  "command_exits_verified": 4,
+  "build_seconds": 34.38,
+  "test_seconds": 3,
+  "witness": {
+    "scope": "SyntheticOnly",
+    "payload_sha256": {
+      "corpus.json": "33843E7A43B2AE7000892096A450B704F147E7B6DD0A6569A11560C962E1AAE2",
+      "bundle.json": "A0E9A6A9C8F2C52338901BBBF9A9F97AA527CCE6CA9DD119F74DACECFF4CA99C",
+      "manifest.json": "B741CDDA3045958E0E2C2CC778976E5C61B1A132A3077476B7DFE068EEF16A2E",
+      "ledger-entry.json": "3CC906B61B5E1DDDC989C2031B641602998E8F29FEB8C4C68076CFA3A7D664E9"
+    },
+    "report_sha256": "8318D359FD330E571D0E4C33BB6068AD5DF0F8AE3536819A4BE48D56BA193A56",
+    "evaluator_disk_sha256": "FE50A5F8541373ACA0F1776BEA1A291E1BD89069F085FE75A7707AB14A348A8E",
+    "evaluator_module_version_id_owner_observed": "9112ef99-b7ce-49f2-bfcf-076753219d8c",
+    "case_count": 2,
+    "authority_all_false": true
+  },
+  "synthetic_report_metrics": {
+    "development": {
+      "truePositive": 0,
+      "falsePositive": 0,
+      "trueNegative": 1,
+      "falseNegative": 0,
+      "abstainedPositive": 0,
+      "abstainedNegative": 0,
+      "total": 1,
+      "compared": 1,
+      "coverage": 1,
+      "precision": null,
+      "sensitivity": null,
+      "comparedSensitivity": null,
+      "falsePositiveRate": 0,
+      "negativeCoverage": 1
+    },
+    "holdout": {
+      "truePositive": 0,
+      "falsePositive": 0,
+      "trueNegative": 0,
+      "falseNegative": 1,
+      "abstainedPositive": 0,
+      "abstainedNegative": 0,
+      "total": 1,
+      "compared": 1,
+      "coverage": 1,
+      "precision": null,
+      "sensitivity": 0,
+      "comparedSensitivity": 0,
+      "falsePositiveRate": null,
+      "negativeCoverage": null
+    }
+  },
+  "full_nq2_accepted": false,
+  "operational_authority": false,
+  "publication_performed": false,
+  "storage": "C_LOCAL_PENDING_PERMANENT_STORAGE_ADMISSION",
+  "limitations": [
+    "Archive and raw records reviewed, not independent execution on Windows. Complete binaries and full candidate tree not supplied; exact tree verification required at seal.",
+    "Raw witness excludes original trace bytes and signed review/trust history material; crosswalk is not independent cryptographic replay of C2/D2 governance.",
+    "Synthetic fixture has one true negative and one false negative; not operational accuracy or calibration evidence.",
+    "Disk fingerprint is not loaded-page attestation. No power-loss durability or distributed writer qualification."
+  ]
+}
