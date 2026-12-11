@@ -1,0 +1,123 @@
+{
+  "schema": "carthago.f.synthetic-evaluation-test-inventory.v1",
+  "predecessor": "198e8a4f86f243d3291c1b9c0cae997ea541b76b",
+  "historical_cli": 796,
+  "new_cli": 16,
+  "target_cli": 812,
+  "historical_windows_retained": 15092,
+  "target_combined": 15904,
+  "tests": [
+    {
+      "id": "F-IE-01",
+      "class": "Carthago.Cli.Tests.ParserCorpusSyntheticEvaluationTests",
+      "method": "ActualAdmissionLedgerAndCanonicalEvaluationPublish",
+      "display": "Carthago.Cli.Tests.ParserCorpusSyntheticEvaluationTests.ActualAdmissionLedgerAndCanonicalEvaluationPublish",
+      "multiplicity": 1
+    },
+    {
+      "id": "F-IE-02",
+      "class": "Carthago.Cli.Tests.ParserCorpusSyntheticEvaluationTests",
+      "method": "DifferentCallerBytesRejected",
+      "display": "Carthago.Cli.Tests.ParserCorpusSyntheticEvaluationTests.DifferentCallerBytesRejected",
+      "multiplicity": 1
+    },
+    {
+      "id": "F-IE-03",
+      "class": "Carthago.Cli.Tests.ParserCorpusSyntheticEvaluationTests",
+      "method": "ChangedOnDiskCorpusRejected",
+      "display": "Carthago.Cli.Tests.ParserCorpusSyntheticEvaluationTests.ChangedOnDiskCorpusRejected",
+      "multiplicity": 1
+    },
+    {
+      "id": "F-IE-04",
+      "class": "Carthago.Cli.Tests.ParserCorpusSyntheticEvaluationTests",
+      "method": "ChangedSourceArtifactRejected",
+      "display": "Carthago.Cli.Tests.ParserCorpusSyntheticEvaluationTests.ChangedSourceArtifactRejected",
+      "multiplicity": 1
+    },
+    {
+      "id": "F-IE-05",
+      "class": "Carthago.Cli.Tests.ParserCorpusSyntheticEvaluationTests",
+      "method": "WrongManifestPinRejected",
+      "display": "Carthago.Cli.Tests.ParserCorpusSyntheticEvaluationTests.WrongManifestPinRejected",
+      "multiplicity": 1
+    },
+    {
+      "id": "F-IE-06",
+      "class": "Carthago.Cli.Tests.ParserCorpusSyntheticEvaluationTests",
+      "method": "UnapprovedProducerRevisionRejected",
+      "display": "Carthago.Cli.Tests.ParserCorpusSyntheticEvaluationTests.UnapprovedProducerRevisionRejected",
+      "multiplicity": 1
+    },
+    {
+      "id": "F-IE-07",
+      "class": "Carthago.Cli.Tests.ParserCorpusSyntheticEvaluationTests",
+      "method": "NoHeadPinRejected",
+      "display": "Carthago.Cli.Tests.ParserCorpusSyntheticEvaluationTests.NoHeadPinRejected",
+      "multiplicity": 1
+    },
+    {
+      "id": "F-IE-08",
+      "class": "Carthago.Cli.Tests.ParserCorpusSyntheticEvaluationTests",
+      "method": "WrongHeadPinRejected",
+      "display": "Carthago.Cli.Tests.ParserCorpusSyntheticEvaluationTests.WrongHeadPinRejected",
+      "multiplicity": 1
+    },
+    {
+      "id": "F-IE-09",
+      "class": "Carthago.Cli.Tests.ParserCorpusSyntheticEvaluationTests",
+      "method": "CorruptedLedgerRejected",
+      "display": "Carthago.Cli.Tests.ParserCorpusSyntheticEvaluationTests.CorruptedLedgerRejected",
+      "multiplicity": 1
+    },
+    {
+      "id": "F-IE-10",
+      "class": "Carthago.Cli.Tests.ParserCorpusSyntheticEvaluationTests",
+      "method": "MissingLedgerEntryRejected",
+      "display": "Carthago.Cli.Tests.ParserCorpusSyntheticEvaluationTests.MissingLedgerEntryRejected",
+      "multiplicity": 1
+    },
+    {
+      "id": "F-IE-11",
+      "class": "Carthago.Cli.Tests.ParserCorpusSyntheticEvaluationTests",
+      "method": "WrongEvaluatorDiskPinRejected",
+      "display": "Carthago.Cli.Tests.ParserCorpusSyntheticEvaluationTests.WrongEvaluatorDiskPinRejected",
+      "multiplicity": 1
+    },
+    {
+      "id": "F-IE-12",
+      "class": "Carthago.Cli.Tests.ParserCorpusSyntheticEvaluationTests",
+      "method": "CancelledAndOversizedInputRejected",
+      "display": "Carthago.Cli.Tests.ParserCorpusSyntheticEvaluationTests.CancelledAndOversizedInputRejected",
+      "multiplicity": 1
+    },
+    {
+      "id": "F-IE-13",
+      "class": "Carthago.Cli.Tests.ParserCorpusSyntheticEvaluationTests",
+      "method": "OutputRootCannotOverlapLedger",
+      "display": "Carthago.Cli.Tests.ParserCorpusSyntheticEvaluationTests.OutputRootCannotOverlapLedger",
+      "multiplicity": 1
+    },
+    {
+      "id": "F-IE-14",
+      "class": "Carthago.Cli.Tests.ParserCorpusSyntheticEvaluationTests",
+      "method": "RepeatedPublicationCannotReplaceOriginal",
+      "display": "Carthago.Cli.Tests.ParserCorpusSyntheticEvaluationTests.RepeatedPublicationCannotReplaceOriginal",
+      "multiplicity": 1
+    },
+    {
+      "id": "F-IE-15",
+      "class": "Carthago.Cli.Tests.ParserCorpusSyntheticEvaluationTests",
+      "method": "UnrelatedCommittedDatasetCannotAuthorizeCorpus",
+      "display": "Carthago.Cli.Tests.ParserCorpusSyntheticEvaluationTests.UnrelatedCommittedDatasetCannotAuthorizeCorpus",
+      "multiplicity": 1
+    },
+    {
+      "id": "F-IE-16",
+      "class": "Carthago.Cli.Tests.ParserCorpusSyntheticEvaluationTests",
+      "method": "PendingOutputIsNeitherAdoptedNorRemoved",
+      "display": "Carthago.Cli.Tests.ParserCorpusSyntheticEvaluationTests.PendingOutputIsNeitherAdoptedNorRemoved",
+      "multiplicity": 1
+    }
+  ]
+}
