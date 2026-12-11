@@ -1,0 +1,93 @@
+{
+  "schema": "carthago.nq2.offline-reconciliation.hf1.review.v1",
+  "date": "2026-12-11",
+  "disposition": "OFFLINE_EVIDENCE_RECONCILED_LOCAL_ALIGNMENT_PENDING_NATIVE_BLOCKED",
+  "published_predecessor": "de860f25d29b7f19f8844df5f776d880aa136a6f",
+  "source_commit": "509e220772776ebdb87798895b5ca108728368b3",
+  "source_tree": "138f597b27d2f5f93b8e597e658f0c615c64e389",
+  "historical_r2_tree": "1194bfc7cceca753c00b51b6ec3a25ef0eb78369",
+  "hf1_archive": {
+    "name": "NQ2-OfflineReconciliation-HF1-20261211T191046612470Z-8fcedc7a.zip",
+    "sha256": "D06377FD7835AB365C21AD1F8725B90F3A86B5F3A95696EC386156E624F361C8",
+    "manifest_payloads_verified": 3
+  },
+  "original_failures": [
+    {
+      "name": "NQ2-OfflineReconciliation-20261211T185204476760Z-a3628af3.zip",
+      "sha256": "170D6895D5C4A935ADCFAFC5772AF21B18641EE148E6620444D15493EA24D229",
+      "manifest_payloads_verified": 1
+    },
+    {
+      "name": "NQ2-OfflineReconciliation-20261211T190337215018Z-e058222e.zip",
+      "sha256": "EE75BC2C465CC571E9935C18F91DB0A81C1AF516757BFDB5BC397188FAC799DE",
+      "manifest_payloads_verified": 1
+    }
+  ],
+  "protocol": {
+    "name": "Carthago-D1C5-NQ2-QualificationProtocol.md",
+    "bytes": 9513,
+    "sha256": "040BF401553645BAD372735B8DFDEBA9D2C157ACAEC896F3A41FA703D0A8D961",
+    "exact_pin_match": true,
+    "original_retained_in_hf1": true
+  },
+  "local_observation": {
+    "head": "e7b6d947345189094c054a64ec38890878dd0a0c",
+    "development_ref": "e7b6d947345189094c054a64ec38890878dd0a0c",
+    "remote_tracking_ref": "de860f25d29b7f19f8844df5f776d880aa136a6f",
+    "ahead": 0,
+    "behind": 19,
+    "immutable_objects_available": true,
+    "alignment_pending": true
+  },
+  "tree_comparison": {
+    "desktop_paths": 2688,
+    "desktop_changes": 0,
+    "added_cli": 8,
+    "added_docs": 72,
+    "modified_or_removed_predecessor_paths": 0
+  },
+  "historical_raw_archive_matches_owner_reported": 2,
+  "historical_regression": {
+    "windows": 15092,
+    "cli": 812,
+    "cli_distinct": 811,
+    "combined": 15904
+  },
+  "historical_archive_pins_matched": [
+    {
+      "phase": "D2C",
+      "sha256": "5BAA389796EED41C651E1164E0751482EB450C76E9D08DA2095583D80B2057FD",
+      "manifest_payloads": 18
+    },
+    {
+      "phase": "E",
+      "sha256": "6607500A31ED447B35ED45F2ED048742860603D9434FE3866A036841B7CC6317",
+      "zip_members": 3,
+      "outer_manifest": false
+    },
+    {
+      "phase": "F readiness original failure",
+      "sha256": "2C212754C1ECDB0EA273C33914DB7E7DF6CBD7F667C57A78D005E6E08E53F691",
+      "manifest_payloads": 1
+    },
+    {
+      "phase": "F readiness HF1",
+      "sha256": "E082FEAF417B544963DBFCECEC4D69B2046B3717D31AE4D99852E94087827F25",
+      "manifest_payloads": 1
+    },
+    {
+      "phase": "F synthetic evaluation",
+      "sha256": "31E88B6FFC9AC2DB43E90D4F855504AD281FFF8FDCA885F2EC14B0A1B9452372",
+      "manifest_payloads": 23
+    }
+  ],
+  "new_product_builds": 0,
+  "new_product_tests": 0,
+  "production_source_changes": 0,
+  "native_execution": false,
+  "full_nq2_accepted": false,
+  "operational_authority": false,
+  "G_access_authorized": false,
+  "pdf_revision": 9,
+  "new_milestone_closed": false
+}
