@@ -23,6 +23,26 @@ internal sealed class EnrichmentProviderHealth
     }
 
     private readonly ConcurrentDictionary<string, Counters> _providers = new(StringComparer.Ordinal);
+    private readonly ConcurrentDictionary<Task, byte> _pending = new();
+
+    private void TrackPending(Task task)
+    {
+        if (!_pending.TryAdd(task, 0)) return;
+        _ = task.ContinueWith(completed =>
+        {
+            _ = completed.Exception; // Observe a provider fault even after the caller times out.
+            _pending.TryRemove(completed, out _);
+        }, CancellationToken.None, TaskContinuationOptions.ExecuteSynchronously, TaskScheduler.Default);
+    }
+
+    // Caller must first close producer admission and await the admitted callers.
+    // Provider cancellation/failure is terminal work, not an unconfirmed release.
+    internal async Task WaitForPendingAsync()
+    {
+        var snapshot = new List<Task>(_pending.Keys);
+        try { await Task.WhenAll(snapshot).ConfigureAwait(false); }
+        catch (Exception) when (snapshot.TrueForAll(task => task.IsCompleted)) { }
+    }
     private Counters Get(string provider) => _providers.GetOrAdd(provider, _ => new Counters());
 
     internal void RecordCacheHit(string provider) => Interlocked.Increment(ref Get(provider).CacheHits);
@@ -41,6 +61,7 @@ internal sealed class EnrichmentProviderHealth
             deadline.Token.ThrowIfCancellationRequested();
             // Fetch only returns a value; never mutate a TrafficRecord inside this delegate.
             pending = fetch(deadline.Token);
+            TrackPending(pending);
             var value = await pending.WaitAsync(deadline.Token).ConfigureAwait(false);
             deadline.Token.ThrowIfCancellationRequested();
             status = value is null ? EnrichmentLookupStatus.Unavailable : EnrichmentLookupStatus.Success;

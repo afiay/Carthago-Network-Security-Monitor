@@ -76,23 +76,100 @@ public sealed class ActiveNpcapCoordinationTests
 
     [Theory]
     [InlineData("stop")]
+    [InlineData("join")]
     [InlineData("close")]
-    [InlineData("detach")]
-    public async Task CleanupFailureAttemptsAllStepsAndQuarantines(string failure)
+    public async Task UnverifiedNativeReleaseQuarantinesReservation(string failure)
     {
         string name = Name();
-        var steps = new List<string>();
-        void Step(string step)
+        var callbacks = new NpcapCallbackSession(Guid.NewGuid());
+        var outcome = failure switch
         {
-            steps.Add(step);
-            if (step == failure) throw new InvalidOperationException("Injected cleanup failure");
-        }
+            "stop" => NpcapNativeReleaseOutcome.StopFailed,
+            "join" => NpcapNativeReleaseOutcome.JoinTimeout,
+            _ => NpcapNativeReleaseOutcome.CloseFailed
+        };
+        int releases = 0;
         await Assert.ThrowsAsync<InvalidOperationException>(() => ReservedNpcapOperation.RunAsync(
-            () => Task.CompletedTask, () => ReservedNpcapOperation.Cleanup(
-                () => Step("stop"), () => Step("close"), () => Step("detach")),
-            default, () => WindowsCaptureReservation.AcquireNamed(name)));
-        Assert.Equal(new[] { "stop", "close", "detach" }, steps);
+            () => Task.CompletedTask, () => ReservedNpcapOperation.Cleanup(callbacks, () =>
+            {
+                releases++;
+                Assert.True(callbacks.Snapshot().Quiescent);
+                Assert.Throws<InvalidOperationException>(() => WindowsCaptureReservation.AcquireNamed(name));
+                return outcome;
+            }), default, () => WindowsCaptureReservation.AcquireNamed(name)));
+        Assert.Equal(1, releases);
+        Assert.Equal(NpcapSourceTermination.Failed, callbacks.Snapshot().SourceTermination);
         Assert.Throws<InvalidOperationException>(() => WindowsCaptureReservation.AcquireNamed(name));
+    }
+
+    [Fact]
+    public async Task SharedDrainFailureNeverInvokesNativeRelease()
+    {
+        string name = Name();
+        var callbacks = new NpcapCallbackSession(Guid.NewGuid());
+        Assert.True(callbacks.TryEnterCurrent(callbacks));
+        int releases = 0;
+        try
+        {
+            await Assert.ThrowsAsync<InvalidOperationException>(() => ReservedNpcapOperation.RunAsync(
+                () => Task.CompletedTask, () => ReservedNpcapOperation.Cleanup(callbacks, () =>
+                {
+                    releases++;
+                    return NpcapNativeReleaseOutcome.JoinedClosed;
+                }, TimeSpan.Zero), default, () => WindowsCaptureReservation.AcquireNamed(name)));
+            Assert.Equal(0, releases);
+            Assert.Equal(NpcapCallbackFailure.DrainTimeout, callbacks.Snapshot().Failure);
+            Assert.Throws<InvalidOperationException>(() => WindowsCaptureReservation.AcquireNamed(name));
+        }
+        finally { callbacks.Release(); }
+        Assert.False(callbacks.TryEnterCurrent(callbacks));
+    }
+
+    [Fact]
+    public async Task SharedVerifiedReleaseClosesAdmissionAndReleasesReservation()
+    {
+        string name = Name();
+        var callbacks = new NpcapCallbackSession(Guid.NewGuid());
+        Assert.True(callbacks.TryEnterCurrent(callbacks));
+        callbacks.Release();
+        await ReservedNpcapOperation.RunAsync(() => Task.CompletedTask,
+            () => ReservedNpcapOperation.Cleanup(callbacks, () =>
+            {
+                Assert.True(callbacks.Snapshot().Quiescent);
+                Assert.False(callbacks.TryEnterCurrent(callbacks));
+                Assert.Throws<InvalidOperationException>(() => WindowsCaptureReservation.AcquireNamed(name));
+                return NpcapNativeReleaseOutcome.JoinedClosed;
+            }), default, () => WindowsCaptureReservation.AcquireNamed(name));
+        Assert.Equal(NpcapSourceTermination.Unverified, callbacks.Snapshot().SourceTermination);
+        Assert.False(callbacks.Snapshot().FinalizationEligible);
+        using var next = WindowsCaptureReservation.AcquireNamed(name);
+    }
+
+    [Fact]
+    public async Task SharedReleaseExceptionQuarantinesReservation()
+    {
+        string name = Name();
+        var callbacks = new NpcapCallbackSession(Guid.NewGuid());
+        await Assert.ThrowsAsync<InvalidOperationException>(() => ReservedNpcapOperation.RunAsync(
+            () => Task.CompletedTask, () => ReservedNpcapOperation.Cleanup(callbacks,
+                () => throw new InvalidOperationException("Injected release exception")), default,
+            () => WindowsCaptureReservation.AcquireNamed(name)));
+        Assert.Equal(NpcapSourceTermination.Failed, callbacks.Snapshot().SourceTermination);
+        Assert.Throws<InvalidOperationException>(() => WindowsCaptureReservation.AcquireNamed(name));
+    }
+
+    [Fact]
+    public async Task SharedPreStartFailureReleasesOnlyAfterSafeCleanup()
+    {
+        string name = Name();
+        var callbacks = new NpcapCallbackSession(Guid.NewGuid());
+        await Assert.ThrowsAsync<InvalidOperationException>(() => ReservedNpcapOperation.RunAsync(
+            () => throw new InvalidOperationException("Injected pre-start failure"),
+            () => ReservedNpcapOperation.Cleanup(callbacks, () => NpcapNativeReleaseOutcome.NotStartedClosed),
+            default, () => WindowsCaptureReservation.AcquireNamed(name)));
+        Assert.True(callbacks.Snapshot().Quiescent);
+        Assert.False(callbacks.Snapshot().FinalizationEligible);
+        using var next = WindowsCaptureReservation.AcquireNamed(name);
     }
 
     [Fact]

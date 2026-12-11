@@ -111,47 +111,52 @@ public static class GatewayIntegritySensor
         var claims = new HashSet<string>(StringComparer.Ordinal);
         var gate = new object();
         bool collecting = false, overflow = false;
-        void OnPacket(object _, PacketCapture packet)
+        var generation = Guid.NewGuid();
+        var callbacks = new NpcapCallbackSession(generation);
+        NpcapOwnedLiveDevice? owned = null;
+        void OnPacket(object sender, PacketCapture packet)
         {
-            if (!TryMatchReply(packet.Data, adapter.Address, gateway, mac, out var claim) || claim is null) return;
-            lock (gate)
+            if (sender is ILiveDevice source && !ReferenceEquals(source, owned)) return;
+            if (!callbacks.TryEnterCurrent(callbacks)) return;
+            try
             {
-                if (!collecting || claims.Contains(claim)) return;
-                if (claims.Count < MaxClaims) claims.Add(claim);
-                else overflow = true;
+                if (!TryMatchReply(packet.Data, adapter.Address, gateway, mac, out var claim) || claim is null) return;
+                lock (gate)
+                {
+                    if (!collecting || claims.Contains(claim)) return;
+                    if (claims.Count < MaxClaims) claims.Add(claim);
+                    else overflow = true;
+                }
             }
+            finally { callbacks.Release(); }
         }
 
-        bool openAttempted = false, startAttempted = false, attached = false;
         await ReservedNpcapOperation.RunAsync(async () =>
         {
             EnsureScope();
-            // Mark attempted operations before calling native code: partial
-            // initialization must also be cleaned up.
-            attached = true;
-            device.OnPacketArrival += OnPacket;
-            openAttempted = true;
-            device.Open(new DeviceConfiguration { Mode = DeviceModes.Promiscuous, ReadTimeout = 100, Snaplen = 96, Immediate = true });
-            if (device.LinkType != LinkLayers.Ethernet)
+            // Publish the private owner before any partial native initialization.
+            var live = NpcapOwnedLiveDevice.Create(device, generation);
+            owned = live;
+            live.OnPacketArrival += OnPacket;
+            live.Open(new DeviceConfiguration { Mode = DeviceModes.Promiscuous, ReadTimeout = 100, Snaplen = 96, Immediate = true });
+            if (live.LinkType != LinkLayers.Ethernet)
                 throw new NotSupportedException("Gateway integrity requires an Ethernet-style Npcap adapter.");
-            device.Filter = "arp or (vlan and arp)";
-            startAttempted = true;
-            device.StartCapture();
+            live.Filter = "arp or (vlan and arp)";
+            live.StartOwned();
             lock (gate) collecting = true;
             // Do not stop after the first reply: retain competing claims across both windows.
             for (int pass = 0; pass < 2; pass++)
             {
                 EnsureScope();
-                device.SendPacket(request);
+                live.SendPacket(request);
                 await Task.Delay(pass == 0 ? 350 : 850, token).ConfigureAwait(false);
             }
         }, () =>
         {
             lock (gate) collecting = false;
-            ReservedNpcapOperation.Cleanup(
-                () => { if (startAttempted) device.StopCapture(); },
-                () => { if (openAttempted) device.Close(); },
-                () => { if (attached) device.OnPacketArrival -= OnPacket; });
+            ReservedNpcapOperation.Cleanup(callbacks, () =>
+                owned is { } live ? live.StopAndClose(generation, OnPacket)
+                    : NpcapNativeReleaseOutcome.NotStartedClosed);
         }, token).ConfigureAwait(false);
         EnsureScope();
         lock (gate) return Evaluate(adapter.Address, gateway, claims, cached, expected, overflow);

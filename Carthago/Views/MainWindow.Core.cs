@@ -2,6 +2,7 @@
 using System;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
+using System.ComponentModel;
 using System.Linq;
 using System.Threading.Tasks;
 using System.Windows;
@@ -37,6 +38,11 @@ namespace Carthago
         private bool _severityChartDirty;
         private bool _startupAutoCaptureQueued;
         private bool _syncingSettingsUi;
+        private DesktopShutdownGate? _desktopShutdownGate;
+        private DesktopShutdownGate ShutdownGate => _desktopShutdownGate ??= new DesktopShutdownGate(Dispatcher);
+        private bool _desktopCleanupInitiated;
+        private bool _desktopExitPromptActive;
+        private static readonly TimeSpan DesktopCleanupObservationBudget = TimeSpan.FromSeconds(30);
 
         private int _ppsBucket = 0;
         private long _bytesBucket = 0;
@@ -91,6 +97,7 @@ namespace Carthago
             _captureService.DetectionEventRaised += CaptureService_DetectionEventRaised;
             _captureService.CaptureFailed += _ =>
             {
+                if (ShutdownGate.Started) return;
                 StartButton.IsEnabled = true;
                 StopButton.IsEnabled = false;
                 DeviceComboBox.IsEnabled = true;
@@ -185,7 +192,10 @@ namespace Carthago
         private void MainWindowPreferencesChanged(AppPreferences prefs)
         {
             Dispatcher.BeginInvoke(new Action(() =>
-                ApplyRuntimePreferences(prefs, applyActiveCaptureFilter: false)));
+            {
+                if (!ShutdownGate.Started)
+                    ApplyRuntimePreferences(prefs, applyActiveCaptureFilter: false);
+            }));
         }
 
         private void ApplyRuntimePreferences(AppPreferences prefs, bool applyActiveCaptureFilter)
@@ -271,7 +281,7 @@ namespace Carthago
             {
                 try
                 {
-                    if (DeviceComboBox?.Items.Count > 0 && StartButton?.IsEnabled == true)
+                    if (!ShutdownGate.Started && DeviceComboBox?.Items.Count > 0 && StartButton?.IsEnabled == true)
                     {
                         _captureService.StartCapture(DeviceComboBox, StartButton, StopButton);
                         StartButton.IsEnabled = true;
@@ -354,20 +364,125 @@ namespace Carthago
                 RenderSpark(ThroughputSpark, _mbpsSeries);
         }
 
-        protected override void OnClosed(EventArgs e)
+        protected override void OnClosing(CancelEventArgs e)
         {
-            CancelLanCaptureDiscovery();
-            _trafficGridRefreshTimer.Stop();
+            base.OnClosing(e);
+            if (e.Cancel || ShutdownGate.CanClose) return;
+
+            // The first normal close must not trigger OnMainWindowClose shutdown.
+            // Queue initiation after the current Closing event has returned.
+            e.Cancel = true;
+            if (ShutdownGate.TryBegin())
+                Dispatcher.BeginInvoke(new Action(CompleteDesktopClose));
+            else if (ShutdownGate.Unconfirmed && !_desktopExitPromptActive)
+                Dispatcher.BeginInvoke(new Action(PromptUnconfirmedExit));
+        }
+
+        private async void CompleteDesktopClose()
+        {
+            if (ShutdownGate.Closed) return;
+            try
+            {
+                var error = await ShutdownGate.ObserveAsync(() =>
+                {
+                    if (Content is UIElement content) content.IsEnabled = false;
+                    Title = "Carthago — completing shutdown";
+                    return BeginDesktopCleanup();
+                }, DesktopCleanupObservationBudget);
+                if (ShutdownGate.Closed) return;
+                if (error is null && ShutdownGate.CanClose)
+                {
+                    Close();
+                    return;
+                }
+                Console.Error.WriteLine("[DesktopShutdown] Cleanup not confirmed: " + error?.GetType().Name);
+                Title = "Carthago — shutdown not confirmed";
+                PromptUnconfirmedExit();
+            }
+            catch (Exception ex)
+            {
+                Console.Error.WriteLine("[DesktopShutdown] Close orchestration failed: " + ex.GetType().Name);
+            }
+        }
+
+        private void PromptUnconfirmedExit()
+        {
+            if (!ShutdownGate.Unconfirmed || _desktopExitPromptActive) return;
+            _desktopExitPromptActive = true;
+            try
+            {
+                var choice = MessageBox.Show(this,
+                    "Capture-service cleanup was not confirmed. Exit without confirmed cleanup? " +
+                    "Choosing No leaves this window open; closing it again asks the same question. " +
+                    "Cleanup is not retried.", "Carthago shutdown", MessageBoxButton.YesNo,
+                    MessageBoxImage.Warning, MessageBoxResult.No);
+                if (choice == MessageBoxResult.Yes && ShutdownGate.AuthorizeUnconfirmedExit())
+                {
+                    Console.Error.WriteLine("[DesktopShutdown] Operator chose exit without confirmed cleanup.");
+                    Close();
+                }
+            }
+            catch (Exception ex)
+            {
+                Console.Error.WriteLine("[DesktopShutdown] Exit confirmation failed: " + ex.GetType().Name);
+            }
+            finally { _desktopExitPromptActive = false; }
+        }
+
+        private Task BeginDesktopCleanup()
+        {
+            if (_desktopCleanupInitiated) throw new InvalidOperationException("Desktop cleanup already initiated.");
+            _desktopCleanupInitiated = true;
+            var failures = new List<Exception>();
+            void Attempt(Action action)
+            {
+                try { action(); }
+                catch (Exception ex) { failures.Add(ex); }
+            }
+            Attempt(CancelLanCaptureDiscovery);
+            Attempt(() => _trafficGridRefreshTimer.Stop());
             _trafficGridRefreshTimer.Tick -= TrafficGridRefreshTimerTick;
-            _trafficGridRefresh.Stop();
+            Attempt(() => _trafficGridRefresh.Stop());
             PreferencesService.PreferencesChanged -= MainWindowPreferencesChanged;
+            _captureService.TrafficBatchReceived -= CaptureService_TrafficBatchReceived;
+            _captureService.DetectionEventRaised -= CaptureService_DetectionEventRaised;
             // Unsubscribe UI callbacks while analytics is still alive. The Closed event
             // disposes SinkHost, so cleanup must run before base.OnClosed.
-            CleanupDashboardExperience();
-            _captureService.Dispose();
-            _ppsTimer?.Stop();
-            _dashboardHeaderTimer?.Stop();
-            base.OnClosed(e);
+            Attempt(CleanupDashboardExperience);
+            Attempt(() => _ppsTimer?.Stop());
+            Attempt(() => _dashboardHeaderTimer?.Stop());
+            Attempt(_captureService.Dispose);
+            if (failures.Count != 0)
+                return Task.FromException(new AggregateException("Desktop cleanup initiation failed.", failures));
+            return _captureService.CleanupCompletion;
+        }
+
+        protected override void OnClosed(EventArgs e)
+        {
+            var confirmed = ShutdownGate.Confirmed && _captureService.CleanupCompletion.IsCompletedSuccessfully;
+            ShutdownGate.MarkClosed();
+            // OS/application-forced close may bypass or ignore cancellation. Preserve
+            // existing best-effort initiation, never label it a confirmed close.
+            try
+            {
+                if (!_desktopCleanupInitiated)
+                {
+                    var completion = BeginDesktopCleanup();
+                    _ = completion.ContinueWith(t =>
+                    {
+                        _ = t.Exception;
+                        Console.Error.WriteLine("[DesktopShutdown] Forced-close cleanup faulted.");
+                    }, default, TaskContinuationOptions.OnlyOnFaulted | TaskContinuationOptions.ExecuteSynchronously,
+                        TaskScheduler.Default);
+                }
+                if (!confirmed)
+                    Console.Error.WriteLine("[DesktopShutdown] Window closed without confirmed managed cleanup.");
+            }
+            catch (Exception ex)
+            {
+                Console.Error.WriteLine("[DesktopShutdown] Forced-close initiation failed: " + ex.GetType().Name);
+            }
+            finally { base.OnClosed(e); }
         }
 
         // ===== Added to replace deleted handlers from MainWindow.Commands.cs =====

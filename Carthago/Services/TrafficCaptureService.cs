@@ -58,6 +58,11 @@ namespace Carthago.Services
         private PacketArrivalEventHandler? _npcapPacketHandler;
         // On unconfirmed drain, keep the old source and token alive and never reuse it.
         private (ILiveDevice Device, CancellationTokenSource? Run)? _quarantinedNpcap;
+        private NpcapNativeReleaseOutcome? _lastNpcapNativeRelease;
+        internal NpcapNativeReleaseOutcome? LastNpcapNativeRelease
+        {
+            get { lock (_lifecycleLock) return _lastNpcapNativeRelease; }
+        }
         private NpcapCallbackSnapshot? _lastNpcapCallbackStop;
         internal NpcapCallbackSnapshot? LastNpcapCallbackStop
         {
@@ -81,6 +86,15 @@ namespace Carthago.Services
 
         internal IReadOnlyList<ObservedAssetRow> GetObservedAssets() => GetObservedAssetSession().Rows;
         private int _disposed;
+        private readonly TaskCompletionSource _cleanupCompletion = new(TaskCreationOptions.RunContinuationsAsynchronously);
+        private readonly object _manualLookupGate = new();
+        private int _manualLookupUsers;
+        private TaskCompletionSource? _manualLookupDrained;
+
+        /// <summary>Completion of managed service cleanup after Dispose is requested.
+        /// A fault means cleanup failed or ownership was retained; caller cancellation does not stop cleanup.
+        /// This does not certify external process, native reservation or desktop application shutdown.</summary>
+        public Task CleanupCompletion => _cleanupCompletion.Task;
         private string? _lastCaptureError;
 
         public string? LastCaptureError => Volatile.Read(ref _lastCaptureError);
@@ -233,36 +247,80 @@ namespace Carthago.Services
 
         public void Dispose()
         {
-            if (Interlocked.Exchange(ref _disposed, 1) != 0) return;
-
-            StopCurrentCapture();
-            _maintenanceTimer?.Dispose();
-            _maintenanceTimer = null;
-            _uiDiagnosticsTimer?.Dispose();
-
-            _serviceCts.Cancel();
-            _uiChannel.Writer.TryComplete();
-            _enrichmentChannel.Writer.TryComplete();
-
-            // A quarantined native callback may still use shared service resources.
-            // Retain them until process exit rather than disposing under the callback.
-            if (_quarantinedNpcap is not null) return;
-
-            // Dispose shared resources only after workers have released them.
-            // Do not synchronously wait for the UI reader: it may be awaiting
-            // Dispatcher.InvokeAsync on the very thread calling Dispose().
-            _ = Task.WhenAll(_enrichmentWorkers).ContinueWith(_ =>
+            NpcapNativeWorkerOwnership.RejectWorkerTransition();
+            lock (_captureTransitionGate)
             {
-                lock (_abuseClientLock)
+                if (Interlocked.Exchange(ref _disposed, 1) != 0) return;
+
+                var failures = new List<Exception>();
+                var users = new List<Task>(_enrichmentWorkers) { _uiReaderTask };
+                bool retain = true;
+                try { retain = !StopCurrentCaptureCore() || _quarantinedNpcap is not null; }
+                catch (Exception ex) { _captureCleanupFailed = true; failures.Add(ex); }
+
+                // DisposeAsync observes callbacks without blocking the dispatcher.
+                try { if (_maintenanceTimer is { } timer) users.Add(timer.DisposeAsync().AsTask()); }
+                catch (Exception ex) { failures.Add(ex); retain = true; }
+                _maintenanceTimer = null;
+                try { if (_uiDiagnosticsTimer is { } timer) users.Add(timer.DisposeAsync().AsTask()); }
+                catch (Exception ex) { failures.Add(ex); retain = true; }
+
+                try { _serviceCts.Cancel(); }
+                catch (Exception ex) { failures.Add(ex); retain = true; }
+                _uiChannel.Writer.TryComplete();
+                _enrichmentChannel.Writer.TryComplete();
+                lock (_manualLookupGate)
                 {
-                    try { _abuseClient?.Dispose(); } catch (Exception ex) { Log(ex); }
-                    _abuseClient = null;
+                    if (_manualLookupDrained is { } manual) users.Add(manual.Task);
                 }
-                _whoisLimiter.Dispose();
-                _reputationLimiter.Dispose();
-                try { _geoIpService.Dispose(); } catch (Exception ex) { Log(ex); }
-                _serviceCts.Dispose();
-            }, CancellationToken.None, TaskContinuationOptions.ExecuteSynchronously, TaskScheduler.Default);
+
+                // Never synchronously await dispatcher work or a background continuation
+                // under the capture transition gate. The one completion task is stable.
+                _ = Task.Run(async () =>
+                {
+                    try
+                    {
+                        if (failures.Count != 0) throw new AggregateException("Shutdown initiation failed; shared resources retained.", failures);
+                        if (retain) throw new InvalidOperationException("Capture cleanup not confirmed; shared resources retained.");
+                        await CompleteManagedCleanupAsync(users, _providerHealth.WaitForPendingAsync,
+                            DisposeAbuseClient, _whoisLimiter.Dispose, _reputationLimiter.Dispose,
+                            _vpnLimiter.Dispose, _geoIpService.Dispose, _serviceCts.Dispose).ConfigureAwait(false);
+                        _cleanupCompletion.TrySetResult();
+                    }
+                    catch (Exception ex)
+                    {
+                        _cleanupCompletion.TrySetException(ex);
+                        // Dispose-only callers may not observe the task; log and observe it here.
+                        _ = _cleanupCompletion.Task.Exception;
+                        Log(ex);
+                    }
+                });
+            }
+        }
+
+        private void DisposeAbuseClient()
+        {
+            lock (_abuseClientLock)
+            {
+                _abuseClient?.Dispose();
+                _abuseClient = null;
+            }
+        }
+
+        // Actual cleanup path. All admitted users must finish before shared-resource disposal.
+        // If a user cannot be proven terminal, do not release its resources.
+        internal static async Task CompleteManagedCleanupAsync(IEnumerable<Task> users,
+            Func<Task> drainProviders, params Action[] disposals)
+        {
+            await Task.WhenAll(users).ConfigureAwait(false);
+            await drainProviders().ConfigureAwait(false);
+            var failures = new List<Exception>();
+            foreach (var dispose in disposals)
+            {
+                try { dispose(); }
+                catch (Exception ex) { failures.Add(ex); }
+            }
+            if (failures.Count != 0) throw new AggregateException("Shared resource disposal failed.", failures);
         }
 
         private CancellationToken GetRunToken()
@@ -276,6 +334,7 @@ namespace Carthago.Services
 
         private bool StopCurrentCapture()
         {
+            NpcapNativeWorkerOwnership.RejectWorkerTransition();
             lock (_captureTransitionGate) return StopCurrentCaptureCore();
         }
 
@@ -331,21 +390,35 @@ namespace Carthago.Services
                     try { drained = callbacks.WaitForDrain(NpcapCallbackSession.DrainBudget); }
                     catch (Exception ex) { Log(ex); }
                 }
-                if (!drained)
+                var nativeRelease = NpcapNativeReleaseOutcome.DrainFailed;
+                if (drained && cleanupOk && callbacks is not null && packetHandler is not null)
+                {
+                    nativeRelease = NpcapNativeReleaseOutcome.IdentityMismatch;
+                    if (device is NpcapOwnedLiveDevice owned)
+                    {
+                        try
+                        {
+                            nativeRelease = owned.StopAndClose(callbacks.Snapshot().SessionId, packetHandler);
+                            if (owned.ReleaseFailure is { } failure) Log(failure);
+                        }
+                        catch (Exception ex) { nativeRelease = NpcapNativeReleaseOutcome.StopFailed; Log(ex); }
+                    }
+                }
+                if (!NpcapNativeWorkerOwnership.Released(nativeRelease))
                 {
                     cleanupOk = false;
                     retainRun = true;
                     _quarantinedNpcap = (device, run);
-                    // Keep the closed subscription attached; callbacks are rejected.
+                    // No retry, close, disposal, or reuse on an unproven release.
+                    Console.Error.WriteLine($"[TrafficCaptureService] Native release blocked: {nativeRelease}");
                 }
-                else
-                {
-                    try { device.OnPacketArrival -= packetHandler!; } catch (Exception ex) { cleanupOk = false; Log(ex); }
-                    try { if (device.Started) device.StopCapture(); } catch (Exception ex) { cleanupOk = false; Log(ex); }
-                    try { device.Close(); } catch (Exception ex) { cleanupOk = false; Log(ex); }
-                }
+                // Preserve the accepted synthetic-only evidence authority boundary.
                 callbacks?.ReportNativeCleanup(cleanupOk);
-                lock (_lifecycleLock) _lastNpcapCallbackStop = callbacks?.Snapshot();
+                lock (_lifecycleLock)
+                {
+                    _lastNpcapNativeRelease = nativeRelease;
+                    _lastNpcapCallbackStop = callbacks?.Snapshot();
+                }
             }
 
             if (source != null)
@@ -357,8 +430,8 @@ namespace Carthago.Services
 
             etwChannel?.Writer.TryComplete();
             if (!retainRun) run?.Dispose();
-            // Preserve the legacy cleanup-result reservation policy. A successful
-            // cleanup return is not independently proven native-source termination.
+            // Only a proven owned-device release permits Npcap reservation release.
+            // ETW retains its existing independent cleanup policy.
             var reservation = _captureReservation;
             _captureReservation = null;
             if (cleanupOk) reservation?.Dispose();
@@ -432,6 +505,7 @@ namespace Carthago.Services
 
         public void StartCapture(ComboBox deviceCombo, Button startButton, Button stopButton)
         {
+            NpcapNativeWorkerOwnership.RejectWorkerTransition();
             if (Volatile.Read(ref _disposed) != 0)
                 throw new ObjectDisposedException(nameof(TrafficCaptureService));
 
@@ -454,55 +528,67 @@ namespace Carthago.Services
                     return;
             }
 
+            CancellationTokenSource? startedRun = null;
+            bool cleanupHandled = false, stopped = true;
             try
             {
                 lock (_captureTransitionGate)
                 {
-                    var run = PrepareCaptureSession();
-                    if (choice.Tag is string mode && mode.Equals("ETW", StringComparison.OrdinalIgnoreCase))
+                    try
                     {
-                        var etwChannel = Channel.CreateBounded<TrafficRecord>(
-                            new BoundedChannelOptions(UiQueueCapacity)
-                            {
-                                FullMode = BoundedChannelFullMode.Wait,
-                                SingleReader = true,
-                                SingleWriter = false
-                            });
-                        var source = new EtwCapture(etwChannel);
-                        lock (_lifecycleLock)
+                        var run = PrepareCaptureSession();
+                        startedRun = run;
+                        if (choice.Tag is string mode && mode.Equals("ETW", StringComparison.OrdinalIgnoreCase))
                         {
-                            _etwChannel = etwChannel;
-                            _captureSource = source;
-                        }
-    
-                        _etwReaderTask = Task.Run(() => EtwReaderLoop(etwChannel.Reader, run.Token));
-                        _etwCaptureTask = source.StartAsync();
-                        CapturePipelineFailureObserver.Observe(_etwCaptureTask, _etwReaderTask,
-                            (stage, error) =>
+                            var etwChannel = Channel.CreateBounded<TrafficRecord>(
+                                new BoundedChannelOptions(UiQueueCapacity)
+                                {
+                                    FullMode = BoundedChannelFullMode.Wait,
+                                    SingleReader = true,
+                                    SingleWriter = false
+                                });
+                            var source = new EtwCapture(etwChannel);
+                            lock (_lifecycleLock)
                             {
-                                Log(new InvalidOperationException($"ETW {stage} failed", error));
-                                HandleCaptureTaskFailure(run, error, deviceCombo, startButton, stopButton);
-                            });
+                                _etwChannel = etwChannel;
+                                _captureSource = source;
+                            }
+
+                            _etwReaderTask = Task.Run(() => EtwReaderLoop(etwChannel.Reader, run.Token));
+                            _etwCaptureTask = source.StartAsync();
+                            CapturePipelineFailureObserver.Observe(_etwCaptureTask, _etwReaderTask,
+                                (stage, error) =>
+                                {
+                                    Log(new InvalidOperationException($"ETW {stage} failed", error));
+                                    HandleCaptureTaskFailure(run, error, deviceCombo, startButton, stopButton);
+                                });
+                        }
+                        else if (choice.Tag is LanCaptureSelection host)
+                        {
+                            // Explicit device selection narrows this capture only.
+                            // Fail closed if the host filter cannot be installed.
+                            lock (_lifecycleLock) _activeLanHost = host.Address;
+                            var owned = StartPcapCapture(host.Device,
+                                LanCaptureDiscovery.ComposeFilter(_currentFilter, host.Address), requireFilter: true);
+                            TrySendLanPresenceProbe(host, owned);
+                        }
+                        else if (choice.Tag is ILiveDevice device)
+                        {
+                            StartPcapCapture(device, _currentFilter);
+                        }
+                        else
+                        {
+                            StopCurrentCapture();
+                            MessageBox.Show("Invalid capture selection.", "Capture",
+                                MessageBoxButton.OK, MessageBoxImage.Error);
+                            return;
+                        }
                     }
-                    else if (choice.Tag is LanCaptureSelection host)
+                    catch
                     {
-                        // Explicit device selection narrows this capture only.
-                        // Fail closed if the host filter cannot be installed.
-                        lock (_lifecycleLock) _activeLanHost = host.Address;
-                        StartPcapCapture(host.Device,
-                            LanCaptureDiscovery.ComposeFilter(_currentFilter, host.Address), requireFilter: true);
-                        TrySendLanPresenceProbe(host);
-                    }
-                    else if (choice.Tag is ILiveDevice device)
-                    {
-                        StartPcapCapture(device, _currentFilter);
-                    }
-                    else
-                    {
-                        StopCurrentCapture();
-                        MessageBox.Show("Invalid capture selection.", "Capture",
-                            MessageBoxButton.OK, MessageBoxImage.Error);
-                        return;
+                        stopped = StopCurrentCaptureCore();
+                        cleanupHandled = true;
+                        throw;
                     }
                 }
                 _dispatcher.Invoke(() =>
@@ -514,7 +600,15 @@ namespace Carthago.Services
             }
             catch (Exception ex)
             {
-                bool stopped = StopCurrentCapture();
+                if (!cleanupHandled)
+                {
+                    lock (_captureTransitionGate)
+                    {
+                        bool sameRun;
+                        lock (_lifecycleLock) sameRun = startedRun is not null && ReferenceEquals(_runCts, startedRun);
+                        stopped = sameRun && StopCurrentCaptureCore();
+                    }
+                }
                 Log(ex);
                 if (stopped) Volatile.Write(ref _lastCaptureError, ex.Message);
                 else
@@ -550,6 +644,7 @@ namespace Carthago.Services
             lock (_lifecycleLock)
             {
                 _runCts = run;
+                _lastNpcapNativeRelease = null;
                 _dnsConnections = new DnsConnectionEnrichment();
                 _tlsConnections = new TlsConnectionEnrichment();
                 _observedAssets = new ObservedAssetRegistry();
@@ -560,6 +655,7 @@ namespace Carthago.Services
         /// <summary>Foreground-only Npcap start, no WPF controls or implicit filter fallback.</summary>
         public void StartHeadlessNpcap(ILiveDevice device, string? filter = null)
         {
+            NpcapNativeWorkerOwnership.RejectWorkerTransition();
             if (!_headless) throw new InvalidOperationException("Headless mode required.");
             if (Volatile.Read(ref _disposed) != 0) throw new ObjectDisposedException(nameof(TrafficCaptureService));
             ArgumentNullException.ThrowIfNull(device);
@@ -578,13 +674,12 @@ namespace Carthago.Services
             }
         }
 
-        /// <summary>Stop capture and wait for cancellation of existing background workers.</summary>
+        /// <summary>Stop capture and observe managed cleanup completion. Cancellation cancels only this wait.</summary>
         public async Task StopHeadlessAsync(CancellationToken token)
         {
             if (!_headless) throw new InvalidOperationException("Headless mode required.");
             Dispose();
-            await Task.WhenAll(_enrichmentWorkers).WaitAsync(token).ConfigureAwait(false);
-            if (_captureCleanupFailed) throw new InvalidOperationException("Native capture cleanup not confirmed.");
+            await CleanupCompletion.WaitAsync(token).ConfigureAwait(false);
         }
 
         public void StopCapture(Button startButton, Button stopButton, ComboBox deviceCombo)
@@ -627,15 +722,16 @@ namespace Carthago.Services
             }), DispatcherPriority.Normal);
         }
 
-        private void StartPcapCapture(ILiveDevice device, string? captureFilter = null, bool requireFilter = false)
+        private NpcapOwnedLiveDevice StartPcapCapture(ILiveDevice selected, string? captureFilter = null, bool requireFilter = false)
         {
-            if (device == null) throw new ArgumentNullException(nameof(device));
-            var interfaceContext = CaptureInterfaceEnrichment.Resolve(device.Name, device.Description);
+            ArgumentNullException.ThrowIfNull(selected);
+            var interfaceContext = CaptureInterfaceEnrichment.Resolve(selected.Name, selected.Description);
             PacketArrivalEventHandler handler;
             Guid sessionId;
+            lock (_lifecycleLock) sessionId = _observedAssets.SessionId;
+            var device = NpcapOwnedLiveDevice.Create(selected, sessionId);
             lock (_lifecycleLock)
             {
-                sessionId = _observedAssets.SessionId;
                 var callbacks = new NpcapCallbackSession(sessionId);
                 handler = (sender, packet) => OnPacketArrival(callbacks, sender, packet);
                 _device = device;
@@ -663,18 +759,19 @@ namespace Carthago.Services
             // managed boundary does not authenticate a native producer generation.
             lock (_lifecycleLock)
                 _npcapFilterGeneration = new NpcapFilterGeneration(sessionId, requested, acknowledged);
-            device.StartCapture();
+            device.StartOwned();
+            return device;
         }
 
-        private static void TrySendLanPresenceProbe(LanCaptureSelection host)
+        private static void TrySendLanPresenceProbe(LanCaptureSelection host, ILiveDevice owned)
         {
-            if (host.LocalInterface is null || host.Device.MacAddress is null)
+            if (host.LocalInterface is null || owned.MacAddress is null)
                 return;
 
             try
             {
-                host.Device.SendPacket(NpcapArpDiscovery.BuildRequest(
-                    host.Device.MacAddress,
+                owned.SendPacket(NpcapArpDiscovery.BuildRequest(
+                    owned.MacAddress,
                     host.LocalInterface.Address,
                     host.Address));
             }
@@ -957,6 +1054,7 @@ namespace Carthago.Services
                     }, DispatcherPriority.Background);
                 }, _serviceCts.Token).ConfigureAwait(false);
             }
+            catch (OperationCanceledException) when (_serviceCts.IsCancellationRequested) { /* service disposed */ }
             catch (Exception ex)
             {
                 Log(ex);
@@ -1242,22 +1340,43 @@ namespace Carthago.Services
             var ip = GetWhoisTarget(rec) ?? rec.Source ?? rec.Destination;
             if (string.IsNullOrWhiteSpace(ip) || !IsEnrichablePublicIp(ip)) return;
 
-            var ct = GetRunToken();
-            var lookup = await _providerHealth.LookupAsync("reputation",
-                token => EnrichWithReputationAsync(ip, token), RemoteLookupBudget, ct).ConfigureAwait(false);
-            if (ct.IsCancellationRequested) return;
-            rec.ReputationEnrichmentStatus = lookup.Status.ToString();
-            var rep = lookup.Value;
-            if (rep is null) return;
+            // Admission is synchronized with disposal without taking the capture transition gate.
+            lock (_manualLookupGate)
+            {
+                if (Volatile.Read(ref _disposed) != 0) return;
+                if (_manualLookupUsers++ == 0)
+                    _manualLookupDrained = new(TaskCreationOptions.RunContinuationsAsynchronously);
+            }
+            try
+            {
+                var ct = GetRunToken();
+                var lookup = await _providerHealth.LookupAsync("reputation",
+                    token => EnrichWithReputationAsync(ip, token), RemoteLookupBudget, ct).ConfigureAwait(false);
+                if (ct.IsCancellationRequested) return;
+                rec.ReputationEnrichmentStatus = lookup.Status.ToString();
+                var rep = lookup.Value;
+                if (rep is null) return;
 
-            rec.ReputationLookupIp = ip;
-            rec.ReputationScore = rep.AbuseConfidenceScore;
-            rec.ReputationReports = rep.TotalReports;
-            if (DateTimeOffset.TryParse(rep.LastReportedAt, out var dto))
-                rec.ReputationLastSeen = dto.UtcDateTime;
-            rec.ReputationIsMalicious = IsMalicious(rec.ReputationScore);
+                rec.ReputationLookupIp = ip;
+                rec.ReputationScore = rep.AbuseConfidenceScore;
+                rec.ReputationReports = rep.TotalReports;
+                if (DateTimeOffset.TryParse(rep.LastReportedAt, out var dto))
+                    rec.ReputationLastSeen = dto.UtcDateTime;
+                rec.ReputationIsMalicious = IsMalicious(rec.ReputationScore);
 
-            EvaluateRules(rec);
+                EvaluateRules(rec);
+            }
+            finally
+            {
+                lock (_manualLookupGate)
+                {
+                    if (--_manualLookupUsers == 0)
+                    {
+                        _manualLookupDrained!.TrySetResult();
+                        _manualLookupDrained = null;
+                    }
+                }
+            }
         }
 
         private void RaiseDetection(DetectionEvent evt)
@@ -1387,6 +1506,7 @@ namespace Carthago.Services
         // ---- helpers ---------------------------------------------------
         public void ApplyFilter(string? bpf)
         {
+            NpcapNativeWorkerOwnership.RejectWorkerTransition();
             string? message;
             try
             {
@@ -1416,6 +1536,7 @@ namespace Carthago.Services
         // operator action through the existing callback drain and reservation path.
         internal NpcapFilterChangeDisposition StageFilterChange(string? bpf)
         {
+            NpcapNativeWorkerOwnership.RejectWorkerTransition();
             lock (_captureTransitionGate)
             {
                 _currentFilter = NpcapFilterGeneration.Normalize(bpf);
@@ -1439,6 +1560,7 @@ namespace Carthago.Services
 
         public void SetDefaultFilter(string? bpf)
         {
+            NpcapNativeWorkerOwnership.RejectWorkerTransition();
             lock (_captureTransitionGate)
                 _currentFilter = NpcapFilterGeneration.Normalize(bpf);
         }

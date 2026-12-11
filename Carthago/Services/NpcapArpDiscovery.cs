@@ -125,8 +125,14 @@ public static class NpcapArpDiscovery
         var sourceMac = device.MacAddress
             ?? throw new InvalidOperationException("The selected Npcap adapter has no usable MAC address.");
 
-        void OnPacketArrival(object _, PacketCapture capture)
+        var generation = Guid.NewGuid();
+        var callbacks = new NpcapCallbackSession(generation);
+        NpcapOwnedLiveDevice? owned = null;
+
+        void OnPacketArrival(object sender, PacketCapture capture)
         {
+            if (sender is ILiveDevice source && !ReferenceEquals(source, owned)) return;
+            if (!callbacks.TryEnterCurrent(callbacks)) return;
             try
             {
                 if (TryParseReply(capture.Data, adapter.Address, out var address, out var mac) &&
@@ -137,27 +143,26 @@ public static class NpcapArpDiscovery
             {
                 // A malformed captured frame must not abort the discovery run.
             }
+            finally { callbacks.Release(); }
         }
 
-        bool openAttempted = false, startAttempted = false, attached = false;
         await ReservedNpcapOperation.RunAsync(async () =>
         {
             token.ThrowIfCancellationRequested();
-            attached = true;
-            device.OnPacketArrival += OnPacketArrival;
-            openAttempted = true;
-            device.Open(new DeviceConfiguration
+            var live = NpcapOwnedLiveDevice.Create(device, generation);
+            owned = live;
+            live.OnPacketArrival += OnPacketArrival;
+            live.Open(new DeviceConfiguration
             {
                 Mode = DeviceModes.Promiscuous,
                 ReadTimeout = 100,
                 Snaplen = 96,
                 Immediate = true
             });
-            if (device.LinkType != LinkLayers.Ethernet)
-                throw new NotSupportedException($"LAN ARP discovery requires an Ethernet-style Npcap link, not {device.LinkType}.");
-            device.Filter = "arp";
-            startAttempted = true;
-            device.StartCapture();
+            if (live.LinkType != LinkLayers.Ethernet)
+                throw new NotSupportedException($"LAN ARP discovery requires an Ethernet-style Npcap link, not {live.LinkType}.");
+            live.Filter = "arp";
+            live.StartOwned();
 
             // Two compact passes tolerate ordinary Wi-Fi loss while keeping
             // the selector responsive. The second pass skips peers already seen.
@@ -168,16 +173,15 @@ public static class NpcapArpDiscovery
                 {
                     token.ThrowIfCancellationRequested();
                     if (found.ContainsKey(target.ToString())) continue;
-                    device.SendPacket(BuildRequest(sourceMac, adapter.Address, target));
+                    live.SendPacket(BuildRequest(sourceMac, adapter.Address, target));
                     if (++sent % 64 == 0)
                         await Task.Delay(8, token).ConfigureAwait(false);
                 }
                 await Task.Delay(pass == 0 ? 250 : 850, token).ConfigureAwait(false);
             }
-        }, () => ReservedNpcapOperation.Cleanup(
-            () => { if (startAttempted) device.StopCapture(); },
-            () => { if (openAttempted) device.Close(); },
-            () => { if (attached) device.OnPacketArrival -= OnPacketArrival; }), token).ConfigureAwait(false);
+        }, () => ReservedNpcapOperation.Cleanup(callbacks, () =>
+            owned is { } live ? live.StopAndClose(generation, OnPacketArrival)
+                : NpcapNativeReleaseOutcome.NotStartedClosed), token).ConfigureAwait(false);
 
         token.ThrowIfCancellationRequested();
         // Phones commonly enter Wi-Fi power-save and miss a burst scan. Keep
