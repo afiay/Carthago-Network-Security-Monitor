@@ -1,0 +1,150 @@
+{
+  "schema": "carthago.f.readiness.hf1.v1",
+  "utc": "20261211T161455736686Z",
+  "scope": "metadata_only_physical_host",
+  "operational_launch_authorized": false,
+  "full_nq2_accepted": false,
+  "provenance_verified": false,
+  "calibration_established": false,
+  "detection_authority": false,
+  "new_product_builds": 0,
+  "new_product_tests": 0,
+  "guest_operations": 0,
+  "capture_operations": 0,
+  "originals_and_independent_review": "NOT_ADMITTED",
+  "evaluation_consumption_integration": "OPEN",
+  "package_payloads": 13,
+  "original_failure": {
+    "archive_sha256": "2C212754C1ECDB0EA273C33914DB7E7DF6CBD7F667C57A78D005E6E08E53F691",
+    "receipt_sha256": "8C984E56B7A8405F33450D9F33F3F5086BF1C7DD3F79FF6293AA177F01802B1E",
+    "manifest_payloads": 1,
+    "failure_type": "ValueError",
+    "exact_host_assertion": "UNRECORDED",
+    "reproduced_compatibility_defect": "ZIP_MEMBER_SEPARATOR_NORMALIZATION"
+  },
+  "historical_native": {
+    "native_archive_sha256": "0F9BA577901271C8EB358BDAC7EC4BE98F2C274A0B07E15CF9684EF18D478017",
+    "native_payloads": 15,
+    "nested_witness_payloads": 11,
+    "native_events": 11,
+    "source_termination": "Unverified",
+    "packets_observed": 0,
+    "exit_code": 0,
+    "stop_observation_ms": 33.9834,
+    "peak_working_set_bytes": 86007808,
+    "gates": [
+      {
+        "id": "NQ2-01",
+        "status": "Scoped PASS"
+      },
+      {
+        "id": "NQ2-02",
+        "status": "Scoped PASS"
+      },
+      {
+        "id": "NQ2-03",
+        "status": "Scoped PASS"
+      },
+      {
+        "id": "NQ2-04",
+        "status": "PARTIAL"
+      },
+      {
+        "id": "NQ2-05",
+        "status": "PARTIAL"
+      },
+      {
+        "id": "NQ2-06",
+        "status": "PARTIAL"
+      },
+      {
+        "id": "NQ2-07",
+        "status": "PARTIAL"
+      },
+      {
+        "id": "NQ2-08",
+        "status": "OPEN"
+      },
+      {
+        "id": "NQ2-09",
+        "status": "PARTIAL"
+      },
+      {
+        "id": "NQ2-10",
+        "status": "OPEN"
+      }
+    ]
+  },
+  "historical_e": {
+    "archive_sha256": "6607500A31ED447B35ED45F2ED048742860603D9434FE3866A036841B7CC6317",
+    "members": 3,
+    "regression_inventory_retained": 15888,
+    "new_tests": 0
+  },
+  "source": {
+    "baseline": "0904573269d5ec9541f8f6ca3c4afbc09d8e74d6",
+    "tree": "878567a8d8996510c330fa3b0ac1c67e577990b0",
+    "r2": "925defe677055be422c0e7d538b89ce3c7b8819c",
+    "r2_tree": "1194bfc7cceca753c00b51b6ec3a25ef0eb78369",
+    "added_cli_paths": 6,
+    "added_documentation_paths": 54,
+    "modified_or_removed_paths": 0
+  },
+  "host": {
+    "os_build": "26300",
+    "architecture": "64-bit",
+    "free_ram_bytes": 2307629056,
+    "total_ram_bytes": 16960942080,
+    "c_free_bytes": 115412201472,
+    "c_fs": "NTFS",
+    "c_health": "Healthy",
+    "c_bus": "NVMe",
+    "physical_adapter_count": 2,
+    "disconnected_physical_adapter_count": 1,
+    "driver_services": [
+      {
+        "Name": "npcap",
+        "State": "Running",
+        "StartMode": "System"
+      }
+    ],
+    "native_files": [
+      {
+        "version": "1.90",
+        "sha256": "FC31A31243FF0DC2427EBE6B429ADE2AED33A336CD767D6F403D2ED96738A07B",
+        "name": "npcap.sys",
+        "bytes": 82584,
+        "present": true,
+        "historical_r2_disk_pin_match": true
+      },
+      {
+        "version": "1.10.7",
+        "sha256": "332F81CC1671A6D12AB4D20264A00EE16D12F6883745E05C92EE4030B3896A9F",
+        "name": "wpcap.dll",
+        "bytes": 504760,
+        "present": true,
+        "historical_r2_disk_pin_match": true
+      },
+      {
+        "version": "1.90",
+        "sha256": "6F9116D9747DD356DB97F6DFAF02FE1B9B0859EA3214856F17CED84D790658C2",
+        "name": "packet.dll",
+        "bytes": 225720,
+        "present": true,
+        "historical_r2_disk_pin_match": true
+      }
+    ],
+    "sdk_versions": [
+      "9.0.321"
+    ],
+    "runtime_versions": [
+      "Microsoft.AspNetCore.App 8.0.34",
+      "Microsoft.AspNetCore.App 9.0.23",
+      "Microsoft.NETCore.App 8.0.34",
+      "Microsoft.NETCore.App 9.0.23",
+      "Microsoft.WindowsDesktop.App 8.0.34",
+      "Microsoft.WindowsDesktop.App 9.0.23"
+    ]
+  },
+  "disposition": "F_READINESS_HF1_OBSERVED_OPERATIONAL_CAMPAIGN_BLOCKED_REVIEW_PENDING"
+}

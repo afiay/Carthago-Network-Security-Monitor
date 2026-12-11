@@ -1,0 +1,14 @@
+test_changed_pin_rejected (__main__.RecoveryTests.test_changed_pin_rejected) ... ok
+test_duplicate_member_rejected (__main__.RecoveryTests.test_duplicate_member_rejected) ... ok
+test_e_preserved (__main__.RecoveryTests.test_e_preserved) ... ok
+test_native_unmodified (__main__.RecoveryTests.test_native_unmodified) ... ok
+test_original_defect_reproduced (__main__.RecoveryTests.test_original_defect_reproduced) ... ok
+test_original_failure_preserved (__main__.RecoveryTests.test_original_failure_preserved) ... ok
+test_separator_collision_rejected (__main__.RecoveryTests.test_separator_collision_rejected) ... ok
+test_unsafe_member_rejected (__main__.RecoveryTests.test_unsafe_member_rejected) ... ok
+test_windows_normalization_equivalence (__main__.RecoveryTests.test_windows_normalization_equivalence) ... ok
+
+----------------------------------------------------------------------
+Ran 9 tests in 0.017s
+
+OK
