@@ -1,0 +1,113 @@
+{
+  "schema": "carthago.c4.raw-regression-reconciliation.v1",
+  "date": "2026-12-11",
+  "disposition": "C4_RAW_REGRESSION_RECONCILED_HISTORICAL_ADM22_GAP_RESOLVED",
+  "predecessor": "919ffc0857bf04082689a4abf975812466268141",
+  "qualified_commit": "d80be3c1115638ec6e31d5fd91a64539efbdc08a",
+  "qualified_tree": "66d24ce241bed5d4c762c779b117ce02c045e528",
+  "historical_baseline": "bae295b5ae3ccce4fbc4001cd2148c83eb72bed2",
+  "frozen_inventory_blob": "1f5a2e5b5c3d5351bd9da98df1593f1f42807811",
+  "archives": [
+    {
+      "name": "Carthago-M10.4d.4-C3-Acceptance-20261207T122324142Z.zip",
+      "sha256": "C7423FEB39FF7FB43AE9233BBF4725E13F6495726DA4B98324255E2F659C5C85",
+      "bytes": 4916979,
+      "entries": 134,
+      "inventory_verified": 133,
+      "regression_manifest_verified": 37,
+      "launch_manifest_verified": 8
+    },
+    {
+      "name": "Carthago-M10.4d.4-C3-Baseline-20261207T130648211Z.zip",
+      "sha256": "4AC1E2F367D40B2E4C4ABA2CE54C61C47C18BBC28C966D3D8D9FE505592498CA",
+      "bytes": 4426593,
+      "entries": 5,
+      "manifest_records": 37,
+      "included_payloads_verified": 4,
+      "absent_ancillary_payloads": 33
+    },
+    {
+      "name": "M10.4d.4-C2-HF2-extraction-20261207T113245899Z-b77544da.zip",
+      "sha256": "7CEF5E50B622BB9C8695C571488933BDE776F51B51EEF143ABADF12962B8B422",
+      "bytes": 539522,
+      "entries": 59,
+      "payloads_verified": 45,
+      "nested_manifest_records_verified": 32
+    }
+  ],
+  "all_zip_crc_pass": true,
+  "baseline_manifest_sha256": "B26E7DFB936641D88F8D9F81B49616CDD60CC92DE372366436EEAE746BBC84B2",
+  "candidate_manifest_sha256": "586FA80431063CEA9581891EAADFF224BFB8A377CE33C31FD3C15AEB461BFE5A",
+  "focused_manifest_sha256": "364A9E99F3CEDA388D6C7079E49695186BD644C1C3264CD45015EB8D31C06CF3",
+  "freeze_manifest_sha256": "A42055A78A613C4CF89C11687DF1CBC3D804AF7454AC7262753024CF2DFFFF9A",
+  "reports": [
+    {
+      "phase": "baseline",
+      "suite": "Windows",
+      "sha256": "17466DAC93798B370808DAF4C98BEE7CC01BC1B8861F6C412759877C431169DC",
+      "passed": 14958,
+      "distinct": 14958,
+      "fallbacks": 245
+    },
+    {
+      "phase": "baseline",
+      "suite": "CLI",
+      "sha256": "86DC7747C46E7D9396A4A4A94707233B4A13E91F4045AA5C4843D54654F594F9",
+      "passed": 680,
+      "distinct": 680,
+      "fallbacks": 0
+    },
+    {
+      "phase": "candidate",
+      "suite": "Windows",
+      "sha256": "077B49B12AB2093737956600BC091A6538B2452B07E6BB29A5D4D4D80EA2B5A8",
+      "passed": 14958,
+      "distinct": 14958,
+      "fallbacks": 245
+    },
+    {
+      "phase": "candidate",
+      "suite": "CLI",
+      "sha256": "32478027672AC6D926E2FF60D6B3F3D5A6A8C4291BC6CE8D81A158E937898E1F",
+      "passed": 698,
+      "distinct": 698,
+      "fallbacks": 0
+    },
+    {
+      "phase": "focused",
+      "suite": "CLI",
+      "sha256": "780FE33CE3E63732AEB82E8C66CF00DB0D4F1AA269570100BCDCE963FE87D538",
+      "passed": 18,
+      "distinct": 18,
+      "fallbacks": 0
+    }
+  ],
+  "identity_scope": [
+    "TRX case ID",
+    "class",
+    "method",
+    "result display",
+    "multiplicity"
+  ],
+  "historical_retained": 15638,
+  "candidate_total": 15656,
+  "new_cli": 18,
+  "removed": 0,
+  "unexpected": 0,
+  "failed_or_skipped": 0,
+  "new_identity_lines_exact": true,
+  "focused_identity_set_exact": true,
+  "frozen_method_class_display_multiplicity_match": true,
+  "candidate_exit_code_files_zero": 6,
+  "retained_current_regression_inventory": 15904,
+  "product_tests_executed_in_review": 0,
+  "product_source_changes": 0,
+  "recovery_receipt_uploaded": false,
+  "limitations": [
+    "Original baseline ZIP includes four of 37 listed manifest payloads; all present payloads match, 33 ancillary files absent.",
+    "The 245 Windows fallback cases in each report resolve uniquely by case ID to class/method; result display retained independently, not inferred from definition display.",
+    "Independent review of uploaded bytes and Git records, not repeated native execution or complete binary attestation.",
+    "No independent RecoveryReceipt.json supplied; exact archive identity does not independently attest transfer procedure or general G: health.",
+    "Other ADM-22 and final closure obligations remain at their prior scope; native NQ2, genuine operational evidence, calibration and permanent storage admission remain open."
+  ]
+}
